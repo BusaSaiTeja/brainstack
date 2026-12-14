@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0-design",
+  "status": "document contracts authored; dedicated writers and host exports pending",
+  "canonicalProfile": "nalsoft-timecapture-v1",
+  "scope": "new-product defaults; adopt existing authoritative paths without duplicate documents",
+  "executionModel": "one named skill per document family, one shared documentation role, independent review when authorized",
+  "sourceProfiles": [
+    "timecapture-structure.json",
+    "nalsoft-structure.json"
+  ],
+  "policies": [
+    "Keep product PRD, MD.050 application design, architecture, approved API/schema design, and generated runtime references distinct.",
+    "Preserve project-owned decisions and comments. Update affected sections in place, then refresh traceability.",
+    "Required unknowns use GAP plus owner and acceptance condition; drafting is not approval or implementation proof.",
+    "Architecture/onboarding/context skills update the selected existing chapter set instead of creating competing documents.",
+    "Page brainstorms live under docs/02-application-design/design-brainstorm, not explanations; promote selected decisions into MD.050 and the design system.",
+    "Existing document paths override default output patterns through explicit project mapping.",
+    "Section, table, link, page/requirement-ID and evidence validation must pass before claiming document readiness.",
+    "Keep test plans/cases separate from actual execution reports and business UAT decisions; use the authoritative defect tracker without duplicating it."
+  ],
+  "artifacts": [
+    {
+      "id": "product-prd",
+      "stage": "01-product",
+      "ownerSkill": "docs-architect/docs-product-prd",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/01-product/{{APP_CODE}}-PRD.md"
+      ],
+      "inputs": [
+        "product brief",
+        "actors and outcomes",
+        "scope and business rules",
+        "acceptance examples",
+        "risk and decision owners"
+      ],
+      "requiredSections": [],
+      "structureSource": {
+        "profile": "timecapture-structure.json",
+        "document": "docs/01-product/TC-PRD.md"
+      }
+    },
+    {
+      "id": "design-brainstorm",
+      "stage": "02-application-design",
+      "ownerSkill": "sdlc-core/design-brainstorm",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/02-application-design/design-brainstorm/README.md",
+        "docs/02-application-design/design-brainstorm/{{PAGE_ID}}.md"
+      ],
+      "inputs": [
+        "PRD requirements",
+        "stable page IDs and journeys",
+        "design-system constraints",
+        "selected web/mobile target",
+        "optional incumbent evidence"
+      ],
+      "requiredSections": [],
+      "structureSource": {
+        "template": "design-brainstorm-page.md"
+      }
+    },
+    {
+      "id": "application-design",
+      "stage": "02-application-design",
+      "ownerSkill": "docs-architect/docs-application-design",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/02-application-design/{{APP_CODE}}-MD050-Application-Design.md"
+      ],
+      "inputs": [
+        "PRD",
+        "page inventory",
+        "selected brainstorm directions",
+        "permission and action rules",
+        "current versus required evidence"
+      ],
+      "requiredSections": [],
+      "structureSource": {
+        "profile": "timecapture-structure.json",
+        "document": "docs/02-application-design/TC-MD050-Application-Design.md"
+      },
+      "legacyCompatibility": {
+        "skill": "docs-architect/docs-prd",
+        "meaning": "Legacy MD.050/page-design writer, not the new standalone product PRD",
+        "migration": "Retain public name and existing behavior; route to the MD.050 writer after a reviewed profile migration."
+      }
+    },
+    {
+      "id": "architecture",
+      "stage": "03-architecture",
+      "ownerSkill": "docs-architect/docs-architecture",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/03-architecture/01-what-this-app-is.md",
+        "docs/03-architecture/02-system-design.md",
+        "docs/03-architecture/03-the-big-picture.md",
+        "docs/03-architecture/04-startup-and-boot.md",
+        "docs/03-architecture/05-routing-and-navigation.md",
+        "docs/03-architecture/06-authentication-and-access.md",
+        "docs/03-architecture/07-data-flow.md",
+        "docs/03-architecture/08-state-management.md",
+        "docs/03-architecture/09-feature-anatomy.md",
+        "docs/03-architecture/10-data-model.md",
+        "docs/03-architecture/11-design-system-and-ui.md",
+        "docs/03-architecture/12-testing-and-quality.md",
+        "docs/03-architecture/13-build-and-deploy.md",
+        "docs/03-architecture/14-your-first-change.md",
+        "docs/03-architecture/15-glossary.md",
+        "docs/03-architecture/16-code-review-protocol.md",
+        "docs/03-architecture/context-tooling.md",
+        "docs/03-architecture/project-structure.md",
+        "docs/03-architecture/README.md",
+        "docs/03-architecture/reference-adaptation.md"
+      ],
+      "inputs": [
+        "PRD and MD.050",
+        "platform ADR and selected profiles",
+        "API/schema/security decisions",
+        "implementation inventory or explicit greenfield status",
+        "performance and recovery targets"
+      ],
+      "requiredSections": [],
+      "structureSource": {
+        "profile": "timecapture-structure.json",
+        "directory": "docs/03-architecture/"
+      },
+      "maintenanceSkills": [
+        "docs-architect/docs-onboarding"
+      ]
+    },
+    {
+      "id": "decision",
+      "stage": "04-decisions",
+      "ownerSkill": "sdlc-core/arbitration",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "docs/04-decisions/ADR-{{ID}}.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Title and status",
+        "Context and decision drivers",
+        "Options considered",
+        "Decision and rationale",
+        "Consequences and risks",
+        "Owner, review condition and evidence links"
+      ]
+    },
+    {
+      "id": "security-design",
+      "stage": "05-security",
+      "ownerSkill": "docs-architect/docs-security",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/05-security/threat-model.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Scope and data classification",
+        "Actors, assets and trust boundaries",
+        "Threat and abuse scenarios",
+        "Identity, authorization, tokens and cookies",
+        "Input, file and integration controls",
+        "Secrets and supply-chain controls",
+        "Privacy, retention and audit",
+        "Control-to-test matrix",
+        "Risks, exceptions, owners and acceptance"
+      ],
+      "maintenanceSkills": [
+        "sdlc-core/security-review"
+      ]
+    },
+    {
+      "id": "api-design",
+      "stage": "06-api-design",
+      "ownerSkill": "api-architect/api-document",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/06-api-design/{{APP_CODE}}-MD060-API-Design.md"
+      ],
+      "inputs": [
+        "approved api-contract/OpenAPI",
+        "MD.050 journeys and access",
+        "domain/schema decisions",
+        "wire examples and failure/concurrency cases"
+      ],
+      "requiredSections": [],
+      "structureSource": {
+        "profile": "nalsoft-structure.json",
+        "document": "docs/06-api-design/NPT-MD060-API-Design.md"
+      }
+    },
+    {
+      "id": "database-design",
+      "stage": "07-database-design",
+      "ownerSkill": "schema-architect/schema-document",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "docs/07-database-design/{{APP_CODE}}-MD070-Database-Design.md"
+      ],
+      "inputs": [
+        "approved schema-model",
+        "ownership and lifecycle decisions",
+        "MD.050/API requirements",
+        "migration and invariant rules"
+      ],
+      "requiredSections": [],
+      "structureSource": {
+        "profile": "nalsoft-structure.json",
+        "document": "docs/07-database-design/NPT-MD070-Database-Design.md"
+      }
+    },
+    {
+      "id": "design-system",
+      "stage": "08-design-system",
+      "ownerSkill": "sdlc-core/design-system",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/08-design-system/README.md",
+        "docs/08-design-system/tokens.md",
+        "docs/08-design-system/components.md",
+        "docs/08-design-system/templates.md",
+        "docs/08-design-system/accessibility.md",
+        "docs/08-design-system/governance.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Purpose and design principles",
+        "Semantic token contract",
+        "Components and state coverage",
+        "Page patterns and platform mappings",
+        "Accessibility and input behavior",
+        "Governance, exceptions and evidence"
+      ]
+    },
+    {
+      "id": "delivery-plan",
+      "stage": "09-delivery-plans",
+      "ownerSkill": "docs-architect/docs-delivery-plan",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/09-delivery-plans/{{TASK_ID}}.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Scope and requirement links",
+        "Current state and acceptance",
+        "Decisions and dependencies",
+        "Vertical slices and tasks",
+        "Owners and interfaces",
+        "Verification and documentation impact",
+        "Rollout and recovery",
+        "Risks, gaps and completion evidence"
+      ]
+    },
+    {
+      "id": "test-plan",
+      "stage": "10-testing",
+      "ownerSkill": "docs-architect/docs-test-plan",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/10-testing/test-plan.md",
+        "docs/10-testing/test-cases.md"
+      ],
+      "inputs": [
+        "PRD requirements and acceptance IDs",
+        "MD.050 journeys, selected page designs and access rules",
+        "architecture, API/schema and threat contracts",
+        "supported devices, workloads and product budgets",
+        "test environments, accounts/fixtures and dependencies",
+        "current evidence and named unresolved decisions"
+      ],
+      "requiredSections": [
+        "1. Scope and acceptance",
+        "2. Risks and traceability",
+        "3. Test levels and responsibilities",
+        "4. Environments, devices, and test data",
+        "5. Scenario catalog",
+        "6. Identity and security",
+        "7. Concurrency and data integrity",
+        "8. Cache, offline, and application lifecycle",
+        "9. Interaction, accessibility, and localization",
+        "10. Performance, reliability, and capacity",
+        "11. Migration, compatibility, deployment, and recovery",
+        "12. Commands and execution evidence",
+        "13. Defects, UAT, and release criteria",
+        "14. Gaps, owners, and maintenance"
+      ],
+      "structureSource": {
+        "template": "test-plan.md"
+      },
+      "supplementaryTemplates": [
+        {
+          "template": "test-cases.md",
+          "output": "docs/10-testing/test-cases.md"
+        }
+      ],
+      "evidencePolicy": "Plan and scenario generation cannot establish execution success or business acceptance."
+    },
+    {
+      "id": "review-report",
+      "stage": "11-code-reviews",
+      "ownerSkill": "sdlc-core/code-review",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/11-code-reviews/{{TASK_ID}}.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Scope and reviewed content identity",
+        "Applicable layers and references",
+        "Findings with triggers, impact and evidence",
+        "Disposition and authorized exceptions",
+        "Check results and verification limits",
+        "Fixes, re-review and release decision owner"
+      ]
+    },
+    {
+      "id": "deployment-runbook",
+      "stage": "12-deployment",
+      "ownerSkill": "docs-architect/docs-deployment",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/12-deployment/runbook.md",
+        "docs/12-deployment/releases/{{RELEASE_ID}}.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Environment and artifact identity",
+        "Configuration and protected prerequisites",
+        "Compatibility and migration order",
+        "Preflight and authorized deployment",
+        "Smoke checks and observation",
+        "Repair, restore and mobile recovery",
+        "Owners, escalation and release evidence"
+      ]
+    },
+    {
+      "id": "traceability",
+      "stage": "13-traceability",
+      "ownerSkill": "sdlc-core/doc-coherence",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "docs/13-traceability/traceability.json",
+        "docs/13-traceability/README.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Requirement and page IDs",
+        "Capability and operation links",
+        "Schema/source ownership links",
+        "Test and evidence links",
+        "Release/content identity",
+        "Validation results and unresolved gaps"
+      ]
+    },
+    {
+      "id": "operations",
+      "stage": "14-operations",
+      "ownerSkill": "docs-architect/docs-operations",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/14-operations/service.md",
+        "docs/14-operations/incidents/{{INCIDENT_ID}}.md",
+        "docs/14-operations/retirement.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Service ownership and SLOs",
+        "Alerts, dashboards and escalation",
+        "Capacity, cost, certificates and dependencies",
+        "Backup, restore, recovery targets and drills",
+        "Incident impact, timeline, response and corrections",
+        "Retention, access revocation and retirement evidence"
+      ],
+      "maintenanceSkills": [
+        "sdlc-core/maintain"
+      ]
+    },
+    {
+      "id": "user-guide",
+      "stage": "15-user-guides",
+      "ownerSkill": "docs-architect/docs-guide",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "docs/15-user-guides/{{TASK}}.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Audience and prerequisites",
+        "Goal and task steps",
+        "Expected results and screenshots",
+        "Failure/recovery and support",
+        "Related tasks and revision evidence"
+      ]
+    },
+    {
+      "id": "api-reference",
+      "stage": "06-api-design",
+      "ownerSkill": "docs-architect/docs-reference",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "docs/06-api-design/reference.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Source environment/revision and capture status",
+        "Deployed module/operation inventory",
+        "Bindings, payloads, statuses and access",
+        "Declared-versus-deployed drift",
+        "Generation limits and evidence"
+      ]
+    },
+    {
+      "id": "schema-reference",
+      "stage": "07-database-design",
+      "ownerSkill": "docs-architect/docs-reference",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "docs/07-database-design/reference.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Source environment/revision and capture status",
+        "Tables, columns, constraints and indexes",
+        "Comments and conventions",
+        "Declared-versus-deployed drift",
+        "Generation limits and evidence"
+      ]
+    },
+    {
+      "id": "context-memory",
+      "stage": "cross-stage",
+      "ownerSkill": "docs-architect/docs-context",
+      "writerState": "exists-in-sdlc-source; profile-adaptation-and-verification-required",
+      "outputs": [
+        "llmwiki/index.md",
+        "llmwiki/architecture.md",
+        "llmwiki/conventions.md",
+        "llmwiki/deployment.md"
+      ],
+      "inputs": [
+        "approved product inputs",
+        "current evidence",
+        "named unresolved decisions"
+      ],
+      "requiredSections": [
+        "Owned-source routing",
+        "Current evidence and freshness",
+        "Optional graph availability",
+        "Known gaps and update triggers"
+      ]
+    },
+    {
+      "id": "test-execution-report",
+      "stage": "10-testing",
+      "ownerSkill": "docs-architect/docs-test-plan",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/10-testing/runs/{{RUN_ID}}.md"
+      ],
+      "inputs": [
+        "test plan and selected case versions",
+        "actual commands or manual procedures and observations",
+        "source/content/artifact/backend identities",
+        "environment/device/fixture context",
+        "actual results, failures, limits and defect links"
+      ],
+      "requiredSections": [
+        "1. Scope and prerequisites",
+        "2. Results and evidence",
+        "3. Failures, fixes, and re-tests",
+        "4. Coverage and residual risk",
+        "5. Disposition and release links"
+      ],
+      "structureSource": {
+        "template": "test-report.md"
+      },
+      "evidenceProducers": [
+        "react-sdlc/react-verify",
+        "flutter-sdlc/flutter-verify",
+        "api-architect/api-audit",
+        "schema-architect/schema-audit"
+      ],
+      "evidencePolicy": "Documentation formats actual observations only; default NOT RUN; relevant edits invalidate affected evidence."
+    },
+    {
+      "id": "uat-record",
+      "stage": "10-testing",
+      "ownerSkill": "docs-architect/docs-test-plan",
+      "writerState": "authored; product-acceptance-and-behavior-verification-required",
+      "outputs": [
+        "docs/10-testing/uat/{{RELEASE_ID}}.md"
+      ],
+      "inputs": [
+        "agreed business acceptance and case IDs",
+        "candidate/artifact/environment identity",
+        "actual participant observations",
+        "defect and re-test evidence",
+        "decision from the authorized business owner"
+      ],
+      "requiredSections": [
+        "1. Scope and entry criteria",
+        "2. Business scenario observations",
+        "3. Defects and outstanding conditions",
+        "4. Decision and handoff"
+      ],
+      "structureSource": {
+        "template": "uat.md"
+      },
+      "acceptanceOwner": "Authorized business/product owner, identified in the project",
+      "evidencePolicy": "Default Pending; no approval inferred from silence, generated text or automated test success."
+    }
+  ],
+  "compatibilityAliases": {
+    "docs-architect/docs-prd": {
+      "canonicalTarget": "docs-architect/docs-application-design",
+      "migrationStatus": "planned; legacy behavior retained until reviewed migration"
+    }
+  },
+  "supportingSkills": {
+    "docs-architect/docs-scaffold": "Create navigation and selected document foundations; never fabricate acceptance.",
+    "docs-architect/docs-onboarding": "Refresh current-evidence architecture chapters selected by the document profile."
+  }
+}

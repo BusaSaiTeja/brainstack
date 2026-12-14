@@ -1,0 +1,96 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "web-react-pwa",
+  "title": "React PWA web client",
+  "kind": "web",
+  "status": "candidate",
+  "summary": "React SPA plus installable PWA: worker updates, cache categories by data class, and offline storage when required.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "web-react"
+  ],
+  "composableWith": [
+    "backend-oracle-ords",
+    "backend-node-service",
+    "mobile-flutter-bloc"
+  ],
+  "conflictsWith": [
+    "web-nextjs"
+  ],
+  "rules": {
+    "required": [
+      "rules/stack/react-pwa.md",
+      "rules/standards/offline-sync.md"
+    ]
+  },
+  "workflows": [],
+  "skills": [],
+  "packages": [
+    "react-pwa"
+  ],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json"
+    ],
+    "notes": "Architecture chapter 08 and the test plan record cache categories, outbox policy, and worker update behavior."
+  },
+  "choices": [
+    {
+      "id": "webOfflineData",
+      "question": "What must work offline in the browser: shell only, cached reads, or durable pending writes?",
+      "options": [
+        "shell-only",
+        "read-cache",
+        "durable-writes"
+      ],
+      "requiredDecision": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "pwa-dependency-peers",
+      "description": "vite-plugin-pwa peer ranges accept the locked Vite version without overrides.",
+      "required": true,
+      "command": "npm ls vite vite-plugin-pwa",
+      "evidence": "Exit code 0 and no invalid peer. The current candidates conflict (packages/react-pwa.json)."
+    },
+    {
+      "id": "pwa-worker-update",
+      "description": "Worker update with old clients, active drafts, offline reload, and recovery after a storage schema upgrade.",
+      "required": true,
+      "evidence": "Named scenarios, browsers, and results."
+    },
+    {
+      "id": "pwa-cache-policy",
+      "description": "Caching by data class; authentication and Set-Cookie responses are never cached or exposed by the worker.",
+      "required": true,
+      "evidence": "Worker configuration review plus a test that an authentication response is not served from cache."
+    },
+    {
+      "id": "pwa-offline-recovery",
+      "description": "Restart, eviction, upgrade, reconnect, and account-isolation cases on the weakest supported browsers, including Safari storage policy.",
+      "required": true,
+      "evidence": "Scenario, browser/OS version, and result per case."
+    },
+    {
+      "id": "pwa-outbox-replay",
+      "description": "Durable outbox survives reload, deduplicates replay, applies the conflict policy, and never discards unsent work on logout or worker activation.",
+      "required": true,
+      "when": "webOfflineData=durable-writes",
+      "evidence": "Duplicate, conflict, logout, and eviction test results."
+    },
+    {
+      "id": "pwa-installability",
+      "description": "Web app manifest and installability on supported browsers.",
+      "required": false,
+      "evidence": "Browser and result per supported target."
+    }
+  ],
+  "notes": [
+    "Inherits all web-react rules, skills, choices, and checks.",
+    "Query-cache persistence is not a business outbox (plan section 4)."
+  ]
+}

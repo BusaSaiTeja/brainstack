@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MobileDevNalsoft/dev-brain/profiles/profile.schema.json",
+  "title": "Dev Brain selection profile",
+  "description": "A profile selects rules, workflows, skills, package records, document structures, and checks. It references policy files; it never copies policy text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "kind", "status", "summary", "owner", "reviewDate", "rules", "workflows", "skills", "packages", "documents", "checks"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "description": "Stable profile ID. Must equal the file name without .json.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 3 },
+    "kind": {
+      "description": "universal applies to any stack; web, mobile, and backend profiles compose with each other through composableWith.",
+      "enum": ["universal", "web", "mobile", "backend"]
+    },
+    "status": {
+      "description": "Only verified profiles are advertised as supported. A candidate profile is selectable but reports its unverified state.",
+      "enum": ["candidate", "verified", "deprecated", "retired"]
+    },
+    "summary": { "type": "string", "minLength": 10 },
+    "owner": { "description": "Owning role, not a personal name.", "type": "string", "minLength": 2 },
+    "reviewDate": { "type": "string", "format": "date" },
+    "extends": {
+      "description": "Profiles whose selections this profile includes. Resolution is depth-first; cycles are invalid.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/profileId" },
+      "uniqueItems": true
+    },
+    "composableWith": {
+      "description": "Profiles that may be selected together with this one in the same product (for example a web client plus a backend).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/profileId" },
+      "uniqueItems": true
+    },
+    "conflictsWith": {
+      "description": "Profiles that cannot be selected together with this one.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/profileId" },
+      "uniqueItems": true
+    },
+    "rules": {
+      "description": "Repository-relative rule files. rules/global.md is always included and must not be listed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required"],
+      "properties": {
+        "required": { "type": "array", "items": { "$ref": "#/$defs/rulePath" }, "uniqueItems": true },
+        "conditional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "when"],
+            "properties": {
+              "path": { "$ref": "#/$defs/rulePath" },
+              "when": { "description": "Choice condition in the form <choiceId>=<value>.", "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*=[a-z0-9-]+$" }
+            }
+          }
+        }
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^workflow/[a-z0-9-]+\\.md$" },
+      "uniqueItems": true
+    },
+    "skills": {
+      "description": "Registry skill IDs (<plugin>/<skill>) selected by this profile.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/skillId" },
+      "uniqueItems": true
+    },
+    "packages": {
+      "description": "Package record IDs; each resolves to profiles/packages/<id>.json.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "uniqueItems": true
+    },
+    "documents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog", "structureProfiles"],
+      "properties": {
+        "catalog": { "const": "profiles/documents/catalog.json" },
+        "structureProfiles": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^profiles/documents/[a-z0-9-]+\\.json$" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "choices": {
+      "description": "Product decisions recorded in brain.json. Conditional rules and checks refer to them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question", "options"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+          "question": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "minItems": 2, "uniqueItems": true },
+          "default": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "requiredDecision": { "description": "When true, init stops until the product records a value.", "type": "boolean" }
+        }
+      }
+    },
+    "checks": {
+      "description": "Gate checks a product on this profile must report. Required checks that do not run report NOT RUN and block a pass.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "required"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "description": { "type": "string" },
+          "required": { "type": "boolean" },
+          "command": { "description": "Default command; products may override it in brain.json.", "type": "string" },
+          "when": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*=[a-z0-9-]+$" },
+          "evidence": { "description": "What a PASS must record.", "type": "string" }
+        }
+      }
+    },
+    "exceptionsPolicy": {
+      "description": "Rules that a product cannot waive through a local exception.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z]+-[0-9]{2}$" },
+      "uniqueItems": true
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "profileId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "rulePath": { "type": "string", "pattern": "^rules/(universal|platform|stack|standards|organizations)/[a-z0-9-]+\\.md$" },
+    "skillId": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" }
+  }
+}

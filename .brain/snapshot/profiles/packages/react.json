@@ -1,0 +1,881 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "react",
+  "title": "React SPA package baseline (React, strict TypeScript, Vite)",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "toolchain": {
+    "node": {
+      "version": ">=22.22.0",
+      "status": "candidate",
+      "source": "D:/madhan-projects/nalsoft/products/nalsoft-portal/package.json engines; D:/madhan-projects/nalsoft/products/timecapture-react/package.json engines",
+      "notes": "Portal declares node >=22.22.0; TimeCapture and the react-bootstrap template declare >=24.0.0. Not aligned automatically; each product keeps its engines field. Plan section 4 requires a compatible supported Node LTS."
+    }
+  },
+  "packages": [
+    {
+      "name": "react",
+      "ecosystem": "npm",
+      "purpose": "UI library (foundation).",
+      "scope": "required",
+      "version": {
+        "candidate": "19.2.8",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/react",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal and TimeCapture declare 19.2.8."
+    },
+    {
+      "name": "react-dom",
+      "ecosystem": "npm",
+      "purpose": "DOM renderer for React (foundation).",
+      "scope": "required",
+      "version": {
+        "candidate": "19.2.8",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/react-dom",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal and TimeCapture declare 19.2.8."
+    },
+    {
+      "name": "typescript",
+      "ecosystem": "npm",
+      "purpose": "Strict TypeScript compiler (REACT-01).",
+      "scope": "required",
+      "version": {
+        "candidate": "6.0.3",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/typescript",
+      "license": "Apache-2.0",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Both web products declare 6.0.3. Their separate API contract tooling manifests declare 5.9.3."
+    },
+    {
+      "name": "vite",
+      "ecosystem": "npm",
+      "purpose": "Build tool and development server (REACT-01).",
+      "scope": "required",
+      "version": {
+        "candidate": "8.2.0 - 8.3.6",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/vite",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 8.2.0; TimeCapture and the react-bootstrap template declare 8.3.6. The range spans the seeds; it is not an alignment decision."
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "ecosystem": "npm",
+      "purpose": "React transform for Vite.",
+      "scope": "required",
+      "version": {
+        "candidate": "6.0.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@vitejs/plugin-react",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "react-router",
+      "ecosystem": "npm",
+      "purpose": "Routing; select one routing mode (REACT-01).",
+      "scope": "required",
+      "version": {
+        "candidate": "8.3.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/react-router",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "zustand",
+      "ecosystem": "npm",
+      "purpose": "Shared client-only state (REACT-02).",
+      "scope": "required",
+      "version": {
+        "candidate": "5.0.14",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/zustand",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@tanstack/react-query",
+      "ecosystem": "npm",
+      "purpose": "Server data freshness, mutations, query keys, invalidation (REACT-02, REACT-09, REACT-10).",
+      "scope": "required",
+      "version": {
+        "candidate": "5.101.4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tanstack/react-query",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "axios",
+      "ecosystem": "npm",
+      "purpose": "HTTP client behind a shared API boundary; fetch-only exception when justified (REACT-07).",
+      "scope": "required",
+      "version": {
+        "candidate": "1.20.0 - 1.21.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/axios",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 1.20.0; TimeCapture and the react-bootstrap template declare 1.21.0. Not aligned automatically (plan section 4)."
+    },
+    {
+      "name": "react-hook-form",
+      "ecosystem": "npm",
+      "purpose": "Form state (REACT-03).",
+      "scope": "required",
+      "version": {
+        "candidate": "7.83.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/react-hook-form",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "zod",
+      "ecosystem": "npm",
+      "purpose": "Form and boundary validation (REACT-03).",
+      "scope": "required",
+      "version": {
+        "candidate": "4.6.7",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/zod",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@hookform/resolvers",
+      "ecosystem": "npm",
+      "purpose": "Connects React Hook Form to Zod schemas.",
+      "scope": "required",
+      "version": {
+        "candidate": "5.5.7",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@hookform/resolvers",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "openapi-typescript",
+      "ecosystem": "npm",
+      "purpose": "Generated client types from the canonical OpenAPI contract.",
+      "scope": "conditional",
+      "condition": "The product consumes an API that has a canonical OpenAPI contract.",
+      "version": {
+        "candidate": "7.13.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/openapi-typescript",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Declared in docs/06-api-design/tooling/package.json of Portal and TimeCapture, not in the application manifest. Generated types do not validate unknown responses."
+    },
+    {
+      "name": "tailwindcss",
+      "ecosystem": "npm",
+      "purpose": "Semantic token styling.",
+      "scope": "required",
+      "version": {
+        "candidate": "4.3.3",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/tailwindcss",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "ecosystem": "npm",
+      "purpose": "Tailwind integration for Vite.",
+      "scope": "required",
+      "version": {
+        "candidate": "4.3.3",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tailwindcss/vite",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "clsx",
+      "ecosystem": "npm",
+      "purpose": "Conditional class composition.",
+      "scope": "conditional",
+      "condition": "Components compose conditional class names (plan: where used).",
+      "version": {
+        "candidate": "2.1.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/clsx",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "tailwind-merge",
+      "ecosystem": "npm",
+      "purpose": "Merge conflicting Tailwind classes.",
+      "scope": "conditional",
+      "condition": "Components merge Tailwind class lists (plan: where used).",
+      "version": {
+        "candidate": "3.6.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/tailwind-merge",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "i18next",
+      "ecosystem": "npm",
+      "purpose": "Localization runtime.",
+      "scope": "conditional",
+      "condition": "The product requires localized UI.",
+      "version": {
+        "candidate": "26.3.6",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/i18next",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "react-i18next",
+      "ecosystem": "npm",
+      "purpose": "React bindings for i18next.",
+      "scope": "conditional",
+      "condition": "The product requires localized UI.",
+      "version": {
+        "candidate": "17.0.11",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/react-i18next",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "react-error-boundary",
+      "ecosystem": "npm",
+      "purpose": "Feature error boundaries and recovery.",
+      "scope": "optional",
+      "version": {
+        "candidate": "6.1.2",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/react-error-boundary",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Both seed products and the react-bootstrap template declare it. The plan package table does not name it."
+    },
+    {
+      "name": "@sentry/react",
+      "ecosystem": "npm",
+      "purpose": "Browser error reporting (one chosen reporter).",
+      "scope": "conditional",
+      "condition": "Product records errorReporter=sentry after privacy and cost review.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@sentry/react",
+      "license": "UNKNOWN",
+      "cost": "usage-based; GAP: privacy and cost review - owner: security-owner - acceptance: recorded approval and data-redaction settings.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Plan names Sentry as a candidate reporter. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "vitest",
+      "ecosystem": "npm",
+      "purpose": "Unit and component test runner.",
+      "scope": "required",
+      "version": {
+        "candidate": "4.1.10 - 4.1.12",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/vitest",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 4.1.10; TimeCapture and the react-bootstrap template declare 4.1.12. Keep @vitest/coverage-v8 paired with the same version."
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "ecosystem": "npm",
+      "purpose": "Coverage reports for Vitest.",
+      "scope": "optional",
+      "version": {
+        "candidate": "4.1.10 - 4.1.12",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@vitest/coverage-v8",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Must match the vitest version exactly."
+    },
+    {
+      "name": "@testing-library/react",
+      "ecosystem": "npm",
+      "purpose": "Component behavior tests.",
+      "scope": "required",
+      "version": {
+        "candidate": "16.3.2",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@testing-library/react",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "ecosystem": "npm",
+      "purpose": "User interaction simulation in tests.",
+      "scope": "required",
+      "version": {
+        "candidate": "14.6.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@testing-library/user-event",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "ecosystem": "npm",
+      "purpose": "DOM assertions for tests.",
+      "scope": "required",
+      "version": {
+        "candidate": "7.0.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@testing-library/jest-dom",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "msw",
+      "ecosystem": "npm",
+      "purpose": "API mocking aligned with real DTOs; mocks never prove deployed integration.",
+      "scope": "required",
+      "version": {
+        "candidate": "2.15.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/msw",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "happy-dom",
+      "ecosystem": "npm",
+      "purpose": "DOM environment for Vitest.",
+      "scope": "required",
+      "version": {
+        "candidate": "20.11.1 - 21.0.4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/happy-dom",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 20.11.1; TimeCapture and the react-bootstrap template declare 21.0.4. The template note states a known advisory covers releases through 21.0.3; Portal's version is inside that range. The advisory was not independently checked in this package."
+    },
+    {
+      "name": "@playwright/test",
+      "ecosystem": "npm",
+      "purpose": "Critical browser journeys.",
+      "scope": "required",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@playwright/test",
+      "license": "UNKNOWN",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "No seed product declares Playwright. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "@axe-core/playwright",
+      "ecosystem": "npm",
+      "purpose": "Automated accessibility checks inside Playwright journeys.",
+      "scope": "conditional",
+      "condition": "Playwright journeys include applicable automated accessibility checks.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@axe-core/playwright",
+      "license": "UNKNOWN",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Plan names applicable axe checks; this package is the candidate integration. Automated checks do not replace manual keyboard and screen-reader checks. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "eslint",
+      "ecosystem": "npm",
+      "purpose": "Lint gate.",
+      "scope": "required",
+      "version": {
+        "candidate": "10.8.0 - 10.14.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 10.8.0; TimeCapture and the react-bootstrap template declare 10.14.0."
+    },
+    {
+      "name": "@eslint/js",
+      "ecosystem": "npm",
+      "purpose": "Core ESLint rule sets.",
+      "scope": "required",
+      "version": {
+        "candidate": "10.0.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@eslint/js",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "typescript-eslint",
+      "ecosystem": "npm",
+      "purpose": "TypeScript lint rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "8.65.0 - 8.72.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/typescript-eslint",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 8.65.0; TimeCapture and the react-bootstrap template declare 8.72.1."
+    },
+    {
+      "name": "eslint-plugin-boundaries",
+      "ecosystem": "npm",
+      "purpose": "Feature boundary rules (app -> features -> shared).",
+      "scope": "required",
+      "version": {
+        "candidate": "7.1.0 - 7.4.2",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-plugin-boundaries",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 7.1.0; TimeCapture and the react-bootstrap template declare 7.4.2."
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "ecosystem": "npm",
+      "purpose": "Hook rules (REACT-05).",
+      "scope": "required",
+      "version": {
+        "candidate": "7.1.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-plugin-react-hooks",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "eslint-plugin-react-refresh",
+      "ecosystem": "npm",
+      "purpose": "Vite fast-refresh export rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "0.5.3",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-plugin-react-refresh",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "eslint-plugin-jsx-a11y",
+      "ecosystem": "npm",
+      "purpose": "Static accessibility lint rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "6.10.2",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-plugin-jsx-a11y",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "The react-bootstrap template records that 6.10.2 declares ESLint peer support only through major 9. Products use an explicit peer override for ESLint 10; validate actual rule execution."
+    },
+    {
+      "name": "eslint-plugin-import-x",
+      "ecosystem": "npm",
+      "purpose": "Import rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "4.17.1 - 4.18.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-plugin-import-x",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal declares 4.17.1; TimeCapture and the react-bootstrap template declare 4.18.1."
+    },
+    {
+      "name": "eslint-import-resolver-typescript",
+      "ecosystem": "npm",
+      "purpose": "TypeScript path resolution for import rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "4.4.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-import-resolver-typescript",
+      "license": "ISC",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@tanstack/eslint-plugin-query",
+      "ecosystem": "npm",
+      "purpose": "TanStack Query lint rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "5.101.4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tanstack/eslint-plugin-query",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "prettier",
+      "ecosystem": "npm",
+      "purpose": "Formatting.",
+      "scope": "required",
+      "version": {
+        "candidate": "3.9.6",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/prettier",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "eslint-config-prettier",
+      "ecosystem": "npm",
+      "purpose": "Disable lint rules that conflict with Prettier.",
+      "scope": "required",
+      "version": {
+        "candidate": "10.1.8",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-config-prettier",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "globals",
+      "ecosystem": "npm",
+      "purpose": "Global identifier sets for ESLint.",
+      "scope": "required",
+      "version": {
+        "candidate": "17.8.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/globals",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@types/react",
+      "ecosystem": "npm",
+      "purpose": "React type definitions.",
+      "scope": "required",
+      "version": {
+        "candidate": "19.2.18",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@types/react",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@types/react-dom",
+      "ecosystem": "npm",
+      "purpose": "React DOM type definitions.",
+      "scope": "required",
+      "version": {
+        "candidate": "19.2.4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@types/react-dom",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@types/node",
+      "ecosystem": "npm",
+      "purpose": "Node type definitions for tooling files.",
+      "scope": "conditional",
+      "condition": "tsconfig.node.json type-checks Node tooling files.",
+      "version": {
+        "candidate": "24.0.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@types/node",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "TimeCapture and the react-bootstrap template declare 24.0.0. Portal does not declare it directly; 26.1.2 is installed transitively there."
+    },
+    {
+      "name": "@tanstack/react-query-devtools",
+      "ecosystem": "npm",
+      "purpose": "Development-only query inspection.",
+      "scope": "optional",
+      "version": {
+        "candidate": "5.101.4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tanstack/react-query-devtools",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12"
+    },
+    {
+      "name": "@tanstack/react-virtual",
+      "ecosystem": "npm",
+      "purpose": "List virtualization.",
+      "scope": "optional",
+      "version": {
+        "candidate": "3.14.9",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tanstack/react-virtual",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal only. Add when measurements justify virtualization (rules/stack/react.md)."
+    },
+    {
+      "name": "@tiptap/react",
+      "ecosystem": "npm",
+      "purpose": "Rich-text editor capability.",
+      "scope": "optional",
+      "version": {
+        "candidate": "3.30.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tiptap/react",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal only. Portal also declares @tiptap/starter-kit, @tiptap/pm, and extensions at 3.30.5; select the family together after accessibility, size, license, and workload review."
+    },
+    {
+      "name": "pdfjs-dist",
+      "ecosystem": "npm",
+      "purpose": "PDF file viewing capability.",
+      "scope": "optional",
+      "version": {
+        "candidate": "4.10.38",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/pdfjs-dist",
+      "license": "Apache-2.0",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal only. Add after accessibility, size, license, and workload review."
+    },
+    {
+      "name": "storybook",
+      "ecosystem": "npm",
+      "purpose": "Component previews when component coverage justifies them.",
+      "scope": "optional",
+      "version": {
+        "candidate": "10.6.6",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/storybook",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Portal only (with @storybook/react-vite and @storybook/addon-a11y 10.6.6)."
+    }
+  ],
+  "seedSources": [
+    "D:/madhan-projects/nalsoft/products/nalsoft-portal/package.json",
+    "D:/madhan-projects/nalsoft/products/timecapture-react/package.json",
+    "D:/madhan-projects/nalsoft/products/nalsoft-portal/docs/06-api-design/tooling/package.json",
+    "D:/madhan-projects/nalsoft/products/timecapture-react/docs/06-api-design/tooling/package.json",
+    "plugins/react-sdlc/skills/react-bootstrap/templates/package.deps.verified.json (retained Dev Brain template, not a product manifest)"
+  ],
+  "notes": [
+    "Candidate versions come from product manifests and the retained react-bootstrap template. A seed source is not verification; every entry stays candidate until fixture evidence exists.",
+    "A range written as 'a - b' spans differing Portal and TimeCapture declarations. It records the disagreement; it does not align the products (plan section 4).",
+    "License from the declared license field in installed product node_modules package.json. UNKNOWN means no installed copy was inspected.",
+    "UNSEEDED means no inspected manifest declares the package. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit.",
+    "HTTPS needs no extra package; keep normal TLS verification (plan section 4, cross-stack contracts).",
+    "Portal-only optional capabilities (three, motion, @fontsource-variable/*) remain product choices and are not listed."
+  ]
+}

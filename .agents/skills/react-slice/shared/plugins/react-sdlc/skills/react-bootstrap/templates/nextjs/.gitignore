@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.brain/evidence/
+.brain/backup/
+.brain/.journal.json

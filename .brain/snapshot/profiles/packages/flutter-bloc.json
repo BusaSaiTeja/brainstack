@@ -1,0 +1,111 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "flutter-bloc",
+  "title": "New-app BLoC framework additions (Cubit and Bloc)",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "flutter"
+  ],
+  "toolchain": {},
+  "packages": [
+    {
+      "name": "flutter_bloc",
+      "ecosystem": "pub",
+      "purpose": "BLoC framework: Cubit for straightforward features, Bloc for event-driven workflows (FLUTTER-01).",
+      "scope": "required",
+      "version": {
+        "candidate": "9.1.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/flutter_bloc",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-slice and flutter-verify pins. flutter-bootstrap SKILL.md still lists ^8.1.0; the conflict is reported. License from pub cache flutter_bloc-9.1.1."
+    },
+    {
+      "name": "bloc_test",
+      "ecosystem": "pub",
+      "purpose": "Cubit and Bloc state transition tests.",
+      "scope": "required",
+      "version": {
+        "candidate": "10.0.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/bloc_test",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-verify pin, which discloses its staleness against bloc 9.2.1. License from pub cache bloc_test-10.0.0."
+    },
+    {
+      "name": "bloc_concurrency",
+      "ecosystem": "pub",
+      "purpose": "Event transformers for an explicit event-processing policy.",
+      "scope": "conditional",
+      "condition": "A Bloc needs a declared concurrent, sequential, restartable, or droppable policy.",
+      "version": {
+        "candidate": "0.3.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/bloc_concurrency",
+      "license": "UNKNOWN",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-slice pin. Not present in the local pub cache."
+    },
+    {
+      "name": "mocktail",
+      "ecosystem": "pub",
+      "purpose": "Test doubles for repository and service fakes.",
+      "scope": "optional",
+      "version": {
+        "candidate": "1.0.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/mocktail",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-verify pin. License from pub cache mocktail-1.0.5."
+    },
+    {
+      "name": "very_good_analysis",
+      "ecosystem": "other",
+      "purpose": "Vendored analyzer ruleset with a brownfield suppression ledger.",
+      "scope": "required",
+      "version": {
+        "candidate": "10.3.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://github.com/VeryGoodOpenSource/very_good_analysis/blob/v10.3.0/lib/analysis_options.10.3.0.yaml",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "flutter-bootstrap vendors the ruleset as analysis_options.yaml; it is not a pub dependency. License as declared in that vendored file header. flutter-bootstrap SKILL.md also lists very_good_analysis ^6.0.0; the conflict is reported."
+    }
+  ],
+  "seedSources": [
+    "plugins/flutter-sdlc/skills/flutter-slice/SKILL.md (retained Dev Brain plugin pin, not a product manifest)",
+    "plugins/flutter-sdlc/skills/flutter-verify/SKILL.md (retained Dev Brain plugin pin, not a product manifest)",
+    "plugins/flutter-sdlc/skills/flutter-bootstrap/analysis_options.yaml (retained vendored ruleset header)"
+  ],
+  "notes": [
+    "No inspected product manifest declares the BLoC packages. Candidates come from retained flutter-sdlc pins; a plugin pin is not verification.",
+    "The BLoC framework supports Cubit and Bloc. This is one framework choice, not two competing state stacks (plan section 4).",
+    "Retain get_it only where adopted; constructor injection is the default (flutter record)."
+  ]
+}

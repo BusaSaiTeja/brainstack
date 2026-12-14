@@ -1,0 +1,2031 @@
+{
+  "schemaVersion": 1,
+  "profileId": "nalsoft-timecapture-v1",
+  "snapshotDate": "2026-11-12",
+  "status": "structural-source-captured; generation-and-runtime-validation-pending",
+  "sourceRoot": "D:/madhan-projects/nalsoft/products/timecapture-react",
+  "sourceState": "working-tree snapshot; per-file hashes bind this structural reference",
+  "requiredFor": [
+    "product-prd",
+    "application-design",
+    "architecture"
+  ],
+  "fidelityRules": [
+    "Preserve heading levels, section order, document-control field names, table column order, and architecture chapter filenames.",
+    "Use the canonical TC-PRD.md and TC-MD050-Application-Design.md; PRD.md is an index, and parity drafts are not the canonical template.",
+    "Product name/code, application ID, people, dates, business domain labels and page instances are explicit parameters; never copy TimeCapture facts into another product.",
+    "Transactions repeats one Page block per approved target page. The 18 source pages are reference instances, not a required scope for another application.",
+    "Keep unknown required sections with GAP, owner and acceptance condition. Use justified NOT APPLICABLE instead of fabricated functionality.",
+    "Architecture uses README, chapters 01 through 16, and supporting context-tooling, project-structure and reference-adaptation files.",
+    "Preserve cross-stack architecture structure; write applicable React, Flutter, API and database content under the owned sections.",
+    "Source documents evolve only through an explicit reviewed profile update; do not pull moving source during generation."
+  ],
+  "productParameters": [
+    "PRODUCT_NAME",
+    "APP_CODE",
+    "APPLICATION_ID",
+    "PRIMARY_FEATURE",
+    "PRIMARY_DETAIL",
+    "DECISION_ACTOR",
+    "REFERENCE_APP",
+    "PAGES",
+    "OWNER_MAP",
+    "EVIDENCE"
+  ],
+  "documents": [
+    {
+      "sourcePath": "docs/01-product/TC-PRD.md",
+      "sha256": "2369a4185014e494a0adc1765153332c2d206140b85b813f2e93574a9c9b270e",
+      "headings": [
+        {
+          "level": 1,
+          "title": "TimeCapture — Product Requirements Document",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "1. Product summary and problem",
+          "line": 19
+        },
+        {
+          "level": 2,
+          "title": "2. Outcomes and success measures",
+          "line": 37
+        },
+        {
+          "level": 2,
+          "title": "3. Users and access principles",
+          "line": 54
+        },
+        {
+          "level": 3,
+          "title": "3.1 Users and responsibilities",
+          "line": 59
+        },
+        {
+          "level": 3,
+          "title": "3.2 App 67 access composition",
+          "line": 77
+        },
+        {
+          "level": 3,
+          "title": "3.3 Screen, record and report scopes",
+          "line": 96
+        },
+        {
+          "level": 3,
+          "title": "3.4 Login, session and sign-out",
+          "line": 152
+        },
+        {
+          "level": 3,
+          "title": "3.5 Provisioning, revocation and migration",
+          "line": 166
+        },
+        {
+          "level": 3,
+          "title": "3.6 Legacy role catalogue — migration evidence only",
+          "line": 179
+        },
+        {
+          "level": 2,
+          "title": "4. Scope and priorities",
+          "line": 208
+        },
+        {
+          "level": 2,
+          "title": "5. Functional requirements and acceptance",
+          "line": 233
+        },
+        {
+          "level": 2,
+          "title": "6. Quality and control requirements",
+          "line": 265
+        },
+        {
+          "level": 2,
+          "title": "7. Data ownership and dependencies",
+          "line": 282
+        },
+        {
+          "level": 2,
+          "title": "8. Release approach and acceptance",
+          "line": 301
+        },
+        {
+          "level": 2,
+          "title": "9. Risks and decisions required",
+          "line": 350
+        },
+        {
+          "level": 2,
+          "title": "10. Supporting documents and change control",
+          "line": 377
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document"
+          ],
+          "line": 3,
+          "columns": [
+            "Document control",
+            "Value"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "2. Outcomes and success measures"
+          ],
+          "line": 39,
+          "columns": [
+            "Outcome",
+            "Measure",
+            "Measurement and ownership"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "3. Users and access principles",
+            "3.1 Users and responsibilities"
+          ],
+          "line": 61,
+          "columns": [
+            "User group",
+            "Primary need and authority boundary"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "3. Users and access principles",
+            "3.2 App 67 access composition"
+          ],
+          "line": 82,
+          "columns": [
+            "Input",
+            "Target requirement"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "3. Users and access principles",
+            "3.3 Screen, record and report scopes"
+          ],
+          "line": 102,
+          "columns": [
+            "Proposed group",
+            "Screens",
+            "Additional rule"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "3. Users and access principles",
+            "3.3 Screen, record and report scopes"
+          ],
+          "line": 114,
+          "columns": [
+            "Timesheet actor",
+            "Visible records",
+            "Permitted changes"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "3. Users and access principles",
+            "3.3 Screen, record and report scopes"
+          ],
+          "line": 128,
+          "columns": [
+            "App 67 grant",
+            "Relevant report group",
+            "Admin flag",
+            "Result"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "3. Users and access principles",
+            "3.6 Legacy role catalogue — migration evidence only"
+          ],
+          "line": 186,
+          "columns": [
+            "Legacy role",
+            "Legacy screen/behavior"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "4. Scope and priorities"
+          ],
+          "line": 216,
+          "columns": [
+            "Scope",
+            "Included capabilities"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "5. Functional requirements and acceptance"
+          ],
+          "line": 237,
+          "columns": [
+            "ID",
+            "Priority",
+            "Requirement",
+            "Acceptance criteria"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "6. Quality and control requirements"
+          ],
+          "line": 267,
+          "columns": [
+            "ID",
+            "Requirement",
+            "Acceptance evidence"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "7. Data ownership and dependencies"
+          ],
+          "line": 284,
+          "columns": [
+            "Dependency",
+            "Product boundary"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "8. Release approach and acceptance"
+          ],
+          "line": 303,
+          "columns": [
+            "Stage",
+            "Exit condition"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "9. Risks and decisions required"
+          ],
+          "line": 354,
+          "columns": [
+            "ID",
+            "Decision or risk",
+            "Accountable role / resolution point"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Product Requirements Document",
+            "10. Supporting documents and change control"
+          ],
+          "line": 379,
+          "columns": [
+            "Document",
+            "Responsibility"
+          ]
+        }
+      ],
+      "documentControlFields": [
+        "Product",
+        "Document type",
+        "File format",
+        "Version",
+        "Status",
+        "Prepared",
+        "Revised",
+        "Audience",
+        "Accountability"
+      ]
+    },
+    {
+      "sourcePath": "docs/02-application-design/TC-MD050-Application-Design.md",
+      "sha256": "87dab92a0ab0f3cb0a47a1eb738ad822c2b87e208b0e1dceaacde6d19b1b190c",
+      "headings": [
+        {
+          "level": 1,
+          "title": "TimeCapture — Application Design Document",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Version history",
+          "line": 15
+        },
+        {
+          "level": 1,
+          "title": "1. Introduction and scope",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "1.1 Functional coverage",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "1.2 Information hierarchy and navigation",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "title": "1.3 Access and record scope",
+          "line": 48
+        },
+        {
+          "level": 3,
+          "title": "Functional IDCS catalogue",
+          "line": 61
+        },
+        {
+          "level": 3,
+          "title": "Report scope",
+          "line": 81
+        },
+        {
+          "level": 3,
+          "title": "Timesheet action scope",
+          "line": 102
+        },
+        {
+          "level": 3,
+          "title": "Provisioning and revocation",
+          "line": 113
+        },
+        {
+          "level": 2,
+          "title": "1.4 Shared interaction and data rules",
+          "line": 125
+        },
+        {
+          "level": 1,
+          "title": "2. End-to-end flows",
+          "line": 134
+        },
+        {
+          "level": 1,
+          "title": "Transactions",
+          "line": 146
+        },
+        {
+          "level": 2,
+          "title": "Page 1: Sign In and Sign Out",
+          "line": 148
+        },
+        {
+          "level": 2,
+          "title": "Page 2: Home and Navigation",
+          "line": 169
+        },
+        {
+          "level": 2,
+          "title": "Page 3: Employee Timesheet Search",
+          "line": 175
+        },
+        {
+          "level": 2,
+          "title": "Page 4: Daily Timesheet Details and Effort",
+          "line": 191
+        },
+        {
+          "level": 2,
+          "title": "Page 5: Timesheet — Manager",
+          "line": 219
+        },
+        {
+          "level": 2,
+          "title": "Page 6: Manager View Dashboard",
+          "line": 225
+        },
+        {
+          "level": 2,
+          "title": "Page 7: Timesheet Details",
+          "line": 233
+        },
+        {
+          "level": 2,
+          "title": "Page 8: Month End Summary",
+          "line": 239
+        },
+        {
+          "level": 2,
+          "title": "Page 9: Employee Data and Week-Off Dependency",
+          "line": 245
+        },
+        {
+          "level": 2,
+          "title": "Page 10: Client Project Master",
+          "line": 259
+        },
+        {
+          "level": 2,
+          "title": "Page 11: Project Details",
+          "line": 274
+        },
+        {
+          "level": 2,
+          "title": "Page 12: Ongoing Support",
+          "line": 280
+        },
+        {
+          "level": 2,
+          "title": "Page 13: Support 360",
+          "line": 286
+        },
+        {
+          "level": 2,
+          "title": "Page 14: Support Employee — All Clients",
+          "line": 292
+        },
+        {
+          "level": 2,
+          "title": "Page 15: Support Log",
+          "line": 298
+        },
+        {
+          "level": 2,
+          "title": "Page 16: Ongoing Projects & CRs Summary",
+          "line": 304
+        },
+        {
+          "level": 2,
+          "title": "Page 17: Project 360",
+          "line": 310
+        },
+        {
+          "level": 2,
+          "title": "Page 18: Employee 360",
+          "line": 316
+        },
+        {
+          "level": 1,
+          "title": "Other information",
+          "line": 322
+        },
+        {
+          "level": 2,
+          "title": "Data and integration boundaries",
+          "line": 324
+        },
+        {
+          "level": 2,
+          "title": "Design boundaries and open decisions",
+          "line": 336
+        },
+        {
+          "level": 2,
+          "title": "Verification and acceptance",
+          "line": 344
+        },
+        {
+          "level": 2,
+          "title": "Decision register",
+          "line": 350
+        },
+        {
+          "level": 1,
+          "title": "Traceability",
+          "line": 375
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "TimeCapture — Application Design Document"
+          ],
+          "line": 3,
+          "columns": [
+            "Document control",
+            "Value"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture — Application Design Document",
+            "Version history"
+          ],
+          "line": 17,
+          "columns": [
+            "Version",
+            "Date",
+            "Changes"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.1 Functional coverage"
+          ],
+          "line": 32,
+          "columns": [
+            "Area",
+            "Capabilities",
+            "Pages"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope"
+          ],
+          "line": 52,
+          "columns": [
+            "Input",
+            "Target use"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope",
+            "Functional IDCS catalogue"
+          ],
+          "line": 65,
+          "columns": [
+            "Proposed group",
+            "Functional area",
+            "Additional rules"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope",
+            "Functional IDCS catalogue"
+          ],
+          "line": 72,
+          "columns": [
+            "Access or migration rule",
+            "Requirement"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope",
+            "Report scope"
+          ],
+          "line": 85,
+          "columns": [
+            "App 67 grant",
+            "Relevant report group",
+            "Admin flag",
+            "Result"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope",
+            "Report scope"
+          ],
+          "line": 92,
+          "columns": [
+            "Control",
+            "Requirement"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope",
+            "Timesheet action scope"
+          ],
+          "line": 104,
+          "columns": [
+            "Actor",
+            "Visible records",
+            "Actions and restrictions"
+          ]
+        },
+        {
+          "section": [
+            "1. Introduction and scope",
+            "1.3 Access and record scope",
+            "Provisioning and revocation"
+          ],
+          "line": 115,
+          "columns": [
+            "Area",
+            "Requirement"
+          ]
+        },
+        {
+          "section": [
+            "2. End-to-end flows"
+          ],
+          "line": 136,
+          "columns": [
+            "Journey",
+            "Flow",
+            "Completion condition"
+          ]
+        },
+        {
+          "section": [
+            "Transactions",
+            "Page 3: Employee Timesheet Search"
+          ],
+          "line": 181,
+          "columns": [
+            "Action / rule",
+            "Design"
+          ]
+        },
+        {
+          "section": [
+            "Transactions",
+            "Page 4: Daily Timesheet Details and Effort"
+          ],
+          "line": 199,
+          "columns": [
+            "Tab",
+            "Principal fields and behavior"
+          ]
+        },
+        {
+          "section": [
+            "Transactions",
+            "Page 4: Daily Timesheet Details and Effort"
+          ],
+          "line": 209,
+          "columns": [
+            "Action",
+            "Required transition and feedback"
+          ]
+        },
+        {
+          "section": [
+            "Transactions",
+            "Page 10: Client Project Master"
+          ],
+          "line": 265,
+          "columns": [
+            "Level",
+            "Required integrity"
+          ]
+        },
+        {
+          "section": [
+            "Other information",
+            "Data and integration boundaries"
+          ],
+          "line": 326,
+          "columns": [
+            "Data / dependency",
+            "Ownership and design implications"
+          ]
+        },
+        {
+          "section": [
+            "Other information",
+            "Decision register"
+          ],
+          "line": 354,
+          "columns": [
+            "ID",
+            "Decision and accountable owner"
+          ]
+        },
+        {
+          "section": [
+            "Traceability"
+          ],
+          "line": 377,
+          "columns": [
+            "Design",
+            "Requirements",
+            "Principal evidence in supplied application root"
+          ]
+        }
+      ],
+      "documentControlFields": [
+        "Product",
+        "Document",
+        "Version",
+        "Status",
+        "Prepared",
+        "Revised",
+        "Design status",
+        "Evidence",
+        "Decision owners"
+      ]
+    },
+    {
+      "sourcePath": "docs/03-architecture/01-what-this-app-is.md",
+      "sha256": "13fc754696b72da1ca15f637957136a46a7cd1550471b9d5f2c7d8a11e2e0291",
+      "headings": [
+        {
+          "level": 1,
+          "title": "1. What This App Is",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Users and journeys",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "Current repository boundary",
+          "line": 27
+        },
+        {
+          "level": 2,
+          "title": "External owners",
+          "line": 36
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "1. What This App Is",
+            "Users and journeys"
+          ],
+          "line": 12,
+          "columns": [
+            "User",
+            "Main journey",
+            "Boundary"
+          ]
+        },
+        {
+          "section": [
+            "1. What This App Is",
+            "External owners"
+          ],
+          "line": 38,
+          "columns": [
+            "System",
+            "Responsibility",
+            "Implementation dependency"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/02-system-design.md",
+      "sha256": "b65ce5f1499d2b2db087cb834eb2f2e3c8ddee72b72dea654f8af1f91727ef6e",
+      "headings": [
+        {
+          "level": 1,
+          "title": "2. System Design",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "2.1 Status, purpose and decision scope",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "2.2 Technology stack and rationale",
+          "line": 31
+        },
+        {
+          "level": 2,
+          "title": "2.3 Runtime topology, modules and trust boundaries",
+          "line": 58
+        },
+        {
+          "level": 2,
+          "title": "2.4 Database design and data authority",
+          "line": 107
+        },
+        {
+          "level": 3,
+          "title": "Database choice and ownership",
+          "line": 109
+        },
+        {
+          "level": 3,
+          "title": "Persistence boundaries and invariants",
+          "line": 129
+        },
+        {
+          "level": 3,
+          "title": "Query/index design",
+          "line": 154
+        },
+        {
+          "level": 2,
+          "title": "2.5 Concurrency, transactions and duplicate commands",
+          "line": 162
+        },
+        {
+          "level": 3,
+          "title": "Optimistic editing with short database locks",
+          "line": 164
+        },
+        {
+          "level": 3,
+          "title": "Cross-day and master invariants",
+          "line": 181
+        },
+        {
+          "level": 3,
+          "title": "Command transaction boundary",
+          "line": 214
+        },
+        {
+          "level": 3,
+          "title": "Idempotency and ambiguous outcomes",
+          "line": 247
+        },
+        {
+          "level": 3,
+          "title": "Writer inventory and cutover",
+          "line": 265
+        },
+        {
+          "level": 2,
+          "title": "2.6 API, cache and interaction contracts",
+          "line": 273
+        },
+        {
+          "level": 2,
+          "title": "2.7 Identity, authorization and session placement",
+          "line": 306
+        },
+        {
+          "level": 2,
+          "title": "2.8 Reporting, caching and external integration",
+          "line": 335
+        },
+        {
+          "level": 3,
+          "title": "Reporting consistency and bounded work",
+          "line": 337
+        },
+        {
+          "level": 3,
+          "title": "External data and authority",
+          "line": 367
+        },
+        {
+          "level": 2,
+          "title": "2.9 Reliable notifications and background work",
+          "line": 381
+        },
+        {
+          "level": 2,
+          "title": "2.10 Deployment, scaling and resource limits",
+          "line": 416
+        },
+        {
+          "level": 3,
+          "title": "Initial topology and scale boundaries",
+          "line": 418
+        },
+        {
+          "level": 3,
+          "title": "Database connection budget",
+          "line": 437
+        },
+        {
+          "level": 3,
+          "title": "Scaling triggers and bottleneck response",
+          "line": 466
+        },
+        {
+          "level": 2,
+          "title": "2.11 Workload, performance budgets and verification",
+          "line": 481
+        },
+        {
+          "level": 2,
+          "title": "2.12 Availability, failure handling and recovery",
+          "line": 526
+        },
+        {
+          "level": 2,
+          "title": "2.13 Observability and operating controls",
+          "line": 556
+        },
+        {
+          "level": 2,
+          "title": "2.14 Delivery plan and architecture acceptance",
+          "line": 578
+        },
+        {
+          "level": 3,
+          "title": "Decisions still needing accountable confirmation",
+          "line": 609
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "2. System Design",
+            "2.1 Status, purpose and decision scope"
+          ],
+          "line": 10,
+          "columns": [
+            "Evidence label",
+            "Meaning"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.2 Technology stack and rationale"
+          ],
+          "line": 33,
+          "columns": [
+            "Layer",
+            "Current evidence",
+            "Proposed target and reason"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.3 Runtime topology, modules and trust boundaries"
+          ],
+          "line": 91,
+          "columns": [
+            "Module/boundary",
+            "Responsibility",
+            "Enforcement"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.4 Database design and data authority",
+            "Database choice and ownership"
+          ],
+          "line": 116,
+          "columns": [
+            "Data",
+            "Authoritative owner",
+            "Integration design"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.5 Concurrency, transactions and duplicate commands",
+            "Cross-day and master invariants"
+          ],
+          "line": 193,
+          "columns": [
+            "Race",
+            "Mechanism",
+            "Expected outcome"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.6 API, cache and interaction contracts"
+          ],
+          "line": 282,
+          "columns": [
+            "Concern",
+            "Proposed behavior"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.8 Reporting, caching and external integration",
+            "External data and authority"
+          ],
+          "line": 369,
+          "columns": [
+            "Dependency",
+            "Normal behavior",
+            "Failure/refresh behavior"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.10 Deployment, scaling and resource limits",
+            "Initial topology and scale boundaries"
+          ],
+          "line": 420,
+          "columns": [
+            "Tier",
+            "Proposed initial model",
+            "Scaling method and limit"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.10 Deployment, scaling and resource limits",
+            "Scaling triggers and bottleneck response"
+          ],
+          "line": 468,
+          "columns": [
+            "Observed signal",
+            "Investigate/change"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.11 Workload, performance budgets and verification"
+          ],
+          "line": 487,
+          "columns": [
+            "Input",
+            "Required measurement"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.11 Workload, performance budgets and verification"
+          ],
+          "line": 502,
+          "columns": [
+            "Measure",
+            "Proposed budget",
+            "Evidence needed"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.12 Availability, failure handling and recovery"
+          ],
+          "line": 528,
+          "columns": [
+            "Failure",
+            "Required behavior"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.13 Observability and operating controls"
+          ],
+          "line": 563,
+          "columns": [
+            "Signal",
+            "Purpose/owner"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.14 Delivery plan and architecture acceptance"
+          ],
+          "line": 596,
+          "columns": [
+            "Verification",
+            "Required acceptance evidence"
+          ]
+        },
+        {
+          "section": [
+            "2. System Design",
+            "2.14 Delivery plan and architecture acceptance",
+            "Decisions still needing accountable confirmation"
+          ],
+          "line": 614,
+          "columns": [
+            "Decision / PRD link",
+            "Owner",
+            "Acceptance condition"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/03-the-big-picture.md",
+      "sha256": "c18f0a92c304fd2f92e6b401a77e560ead3ad7842ed65c786244cd5cb0a7b2d3",
+      "headings": [
+        {
+          "level": 1,
+          "title": "3. Layers and Folder Ownership",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Dependency direction",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Target feature ownership",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "Technology responsibilities",
+          "line": 48
+        },
+        {
+          "level": 2,
+          "title": "Shared and centralized contracts",
+          "line": 65
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "3. Layers and Folder Ownership",
+            "Target feature ownership"
+          ],
+          "line": 30,
+          "columns": [
+            "Owner",
+            "Screens",
+            "Responsibility"
+          ]
+        },
+        {
+          "section": [
+            "3. Layers and Folder Ownership",
+            "Technology responsibilities"
+          ],
+          "line": 50,
+          "columns": [
+            "Mechanism",
+            "Role"
+          ]
+        },
+        {
+          "section": [
+            "3. Layers and Folder Ownership",
+            "Shared and centralized contracts"
+          ],
+          "line": 67,
+          "columns": [
+            "Location",
+            "Ownership"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/04-startup-and-boot.md",
+      "sha256": "8f52b7d6940e5528656fdebe702841d2d1f4dbe6bd2e555360f3b5ff42792299",
+      "headings": [
+        {
+          "level": 1,
+          "title": "4. Startup and Boot",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Current boot sequence",
+          "line": 5
+        },
+        {
+          "level": 3,
+          "title": "Workspace bootstrap screen",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "Proposed authenticated boot",
+          "line": 44
+        },
+        {
+          "level": 2,
+          "title": "Composition responsibilities",
+          "line": 66
+        },
+        {
+          "level": 2,
+          "title": "Required evidence",
+          "line": 77
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "4. Startup and Boot",
+            "Current boot sequence",
+            "Workspace bootstrap screen"
+          ],
+          "line": 27,
+          "columns": [
+            "Path",
+            "What the person sees"
+          ]
+        },
+        {
+          "section": [
+            "4. Startup and Boot",
+            "Composition responsibilities"
+          ],
+          "line": 68,
+          "columns": [
+            "Location",
+            "Proposed change"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/05-routing-and-navigation.md",
+      "sha256": "ec9f4ab604da24c95cb4cbe2caea5a2fca069d5860b711a76f83dfd44d88bce8",
+      "headings": [
+        {
+          "level": 1,
+          "title": "5. Routing and Navigation",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Current routes and target policy",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Proposed screen map",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "Guard and shell composition",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "Filters, return context, and unsaved changes",
+          "line": 77
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "5. Routing and Navigation",
+            "Proposed screen map"
+          ],
+          "line": 23,
+          "columns": [
+            "Screen",
+            "Proposed path",
+            "Feature owner",
+            "Scope or capability"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/06-authentication-and-access.md",
+      "sha256": "3ca13e11955429d369a33d2a42a7a93667fd991825c13b015c8c170cdd5be985",
+      "headings": [
+        {
+          "level": 1,
+          "title": "6. Authentication and Access",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Current mechanisms and target authority",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "Authentication sequence",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "Access composition",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "title": "Record and action policy",
+          "line": 67
+        },
+        {
+          "level": 2,
+          "title": "Refresh, replay, and logout",
+          "line": 91
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "6. Authentication and Access",
+            "Access composition"
+          ],
+          "line": 50,
+          "columns": [
+            "Input",
+            "Target rule"
+          ]
+        },
+        {
+          "section": [
+            "6. Authentication and Access",
+            "Record and action policy"
+          ],
+          "line": 69,
+          "columns": [
+            "Actor/context",
+            "Authorized read",
+            "Change authority"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/07-data-flow.md",
+      "sha256": "1565d4104be8e94f74c5bc4e07e41f5511b48c52d97cdc96815dbc320ca8bf1b",
+      "headings": [
+        {
+          "level": 1,
+          "title": "7. Data Flow",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Read boundary",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Proposed operation families",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "Save and command flow",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "title": "Invalidation and recovery",
+          "line": 73
+        },
+        {
+          "level": 2,
+          "title": "Errors and retry ownership",
+          "line": 88
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "7. Data Flow",
+            "Proposed operation families"
+          ],
+          "line": 34,
+          "columns": [
+            "Owner",
+            "Reads",
+            "Writes",
+            "Contract decisions before implementation"
+          ]
+        },
+        {
+          "section": [
+            "7. Data Flow",
+            "Invalidation and recovery"
+          ],
+          "line": 75,
+          "columns": [
+            "Confirmed change",
+            "Reads to invalidate or reconcile"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/08-state-management.md",
+      "sha256": "6c7bcdda503508a2b093d9637027ccf1857335ec60e251c796e3a63fe7a20ab8",
+      "headings": [
+        {
+          "level": 1,
+          "title": "8. State Management",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "State owners",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Query-key contract",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "Identity lifecycle",
+          "line": 48
+        },
+        {
+          "level": 2,
+          "title": "Drafts and conflicts",
+          "line": 69
+        },
+        {
+          "level": 2,
+          "title": "Freshness and invalidation",
+          "line": 81
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "8. State Management",
+            "State owners"
+          ],
+          "line": 10,
+          "columns": [
+            "State",
+            "Owner",
+            "Lifetime"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/09-feature-anatomy.md",
+      "sha256": "0beb6b829688962f0b20afd0a7a08a2ab45979f41579c8f1d535802a6f555217",
+      "headings": [
+        {
+          "level": 1,
+          "title": "9. Anatomy of a Feature",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Why the timesheets slice owns entry and review",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "A daily detail read",
+          "line": 46
+        },
+        {
+          "level": 2,
+          "title": "A manager decision",
+          "line": 57
+        },
+        {
+          "level": 2,
+          "title": "Cross-feature interaction",
+          "line": 68
+        },
+        {
+          "level": 2,
+          "title": "Completion contract",
+          "line": 81
+        }
+      ],
+      "tables": [],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/10-data-model.md",
+      "sha256": "3e34a5df5c8a9aa2702caa7d8fdec8419f5d5bc99b391188144ea09e9fba02a5",
+      "headings": [
+        {
+          "level": 1,
+          "title": "10. Data Model",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Logical model and status",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Daily consistency and transitions",
+          "line": 44
+        },
+        {
+          "level": 2,
+          "title": "Master integrity and lifecycle",
+          "line": 73
+        },
+        {
+          "level": 2,
+          "title": "Wire and frontend representations",
+          "line": 84
+        },
+        {
+          "level": 2,
+          "title": "History and cutover",
+          "line": 101
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "10. Data Model",
+            "Logical model and status"
+          ],
+          "line": 29,
+          "columns": [
+            "Concept",
+            "Source of truth",
+            "Contract responsibility"
+          ]
+        },
+        {
+          "section": [
+            "10. Data Model",
+            "Daily consistency and transitions"
+          ],
+          "line": 55,
+          "columns": [
+            "Command",
+            "Prior status",
+            "Result",
+            "Required authority/control"
+          ]
+        },
+        {
+          "section": [
+            "10. Data Model",
+            "Wire and frontend representations"
+          ],
+          "line": 86,
+          "columns": [
+            "Value",
+            "Proposed frontend rule",
+            "Wire decision still required"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/11-design-system-and-ui.md",
+      "sha256": "ac4a8f2b7b9c8cd62b7705e6768a399f04dd0f87a33dcd6fbaca7782e841f166",
+      "headings": [
+        {
+          "level": 1,
+          "title": "11. Design System and UI",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Current mechanisms and target composition",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Five data states",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "Interaction and accessibility",
+          "line": 43
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "11. Design System and UI",
+            "Current mechanisms and target composition"
+          ],
+          "line": 14,
+          "columns": [
+            "Screens",
+            "Template",
+            "Feature responsibility"
+          ]
+        },
+        {
+          "section": [
+            "11. Design System and UI",
+            "Five data states"
+          ],
+          "line": 30,
+          "columns": [
+            "State",
+            "Required behavior"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/12-testing-and-quality.md",
+      "sha256": "70d41b0962c410a30ad5c9ffc473b8474ca0a9a8358727cb5c1f0af57fed9edb",
+      "headings": [
+        {
+          "level": 1,
+          "title": "12. Testing and Quality Gates",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Evidence by boundary",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Commands and honest status",
+          "line": 31
+        },
+        {
+          "level": 2,
+          "title": "Release gaps",
+          "line": 53
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "12. Testing and Quality Gates",
+            "Evidence by boundary"
+          ],
+          "line": 11,
+          "columns": [
+            "Boundary",
+            "Meaningful evidence",
+            "Requirement"
+          ]
+        },
+        {
+          "section": [
+            "12. Testing and Quality Gates",
+            "Commands and honest status"
+          ],
+          "line": 33,
+          "columns": [
+            "Command",
+            "What it proves"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/13-build-and-deploy.md",
+      "sha256": "a1153913bc13dccf00c402fe7a65294fa612e845a7cfa0e0973bbbc325f345bc",
+      "headings": [
+        {
+          "level": 1,
+          "title": "13. Build and Deployment",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Current build and hosting mechanisms",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Static-host contract",
+          "line": 31
+        },
+        {
+          "level": 2,
+          "title": "Proposed production boundary",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "title": "Release and recovery",
+          "line": 57
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "13. Build and Deployment",
+            "Current build and hosting mechanisms"
+          ],
+          "line": 17,
+          "columns": [
+            "Configuration",
+            "Owner and purpose",
+            "Exposure"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/14-your-first-change.md",
+      "sha256": "1fab1754b48c5eaec329b04b9e1583fe5c73c6ac9c1e454fb09067d9f2bea73a",
+      "headings": [
+        {
+          "level": 1,
+          "title": "14. Your First Change",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "First business-enabling slice: identity and shell",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Next vertical slice",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Completion evidence",
+          "line": 34
+        }
+      ],
+      "tables": [],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/15-glossary.md",
+      "sha256": "b4f138a39c71077fcb598272dcd062386dbf131b4802c451ae7b605fa08c52f5",
+      "headings": [
+        {
+          "level": 1,
+          "title": "15. Glossary",
+          "line": 1
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "15. Glossary"
+          ],
+          "line": 5,
+          "columns": [
+            "Term",
+            "Meaning in this application"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/16-code-review-protocol.md",
+      "sha256": "221b2efe32b914f006ea238e735d359ba7f711b1028b10fc5a45fe6bddbe0181",
+      "headings": [
+        {
+          "level": 1,
+          "title": "16. Code review protocol",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "1. Review order",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "2. The six layers",
+          "line": 19
+        },
+        {
+          "level": 3,
+          "title": "Layer 1: Database invariants and concurrency",
+          "line": 21
+        },
+        {
+          "level": 3,
+          "title": "Layer 2: Transport and wire contract",
+          "line": 31
+        },
+        {
+          "level": 3,
+          "title": "Layer 3: Adapter and mock parity",
+          "line": 42
+        },
+        {
+          "level": 3,
+          "title": "Layer 4: Cache behavior",
+          "line": 51
+        },
+        {
+          "level": 3,
+          "title": "Layer 5: User interaction and performance",
+          "line": 61
+        },
+        {
+          "level": 3,
+          "title": "Layer 6: Access verification",
+          "line": 71
+        },
+        {
+          "level": 2,
+          "title": "3. Validation and findings",
+          "line": 81
+        }
+      ],
+      "tables": [],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/context-tooling.md",
+      "sha256": "5494352d1ef9a82145558bc7d9d7252c3c3ac69e430bcb30937f904bf529d42d",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Context setup and readiness",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "First setup",
+          "line": 11
+        },
+        {
+          "level": 2,
+          "title": "Install the required CLIs",
+          "line": 27
+        },
+        {
+          "level": 2,
+          "title": "Maintenance",
+          "line": 41
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "Context setup and readiness"
+          ],
+          "line": 5,
+          "columns": [
+            "Tier",
+            "Artifact",
+            "Readiness evidence"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/project-structure.md",
+      "sha256": "dc36c3c2e35418d3e4ee041cf2a156168f68b5a46c6a61da5deee81cf00b837e",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Project Structure",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Current source",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Proposed additions",
+          "line": 64
+        }
+      ],
+      "tables": [],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/README.md",
+      "sha256": "41510c2c9bd16451b8cfec9e51118e8259d89734c5486f02ca092758f5f60e79",
+      "headings": [
+        {
+          "level": 1,
+          "title": "TimeCapture Application Architecture",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Implementation status",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Start here",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Implementation and evidence",
+          "line": 57
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "TimeCapture Application Architecture",
+            "Implementation status"
+          ],
+          "line": 9,
+          "columns": [
+            "Area",
+            "Current evidence",
+            "Target design"
+          ]
+        },
+        {
+          "section": [
+            "TimeCapture Application Architecture",
+            "Start here"
+          ],
+          "line": 38,
+          "columns": [
+            "Chapter",
+            "What it answers"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/03-architecture/reference-adaptation.md",
+      "sha256": "527c66598fa48599a71db89a91926ae57b092be4f862edd8d2b0833ad1b9d2b8",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Nalsoft Portal Reference Adaptation",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "Evidence and status",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Decisions requiring TimeCapture contracts",
+          "line": 27
+        },
+        {
+          "level": 2,
+          "title": "Implemented adaptations (TC-P01, TC-P02)",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "title": "Alignment and remaining decisions",
+          "line": 53
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "Nalsoft Portal Reference Adaptation",
+            "Evidence and status"
+          ],
+          "line": 15,
+          "columns": [
+            "Reference evidence",
+            "Useful mechanism",
+            "TimeCapture adaptation"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal Reference Adaptation",
+            "Implemented adaptations (TC-P01, TC-P02)"
+          ],
+          "line": 44,
+          "columns": [
+            "Portal behavior",
+            "TimeCapture implementation",
+            "Reason"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal Reference Adaptation",
+            "Alignment and remaining decisions"
+          ],
+          "line": 55,
+          "columns": [
+            "Conflict",
+            "Proposed interpretation",
+            "Owner and acceptance"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    }
+  ]
+}

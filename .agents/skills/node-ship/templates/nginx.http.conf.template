@@ -1,0 +1,9 @@
+# Include once from nginx's http block.
+upstream <UPSTREAM_NAME> {
+    server 127.0.0.1:<SERVICE_PORT>;
+    keepalive 32;
+}
+
+limit_req_zone $binary_remote_addr zone=<RATE_ZONE_NAME>:10m rate=10r/s;
+# Log path only ($uri), omitting $request_uri query strings that may carry codes or state.
+log_format <LOG_FORMAT_NAME> '$time_iso8601 $request_id $request_method $uri $status $request_time $upstream_response_time';

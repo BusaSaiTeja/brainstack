@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "routing": "auto",
+  "project": {
+    "name": "brainstack"
+  },
+  "brain": {
+    "repository": "https://github.com/MobileDevNalsoft/dev-brain.git"
+  },
+  "profiles": [
+    "universal"
+  ],
+  "choices": {},
+  "plugins": [
+    "sdlc-core",
+    "docs-architect",
+    "react-sdlc",
+    "flutter-sdlc",
+    "api-architect",
+    "schema-architect",
+    "agent-sdlc",
+    "mcp-sdlc",
+    "node-sdlc"
+  ],
+  "hosts": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "cursor"
+  ],
+  "exceptions": []
+}

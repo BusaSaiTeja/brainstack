@@ -1,0 +1,153 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "backend-oracle-ords",
+  "title": "Oracle schema, PL/SQL, and ORDS backend",
+  "kind": "backend",
+  "status": "candidate",
+  "summary": "Backend-only or composable Oracle/ORDS profile: PL/SQL domain packages, one deployment file per ORDS module, canonical OpenAPI contract.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "universal"
+  ],
+  "composableWith": [
+    "web-react",
+    "web-react-pwa",
+    "web-nextjs",
+    "mobile-flutter-bloc",
+    "backend-node-service"
+  ],
+  "rules": {
+    "required": [
+      "rules/platform/backend.md",
+      "rules/stack/oracle-ords.md",
+      "rules/standards/api.md",
+      "rules/standards/identity.md"
+    ]
+  },
+  "workflows": [
+    "workflow/release-backend.md"
+  ],
+  "skills": [
+    "api-architect/api-contract",
+    "api-architect/api-emit-handler",
+    "api-architect/api-collection",
+    "api-architect/api-audit",
+    "api-architect/api-publish",
+    "api-architect/api-document",
+    "schema-architect/schema-model",
+    "schema-architect/schema-emit",
+    "schema-architect/schema-document",
+    "schema-architect/schema-audit",
+    "schema-architect/schema-promote",
+    "schema-architect/plsql-conventions"
+  ],
+  "packages": [
+    "oracle-ords"
+  ],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json",
+      "profiles/documents/nalsoft-structure.json"
+    ],
+    "notes": "API design (MD.060) and database design (MD.070) follow the Portal structures; the canonical contract is docs/06-api-design/openapi.yaml."
+  },
+  "checks": [
+    {
+      "id": "ords-contract-lint",
+      "description": "The canonical OpenAPI contract lints cleanly.",
+      "required": true,
+      "command": "npx @redocly/cli lint docs/06-api-design/openapi.yaml",
+      "evidence": "Exit code 0 on the pinned contract revision."
+    },
+    {
+      "id": "ords-contract-tooling-audit",
+      "description": "Contract tooling dependency advisories at high or critical severity.",
+      "required": true,
+      "command": "npm audit --audit-level=high --omit=dev --prefix docs/06-api-design/tooling",
+      "evidence": "Exit code 0, or owned, expiring allowlist entries. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "ords-module-inventory",
+      "description": "Each ORDS module file holds the complete path/method/binding inventory and matches OpenAPI and the previous module (ORDS-01, ORDS-02).",
+      "required": true,
+      "evidence": "Inventory diff per module."
+    },
+    {
+      "id": "ords-sql-compile",
+      "description": "Package specs and bodies compile; no invalid objects; privileges match the intended schema.",
+      "required": true,
+      "evidence": "Invalid-object query result. Needs a configured Oracle test schema; report NOT RUN without one."
+    },
+    {
+      "id": "ords-redeploy-twice",
+      "description": "Fresh install and complete repeated deployment keep unrelated endpoints and security associations intact (ORDS-07).",
+      "required": true,
+      "evidence": "Metadata comparison and HTTP smoke results. Needs a test schema; report NOT RUN without one."
+    },
+    {
+      "id": "ords-http-denial",
+      "description": "Malformed, missing, expired, denied, cross-user, conflicting, duplicate, and oversized requests over real HTTP.",
+      "required": true,
+      "evidence": "Request, expected status, and actual status per case."
+    },
+    {
+      "id": "ords-transaction-failure",
+      "description": "Injected failure rolls back business DML and mandatory audit together (DB-05).",
+      "required": true,
+      "evidence": "Failure injection result."
+    },
+    {
+      "id": "ords-contention",
+      "description": "Two-session races and stale versions return the contracted conflict (DB-07, DB-08).",
+      "required": true,
+      "evidence": "Race test results."
+    },
+    {
+      "id": "ords-idempotency",
+      "description": "Duplicate, changed-payload, and lost-response cases for retryable commands (DB-09).",
+      "required": true,
+      "evidence": "Test results. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "ords-pooled-session-isolation",
+      "description": "Sequential requests from different users on reused sessions never share identity or authorization (DB-11).",
+      "required": true,
+      "evidence": "Test results."
+    },
+    {
+      "id": "ords-migration-order",
+      "description": "Expand/migrate/contract order, supported client versions, and forward repair or restore per change.",
+      "required": true,
+      "evidence": "Migration manifest and rehearsal result."
+    },
+    {
+      "id": "ords-performance",
+      "description": "Representative query plans, round trips, lock waits, and pagination (DB-12).",
+      "required": true,
+      "evidence": "Explain/actual plans and load evidence. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "ords-db-unit-tests",
+      "description": "utPLSQL domain package tests where approved.",
+      "required": false,
+      "evidence": "Suite results. Candidate tooling only."
+    }
+  ],
+  "exceptionsPolicy": [
+    "ID-02",
+    "ID-04",
+    "DB-03",
+    "DB-04",
+    "DB-05",
+    "DB-11",
+    "ORDS-05"
+  ],
+  "notes": [
+    "Object prefixes, audit columns, soft deletion, IDCS mappings, and MD.050/060/070 conventions load through rules/organizations/nalsoft.md when organization=nalsoft.",
+    "Live Oracle and ORDS checks need a configured test environment; report NOT RUN honestly without one.",
+    "Add a separate BFF/backend profile only when required; React does not require a Node backend or ORM (plan section 4)."
+  ]
+}

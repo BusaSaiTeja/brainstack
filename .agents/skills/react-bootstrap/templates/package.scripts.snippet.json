@@ -1,0 +1,36 @@
+{
+  "_comment": "Generator merges scripts into new package.json. Adoption preserves existing custom scripts.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:rules": "node scripts/agent-rules.mjs --check",
+    "sync:rules": "node scripts/agent-rules.mjs --sync",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check": "npm run check:rules && npm run check:structure && npm run check:tokens && npm run api:check && npm run migrations:check && npm run traceability:check && npm run test:tooling && npm run lint && npm run test && npm run build",
+    "context:setup": "node scripts/context.mjs --setup",
+    "context:check": "node scripts/context.mjs --check",
+    "context:refresh": "node scripts/context.mjs --refresh",
+    "bootstrap:check": "npm run check && npm run context:check",
+    "api:generate": "node docs/06-api-design/tooling/contracts.mjs --generate",
+    "api:check": "node docs/06-api-design/tooling/contracts.mjs --check",
+    "api:docs": "node docs/06-api-design/tooling/contracts.mjs --docs",
+    "migrations:check": "node scripts/migrations.mjs --check",
+    "traceability:check": "node scripts/traceability.mjs --check",
+    "traceability:report": "node scripts/traceability.mjs --report",
+    "test:tooling": "node --test scripts/__tests__/agile-workflows.node-test.mjs",
+    "test:api-tooling": "node --test docs/06-api-design/tooling/__tests__/contracts.node-test.mjs"
+  }
+}

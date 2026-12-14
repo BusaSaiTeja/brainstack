@@ -1,0 +1,39 @@
+openapi: 3.1.0
+info:
+  title: Orders example contract (test fixture)
+  version: 1.0.0
+servers:
+  - url: https://example.invalid/ords/app/orders-api
+paths:
+  /customers:
+    get:
+      summary: List customers
+      responses:
+        '200':
+          description: Page of customers
+    post:
+      summary: Create customer
+      responses:
+        '201':
+          description: Created
+  /customers/{customerId}:
+    parameters:
+      - name: customerId
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      responses:
+        '200':
+          description: Customer
+    patch:
+      responses:
+        '200':
+          description: Updated
+  '/orders/{orderId}/approve':
+    post:
+      responses:
+        '200':
+          description: Approved
+components: {}

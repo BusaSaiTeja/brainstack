@@ -1,0 +1,99 @@
+### denial-cases.http — direct HTTP denial and failure checks (api-audit).
+### Run against a TEST environment after api-publish. REST Client / IntelliJ
+### HTTP Client syntax. Every request names its expected status; anything
+### else is FAIL. A request you did not run is NOT RUN, never PASS.
+###
+### Rules: SEC-02, SEC-03, SEC-06, ID-02, ID-05, DB-03, DB-07, DB-09 and
+### API-CONTRACT.md A4, A5, A9, A10, A11. Keep tokens in the HTTP client's
+### private environment file; never commit one here (SEC-10, ID-03).
+### Identity profile: adapt the credential header to the selected profile
+### (rules/standards/identity.md). The Nalsoft browser profile sends
+### X-SESSION-TOKEN behind a gateway; a gateway credential failure (401 with
+### WWW-Authenticate: Basic) is a different case from an expired session.
+
+@baseUrl = https://{{host}}/ords/{{schemaAlias}}/{{modulePath}}
+@ownerToken = {{tokenForUserA}}
+@otherUserToken = {{tokenForUserBWithSameRole}}
+@noAccessToken = {{tokenForValidUserWithoutApplicationAccess}}
+@expiredToken = {{expiredOrRevokedToken}}
+@ownedId = {{recordOwnedByUserA}}
+
+### D1. Missing credential -> 401, problem+json, no data.
+GET {{baseUrl}}/{{resourcesPlural}}
+Accept: application/json
+
+### D2. Malformed credential -> 401.
+GET {{baseUrl}}/{{resourcesPlural}}
+Authorization: Bearer not-a-real-token
+Accept: application/json
+
+### D3. Expired or revoked credential -> 401 (session expiry, not a gateway challenge).
+GET {{baseUrl}}/{{resourcesPlural}}
+Authorization: Bearer {{expiredToken}}
+Accept: application/json
+
+### D4. Valid identity without application access -> 403.
+GET {{baseUrl}}/{{resourcesPlural}}
+Authorization: Bearer {{noAccessToken}}
+Accept: application/json
+
+### D5. Cross-record read by another user -> 403, or 404 where the contract
+### hides existence (record the choice per endpoint in MD.060).
+GET {{baseUrl}}/{{resourcesPlural}}/{{ownedId}}
+Authorization: Bearer {{otherUserToken}}
+Accept: application/json
+
+### D6. Cross-record write by another user -> 403/404; the row is unchanged afterwards.
+PATCH {{baseUrl}}/{{resourcesPlural}}/{{ownedId}}
+Authorization: Bearer {{otherUserToken}}
+Content-Type: application/json
+If-Match: 1
+
+{ "description": "denial check" }
+
+### D7. Actor spoofing in the body is ignored (A9): created_by in the stored
+### row equals the token's identity, not "someone-else".
+POST {{baseUrl}}/{{resourcesPlural}}
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+Idempotency-Key: denial-d7-{{$guid}}
+
+{ "name": "Denial D7", "created_by": "someone-else" }
+
+### D8. Malformed JSON -> 400, problem+json, no SQLERRM or stack text.
+POST {{baseUrl}}/{{resourcesPlural}}
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{ "name": "unterminated
+
+### D9. Oversized body -> 413 (or the documented limit response).
+### Generate a local body file larger than the documented limit at run time;
+### do not commit it. Point the oversizedBodyFile variable at it.
+POST {{baseUrl}}/{{resourcesPlural}}
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+< {{oversizedBodyFile}}
+
+### D10. Stale version -> 409 or 412, problem+json; the row is unchanged.
+PATCH {{baseUrl}}/{{resourcesPlural}}/{{ownedId}}
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+If-Match: 0
+
+{ "description": "stale write" }
+
+### D11. Same Idempotency-Key, same body, sent twice -> the second response
+### repeats the first status and body; exactly one row exists.
+### D12. Same Idempotency-Key, different body -> 422; no new row.
+### (Send D7 again with the same key, then with a changed body.)
+
+### D13. Reserved query names are not accepted as paging input: ?q=text on a
+### search endpoint must not be the search parameter (A7). Use ?search=.
+GET {{baseUrl}}/{{resourcesPlural}}?search=smith&p_page=1&p_limit=5
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### D14. Logout then reuse the old token -> 401 (ID-05, ID-11), where the
+### identity profile has a logout endpoint.

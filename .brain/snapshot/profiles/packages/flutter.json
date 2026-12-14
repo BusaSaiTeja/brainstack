@@ -1,0 +1,406 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "flutter",
+  "title": "Common Flutter transport, data, observability, and test baseline",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "toolchain": {
+    "flutter": {
+      "version": ">=3.38.0",
+      "status": "candidate",
+      "source": "D:/madhan-projects/nalsoft/products/nalsoft-flutter/pubspec.lock sdks section",
+      "notes": "No explicit SDK pin exists in the reference app (audit). This machine has Flutter 3.41.6 stable installed; that is not a product pin. GAP: pin an exact Flutter SDK - owner: dev-brain-maintainer - acceptance: fixture analyze, test, and release build pass on the pinned SDK."
+    },
+    "dart": {
+      "version": ">=3.11.0 <4.0.0",
+      "status": "candidate",
+      "source": "D:/madhan-projects/nalsoft/products/nalsoft-flutter/pubspec.lock sdks section; D:/madhan-projects/nalsoft/products/nalsoft-flutter/packages/timesheets_application/pubspec.yaml",
+      "notes": "Root pubspec declares >=3.2.3 <4.0.0; the vendored package and the lock require >=3.11.0. Machine Dart 3.11.4 is not a pin."
+    }
+  },
+  "packages": [
+    {
+      "name": "go_router",
+      "ecosystem": "pub",
+      "purpose": "Navigation, authenticated redirects, deep links, restoration (FLUTTER-05).",
+      "scope": "required",
+      "version": {
+        "candidate": "17.5.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/go_router",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Lock resolves 17.5.0; root pubspec ^17.5.0; vendored package ^17.3.0. License from pub cache go_router-17.5.0 LICENSE."
+    },
+    {
+      "name": "dio",
+      "ecosystem": "pub",
+      "purpose": "HTTP client behind one owned transport boundary (FLUTTER-04).",
+      "scope": "required",
+      "version": {
+        "candidate": "5.8.0+1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/dio",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Lock resolves 5.8.0+1; root pubspec ^5.4.0; vendored package ^5.8.0. License read from pub cache dio-5.9.2, not the seeded version."
+    },
+    {
+      "name": "intl",
+      "ecosystem": "pub",
+      "purpose": "Localized formatting and explicit business date/time handling.",
+      "scope": "required",
+      "version": {
+        "candidate": "0.20.3",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/intl",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "License from pub cache intl-0.20.3 LICENSE."
+    },
+    {
+      "name": "flutter_localizations",
+      "ecosystem": "pub",
+      "purpose": "Flutter localization delegates.",
+      "scope": "conditional",
+      "condition": "The app ships localized UI.",
+      "version": {
+        "candidate": "sdk",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://api.flutter.dev/flutter/flutter_localizations/",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Bundled with the Flutter SDK; license from the installed SDK LICENSE file."
+    },
+    {
+      "name": "flutter_test",
+      "ecosystem": "pub",
+      "purpose": "Unit and widget tests.",
+      "scope": "required",
+      "version": {
+        "candidate": "sdk",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://api.flutter.dev/flutter/flutter_test/",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Bundled with the Flutter SDK."
+    },
+    {
+      "name": "integration_test",
+      "ecosystem": "pub",
+      "purpose": "Device business and lifecycle journeys.",
+      "scope": "required",
+      "version": {
+        "candidate": "sdk",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://docs.flutter.dev/testing/integration-tests",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Bundled with the Flutter SDK. The reference app has no integration_test/ folder (audit)."
+    },
+    {
+      "name": "shared_preferences",
+      "ecosystem": "pub",
+      "purpose": "Disposable non-critical settings only; never credentials or pending records (FLUTTER-08).",
+      "scope": "required",
+      "version": {
+        "candidate": "2.5.3",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/shared_preferences",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "License read from pub cache shared_preferences-2.5.5, not the seeded version."
+    },
+    {
+      "name": "flutter_secure_storage",
+      "ecosystem": "pub",
+      "purpose": "Platform credential storage for suitable sensitive credentials.",
+      "scope": "conditional",
+      "condition": "The selected native identity flow stores credentials on the device.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/flutter_secure_storage",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "The reference app writes tokens and a password through SharedPreferences (audit). License read from pub cache flutter_secure_storage-10.3.1, not a seed. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "flutter_appauth",
+      "ecosystem": "pub",
+      "purpose": "Native OAuth/OIDC authorization code flow with PKCE.",
+      "scope": "conditional",
+      "condition": "Product records nativeIdentity=oauth-oidc-pkce with a compatible provider.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/flutter_appauth",
+      "license": "UNKNOWN",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Preserve the current auth contract during adoption (plan section 4). GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "drift",
+      "ecosystem": "pub",
+      "purpose": "Relational local database for new relational requirements.",
+      "scope": "conditional",
+      "condition": "A new relational local-data requirement is recorded in the platform ADR.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/drift",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Changes to existing local storage require an explicit migration and recovery tests. License read from pub cache drift-2.34.3, not a seed. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "json_serializable",
+      "ecosystem": "pub",
+      "purpose": "DTO serialization code generation (FLUTTER-06).",
+      "scope": "conditional",
+      "condition": "DTO generation is useful for the feature.",
+      "version": {
+        "candidate": "6.14.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/json_serializable",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-slice pin. License from pub cache json_serializable-6.14.0."
+    },
+    {
+      "name": "json_annotation",
+      "ecosystem": "pub",
+      "purpose": "Annotations for json_serializable.",
+      "scope": "conditional",
+      "condition": "json_serializable is selected.",
+      "version": {
+        "candidate": ">=4.12.0 <4.13.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/json_annotation",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Range declared by json_serializable 6.14.0 in its pubspec (pub cache). The reference app lock resolves 4.9.0 transitively, which that range excludes. License read from pub cache json_annotation-4.9.0."
+    },
+    {
+      "name": "freezed",
+      "ecosystem": "pub",
+      "purpose": "Immutable model generation when generation benefits justify it (FLUTTER-06).",
+      "scope": "conditional",
+      "condition": "Generation benefits justify Freezed over native sealed/immutable types.",
+      "version": {
+        "candidate": "3.2.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/freezed",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-slice pin; it declares analyzer >=9.0.0 <11.0.0. License from pub cache freezed-3.2.5."
+    },
+    {
+      "name": "freezed_annotation",
+      "ecosystem": "pub",
+      "purpose": "Annotations for freezed.",
+      "scope": "conditional",
+      "condition": "freezed is selected.",
+      "version": {
+        "candidate": "3.1.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/freezed_annotation",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate from the retained flutter-slice pin. License from pub cache freezed_annotation-3.1.0."
+    },
+    {
+      "name": "build_runner",
+      "ecosystem": "pub",
+      "purpose": "Code generation runner.",
+      "scope": "conditional",
+      "condition": "The app uses any code generator (json_serializable, freezed).",
+      "version": {
+        "candidate": "2.4.13 - 2.15.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/build_runner",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app lock resolves 2.4.13 for hive_generator; flutter-slice pins 2.15.1 to fit the freezed 3.2.5 analyzer window. The range records the disagreement. License from pub cache build_runner-2.15.1 and 2.4.14."
+    },
+    {
+      "name": "firebase_core",
+      "ecosystem": "pub",
+      "purpose": "Firebase initialization for Crashlytics.",
+      "scope": "required",
+      "version": {
+        "candidate": "4.0.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/firebase_core",
+      "license": "UNKNOWN",
+      "cost": "free tier; GAP: Firebase project and billing owner - owner: operations-owner - acceptance: recorded project owner and data settings.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app declares ^4.0.0 (lock 4.0.0). Not present in the local pub cache."
+    },
+    {
+      "name": "firebase_crashlytics",
+      "ecosystem": "pub",
+      "purpose": "Crash reporting with release symbol upload (plan: retain Crashlytics).",
+      "scope": "required",
+      "version": {
+        "candidate": "5.0.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/firebase_crashlytics",
+      "license": "UNKNOWN",
+      "cost": "free tier; GAP: Firebase project and billing owner - owner: operations-owner - acceptance: recorded project owner and data settings.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app and vendored package declare ^5.0.0 (lock 5.0.0). Verify release symbol upload and a real crash report."
+    },
+    {
+      "name": "firebase_messaging",
+      "ecosystem": "pub",
+      "purpose": "Push notification token and message handling.",
+      "scope": "conditional",
+      "condition": "Push notifications are a demonstrated product requirement.",
+      "version": {
+        "candidate": "16.0.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/firebase_messaging",
+      "license": "UNKNOWN",
+      "cost": "free tier; GAP: Firebase project and billing owner - owner: operations-owner - acceptance: recorded project owner and data settings.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app declares ^16.0.0 (lock 16.0.0). Push delivery is not a guaranteed timer."
+    },
+    {
+      "name": "connectivity_plus",
+      "ecosystem": "pub",
+      "purpose": "Connectivity hint only; never proof of API reachability.",
+      "scope": "optional",
+      "version": {
+        "candidate": "6.1.4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/connectivity_plus",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app declares ^6.1.4; vendored package ^6.1.0. License read from pub cache connectivity_plus-6.1.5, not the seeded version."
+    },
+    {
+      "name": "get_it",
+      "ecosystem": "pub",
+      "purpose": "Service locator retained where already adopted (FLUTTER-03).",
+      "scope": "conditional",
+      "condition": "An adopted app or the flutter-bootstrap template already uses get_it. Constructor injection with RepositoryProvider/BlocProvider stays the default.",
+      "version": {
+        "candidate": "8.2.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://pub.dev/packages/get_it",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app lock resolves 8.2.0 (pubspec ^8.0.3). flutter-bootstrap SKILL.md lists ^7.7.0. License read from pub cache get_it-7.7.0 and 9.2.1, not the seeded version."
+    },
+    {
+      "name": "shorebird",
+      "ecosystem": "tool",
+      "purpose": "Eligible code-push patches against an exact store baseline.",
+      "scope": "conditional",
+      "condition": "Product records patchDelivery=shorebird.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://docs.shorebird.dev/",
+      "license": "UNKNOWN",
+      "cost": "GAP: pricing not reviewed - owner: business-owner - acceptance: recorded plan and cost approval.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "The reference app contains shorebird.yaml; no CLI version is recorded. Native, asset, or Flutter-version changes require a new store release. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    }
+  ],
+  "seedSources": [
+    "D:/madhan-projects/nalsoft/products/nalsoft-flutter/pubspec.yaml",
+    "D:/madhan-projects/nalsoft/products/nalsoft-flutter/pubspec.lock",
+    "D:/madhan-projects/nalsoft/products/nalsoft-flutter/packages/timesheets_application/pubspec.yaml",
+    "plugins/flutter-sdlc/skills/flutter-slice/SKILL.md (retained Dev Brain plugin pin, not a product manifest)"
+  ],
+  "notes": [
+    "Candidate versions come from the reference app lock or, where no product declares a package, from retained flutter-sdlc pins. Neither is verification.",
+    "Pub licenses are classified from LICENSE text in the local pub cache. A note names the cached version when it differs from the candidate. UNKNOWN means no cached copy exists.",
+    "UNSEEDED means no inspected manifest or plugin pin declares the package. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit.",
+    "Add camera/scanning, files, sharing, and scheduling plugins only for demonstrated requirements (plan section 4)."
+  ]
+}

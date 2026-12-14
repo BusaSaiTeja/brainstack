@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.traceability/
+coverage/
+*.tsbuildinfo
+*.local
+.env
+.deploy.env
+.env.*
+!.env.example
+public/config.local.js
+.claude/settings.local.json
+.codex/config.local.toml
+.gemini/settings.local.json
+.DS_Store
+Thumbs.db
+*.log
+.planning/private/
+playwright-report/
+test-results/
+
+# Machine-local context readiness receipt
+.bootstrap/context-status.json

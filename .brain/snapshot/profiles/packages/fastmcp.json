@@ -1,0 +1,55 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "fastmcp",
+  "title": "Python FastMCP service baseline",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-19",
+  "toolchain": {
+    "python": { "version": ">=3.13,<3.14", "status": "candidate", "source": "MadVibe pilot and bootstrap fixture" },
+    "uv": { "version": "0.11.7", "status": "candidate", "source": "MadVibe pilot package lock and container build" }
+  },
+  "packages": [
+    {
+      "name": "fastmcp",
+      "ecosystem": "other",
+      "purpose": "FastMCP server, client transport, and tool schemas.",
+      "scope": "required",
+      "version": { "candidate": "3.4.11", "exact": null },
+      "status": "candidate",
+      "source": "https://pypi.org/project/fastmcp/3.4.11/",
+      "license": "Apache-2.0",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-19"
+    },
+    {
+      "name": "pytest",
+      "ecosystem": "other",
+      "purpose": "Development checks for client and server behavior.",
+      "scope": "required",
+      "version": { "candidate": ">=9,<10", "exact": null },
+      "status": "candidate",
+      "source": "https://pypi.org/project/pytest/",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-19"
+    },
+    {
+      "name": "httpx",
+      "ecosystem": "other",
+      "purpose": "HTTP transport checks against the ASGI fixture.",
+      "scope": "required",
+      "version": { "candidate": ">=0.28,<1", "exact": null },
+      "status": "candidate",
+      "source": "https://pypi.org/project/httpx/",
+      "license": "BSD-3-Clause",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-19"
+    }
+  ],
+  "notes": ["Use a product-owned lockfile. Oracle JDBC, JPype, UCP, and deployment packages belong to the selected environment."]
+}

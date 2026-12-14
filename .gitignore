@@ -1,0 +1,30 @@
+# dev-brain: per-run evidence, backups, and journal
+.brain/evidence/
+.brain/backup/
+.brain/staging/
+.brain/.journal.json
+
+# Dependencies, build output, and tool caches
+node_modules/
+dist/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+/.venv/
+
+# Local environment and editor settings
+.env
+.env.*
+!.env.example
+/.claude/settings.local.json
+/.codex/config.local.toml
+/.gemini/settings.local.json
+
+# Local context artifacts
+.bootstrap/context-status.json
+.code-review-graph/
+graphify-out/
+
+# OS metadata
+.DS_Store
+Thumbs.db

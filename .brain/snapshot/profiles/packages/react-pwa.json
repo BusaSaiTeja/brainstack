@@ -1,0 +1,94 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "react-pwa",
+  "title": "React PWA additions: worker, cache, and offline storage",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "react"
+  ],
+  "toolchain": {},
+  "packages": [
+    {
+      "name": "vite-plugin-pwa",
+      "ecosystem": "npm",
+      "purpose": "Service worker generation and web app manifest through Workbox.",
+      "scope": "required",
+      "version": {
+        "candidate": "2.0.0",
+        "exact": null
+      },
+      "toolchain": "npm registry metadata checked on 2026-11-12 declares Vite ^3.1 || ^4 || ^5 || ^6 || ^7 || ^8; workbox-build and workbox-window ^7.4.1.",
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/vite-plugin-pwa",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "The new shell-only scaffold uses 2.0.0 with Vite 8. The reference product retains 1.2.0. Browser update and offline evidence remain required."
+    },
+    {
+      "name": "workbox-window",
+      "ecosystem": "npm",
+      "purpose": "Explicit worker update flow in the page.",
+      "scope": "required",
+      "version": {
+        "candidate": "7.4.1",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/workbox-window",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "New scaffold pin satisfies vite-plugin-pwa 2.0.0 peers. The reference product declares 7.4.0."
+    },
+    {
+      "name": "dexie",
+      "ecosystem": "npm",
+      "purpose": "IndexedDB storage for read caches and the explicit durable outbox.",
+      "scope": "conditional",
+      "condition": "Product records webOfflineData=read-cache or webOfflineData=durable-writes.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/dexie",
+      "license": "UNKNOWN",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Plan section 4 names Dexie/IndexedDB as the candidate. Query-cache persistence is not a business outbox. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    },
+    {
+      "name": "@vite-pwa/assets-generator",
+      "ecosystem": "npm",
+      "purpose": "Generate PWA icon and splash assets.",
+      "scope": "optional",
+      "version": {
+        "candidate": "1.0.2",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@vite-pwa/assets-generator",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "crm-react-pwa declares ^1.0.2."
+    }
+  ],
+  "seedSources": [
+    "D:/madhan-projects/nalsoft/products/crm-react-pwa/package.json"
+  ],
+  "notes": [
+    "Only the PWA packages of crm-react-pwa seed this record. That app uses React 18, Vite 6, and react-router-dom 7; its other packages are not defaults.",
+    "Toolchain is inherited from the react record.",
+    "Browser persistence and background support vary by browser; verify actual targets against WebKit storage policy (plan section 4).",
+    "License from the declared license field in installed product node_modules package.json. UNKNOWN means no installed copy was inspected."
+  ]
+}

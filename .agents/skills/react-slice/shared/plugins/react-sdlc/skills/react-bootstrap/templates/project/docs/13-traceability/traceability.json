@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "project": "{{PROJECT_NAME}}",
+  "status": "scaffold",
+  "requirements": [],
+  "capabilities": [
+    {
+      "id": "home",
+      "name": "Home",
+      "route": "/",
+      "access": "public",
+      "status": "starter",
+      "sourceFiles": [
+        "src/app/router/router.tsx",
+        "src/features/home/components/HomePage.tsx"
+      ],
+      "requirementIds": [],
+      "apiOperations": [],
+      "dataEntities": [],
+      "verificationEvidence": []
+    }
+  ]
+}

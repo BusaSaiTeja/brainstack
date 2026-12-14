@@ -1,0 +1,62 @@
+{
+  "_comment": "Test fixture for ords-module.mjs. Neutral example domain; not a product contract.",
+  "module_name": "orders-api",
+  "ords": {
+    "base_path": "orders-api/",
+    "items_per_page": 0,
+    "status": "PUBLISHED",
+    "comments": "Orders example module",
+    "owner": "technical-owner",
+    "ords_version": "GAP: installed ORDS version - owner: technical-owner - acceptance: version recorded from the target environment",
+    "metadata_commit": "end-of-block",
+    "module_privilege": "orders.api.access"
+  },
+  "endpoints": [
+    {
+      "path": "customers",
+      "method": "GET",
+      "folder": "Customers",
+      "ords": {
+        "source": "declare l_tok varchar2(2000); begin l_tok := app_http_pkg.bearer_token_f; app_customer_api_pkg.list_customers_p(p_page => :p_page, p_limit => :p_limit, p_search => :search, p_token => l_tok, p_status_code => :status_code, p_body => :body_text); end;"
+      }
+    },
+    {
+      "path": "customers/:id",
+      "method": "GET",
+      "folder": "Customers",
+      "ords": {
+        "source": "declare l_tok varchar2(2000); begin l_tok := app_http_pkg.bearer_token_f; app_customer_api_pkg.get_customer_p(p_id => :id, p_token => l_tok, p_status_code => :status_code, p_body => :body_text); end;"
+      }
+    },
+    {
+      "path": "customers",
+      "method": "POST",
+      "folder": "Customers",
+      "ords": {
+        "source": "declare l_tok varchar2(2000); begin l_tok := app_http_pkg.bearer_token_f; app_customer_api_pkg.create_customer_p(p_body => :body, p_idempotency_key => :idempotency_key, p_token => l_tok, p_status_code => :status_code, p_location => :forward_location, p_body_out => :body_text); end;",
+        "parameters": [
+          { "name": "Idempotency-Key", "bind": "idempotency_key", "source": "HEADER", "access": "IN", "type": "STRING" }
+        ]
+      }
+    },
+    {
+      "path": "customers/:id",
+      "method": "PATCH",
+      "folder": "Customers",
+      "ords": {
+        "source": "declare l_tok varchar2(2000); begin l_tok := app_http_pkg.bearer_token_f; app_customer_api_pkg.update_customer_p(p_id => :id, p_body => :body, p_if_match => :if_match, p_token => l_tok, p_status_code => :status_code, p_body_out => :body_text); end;",
+        "parameters": [
+          { "name": "If-Match", "bind": "if_match", "source": "HEADER", "access": "IN", "type": "STRING" }
+        ]
+      }
+    },
+    {
+      "path": "orders/:id/approve",
+      "method": "POST",
+      "folder": "Orders",
+      "ords": {
+        "source": "declare l_tok varchar2(2000); begin l_tok := app_http_pkg.bearer_token_f; app_order_api_pkg.approve_order_p(p_id => :id, p_body => :body, p_token => l_tok, p_note => 'Approved via ''API''', p_status_code => :status_code, p_body_out => :body_text); end;"
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "universal",
+  "title": "Universal delivery profile",
+  "kind": "universal",
+  "status": "candidate",
+  "summary": "Rules, workflows, process skills, document writers, and gate checks that apply to every product on any stack.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "rules": {
+    "required": [
+      "rules/universal/engineering.md",
+      "rules/universal/security.md",
+      "rules/universal/evidence.md",
+      "rules/universal/change-authority.md",
+      "rules/standards/compatibility.md"
+    ],
+    "conditional": [
+      {
+        "path": "rules/organizations/nalsoft.md",
+        "when": "organization=nalsoft"
+      }
+    ]
+  },
+  "workflows": [
+    "workflow/lifecycle.md",
+    "workflow/stack-decision.md",
+    "workflow/task-routing.md",
+    "workflow/code-review.md",
+    "workflow/documentation.md",
+    "workflow/branching-and-environments.md",
+    "workflow/operations.md",
+    "workflow/checklists.md"
+  ],
+  "skills": [
+    "sdlc-core/arbitration",
+    "sdlc-core/dependency-audit",
+    "sdlc-core/doc-coherence",
+    "sdlc-core/evidence-contract",
+    "sdlc-core/output-contracts",
+    "sdlc-core/secret-scan",
+    "sdlc-core/vendoring-freshness",
+    "sdlc-core/walkthrough",
+    "sdlc-core/explain-concept",
+    "sdlc-core/stack-decide",
+    "sdlc-core/maintain",
+    "sdlc-core/code-review",
+    "sdlc-core/security-review",
+    "sdlc-core/performance-review",
+    "sdlc-core/systematic-debugging",
+    "docs-architect/docs-product-prd",
+    "docs-architect/docs-architecture",
+    "docs-architect/docs-security",
+    "docs-architect/docs-delivery-plan",
+    "docs-architect/docs-test-plan",
+    "docs-architect/docs-deployment",
+    "docs-architect/docs-operations",
+    "docs-architect/docs-scaffold",
+    "docs-architect/docs-context",
+    "docs-architect/docs-onboarding",
+    "docs-architect/docs-reference"
+  ],
+  "packages": [],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json"
+    ],
+    "notes": "PRD, MD.050, and architecture follow the captured TimeCapture structures. Map existing authoritative documents instead of creating competing copies."
+  },
+  "choices": [
+    {
+      "id": "organization",
+      "question": "Which organization conventions apply (naming, identity mappings, MD document conventions)?",
+      "options": [
+        "nalsoft",
+        "none"
+      ],
+      "requiredDecision": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "brain-lock-current",
+      "description": "brain.lock.json pins one brain revision, and managed AGENTS.md blocks match the locked snapshot.",
+      "required": true,
+      "command": "dev-brain sync --check",
+      "evidence": "Locked brain commit, component hashes, and a zero-drift result for managed blocks."
+    },
+    {
+      "id": "secret-scan",
+      "description": "sdlc-core/secret-scan covers every changed file, including SQL, env generators, and signing configuration.",
+      "required": true,
+      "evidence": "File list scanned and zero unresolved findings. A file not scanned reports NOT RUN, never PASS."
+    },
+    {
+      "id": "code-review",
+      "description": "Six-layer review (workflow/code-review.md) of the final content; blocking findings resolved and re-reviewed.",
+      "required": true,
+      "evidence": "Review record under docs/11-code-reviews/ bound to the reviewed content fingerprint."
+    },
+    {
+      "id": "security-review",
+      "description": "Threat and control review for affected trust boundaries, identity, data, and dependencies (rules/universal/security.md).",
+      "required": true,
+      "evidence": "Control owner, location, check, and current result per applicable control. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "doc-coherence",
+      "description": "Changed documents and traceability links stay consistent (sdlc-core/doc-coherence).",
+      "required": true,
+      "evidence": "Requirement -> contract/source -> tests -> release links resolve in docs/13-traceability/traceability.json."
+    },
+    {
+      "id": "evidence-binding",
+      "description": "Every recorded check result binds to the current content or artifact; relevant edits invalidate earlier evidence (GLOBAL-09).",
+      "required": true,
+      "evidence": "Content fingerprint per result. No PASS carried over from earlier content."
+    },
+    {
+      "id": "release-record",
+      "description": "Release record names artifact identity, brain/profile version, supported client/API/data versions, migration order, configuration, owner, recovery, and observation.",
+      "required": true,
+      "evidence": "Release record linked from docs/12-deployment/runbook.md. Applies at release; earlier gates report NOT APPLICABLE with the stage as reason."
+    }
+  ],
+  "exceptionsPolicy": [
+    "GLOBAL-04",
+    "GLOBAL-08",
+    "GLOBAL-09",
+    "SEC-02",
+    "SEC-10",
+    "SEC-14",
+    "SEC-15"
+  ],
+  "notes": [
+    "rules/global.md is always included and is not listed.",
+    "Every other profile extends universal.",
+    "agent-sdlc skills are not selected by any profile. The agent-application route activates them only when a product requires an AI runtime (workflow/task-routing.md).",
+    "Interface skills (design-system, design-brainstorm, ui-ux-*), MD.050 writers, and user guides load through web and mobile profiles, not here.",
+    "brain-lock-current runs dev-brain sync --check against the pinned snapshot; required unavailable evidence remains NOT RUN."
+  ]
+}

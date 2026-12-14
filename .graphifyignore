@@ -1,0 +1,13 @@
+/.agents/
+/.brain/
+/.claude/
+/.cursor/
+/.gemini/
+/.github/agents/
+/.github/prompts/
+/.github/skills/
+/AGENTS.md
+/CLAUDE.md
+/CODEX.md
+/GEMINI.md
+/.github/copilot-instructions.md

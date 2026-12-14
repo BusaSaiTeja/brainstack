@@ -1,0 +1,40 @@
+worker_processes auto;
+pid /tmp/nginx.pid;
+events { worker_connections 1024; }
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log /dev/stdout;
+    error_log /dev/stderr warn;
+    server_tokens off;
+    client_body_temp_path /tmp/client_temp;
+    proxy_temp_path /tmp/proxy_temp;
+    fastcgi_temp_path /tmp/fastcgi_temp;
+    uwsgi_temp_path /tmp/uwsgi_temp;
+    scgi_temp_path /tmp/scgi_temp;
+    server {
+        listen 8080;
+        server_name _;
+        root /usr/share/nginx/html;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        location = /healthz { access_log off; return 200 "ok\n"; }
+        location = ${APP_BASE_PATH}config.js {
+            add_header Cache-Control no-store always;
+            try_files $uri =404;
+        }
+        # Replace only after selecting a backend. Do not return HTML to API callers.
+        location ^~ ${APP_BASE_PATH}api/ {
+            default_type application/problem+json;
+            return 503 '{"type":"about:blank","title":"Backend not configured","status":503}';
+        }
+        location ^~ ${APP_BASE_PATH}assets/ {
+            add_header Cache-Control "public, max-age=31536000, immutable" always;
+            try_files $uri =404;
+        }
+        location ${APP_BASE_PATH} {
+            add_header Cache-Control no-cache always;
+            try_files $uri $uri/ ${APP_BASE_PATH}index.html;
+        }
+    }
+}

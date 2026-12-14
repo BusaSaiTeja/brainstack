@@ -1,0 +1,221 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "web-nextjs",
+  "title": "Next.js web client (conditional)",
+  "kind": "web",
+  "status": "candidate",
+  "summary": "Conditional profile for public, search-led, or server-rendered React products with a declared static-export or Node-server hosting mode.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "universal"
+  ],
+  "composableWith": [
+    "backend-oracle-ords",
+    "backend-node-service",
+    "mobile-flutter-bloc"
+  ],
+  "conflictsWith": [
+    "web-react",
+    "web-react-pwa"
+  ],
+  "rules": {
+    "required": [
+      "rules/platform/web.md",
+      "rules/stack/react.md",
+      "rules/stack/nextjs.md",
+      "rules/standards/design.md",
+      "rules/standards/api.md"
+    ],
+    "conditional": [
+      {
+        "path": "rules/standards/identity.md",
+        "when": "webIdentity=nalsoft-browser"
+      },
+      {
+        "path": "rules/standards/identity.md",
+        "when": "webIdentity=browser-session-bff"
+      },
+      {
+        "path": "rules/standards/identity.md",
+        "when": "webIdentity=browser-token-refresh-cookie"
+      }
+    ]
+  },
+  "workflows": [
+    "workflow/design.md",
+    "workflow/release-web.md"
+  ],
+  "skills": [
+    "sdlc-core/ui-ux-web",
+    "sdlc-core/ui-ux-review",
+    "sdlc-core/design-system",
+    "sdlc-core/design-brainstorm",
+    "docs-architect/docs-application-design",
+    "docs-architect/docs-prd",
+    "docs-architect/docs-guide",
+    "react-sdlc/react-bootstrap",
+    "react-sdlc/react-slice",
+    "react-sdlc/react-verify",
+    "react-sdlc/react-ship"
+  ],
+  "packages": [
+    "nextjs"
+  ],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json"
+    ],
+    "notes": "Same document families as React. Architecture, testing, and operations record Next.js rendering, caching, hosting mode, and SEO responsibilities (audit)."
+  },
+  "choices": [
+    {
+      "id": "hostingMode",
+      "question": "Which deployment mode does the product use: static export served from out/, or a Node server artifact?",
+      "options": [
+        "static-export",
+        "node-server"
+      ],
+      "requiredDecision": true
+    },
+    {
+      "id": "webIdentity",
+      "question": "Which browser identity profile applies, or none for a public site without private operations?",
+      "options": [
+        "none",
+        "nalsoft-browser",
+        "browser-session-bff",
+        "browser-token-refresh-cookie"
+      ],
+      "requiredDecision": true
+    },
+    {
+      "id": "errorReporter",
+      "question": "Which single error reporter does the web client use (Sentry is a candidate after privacy and cost review)?",
+      "options": [
+        "sentry",
+        "other"
+      ],
+      "requiredDecision": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "nextjs-typecheck",
+      "description": "Strict TypeScript check.",
+      "required": true,
+      "command": "npm run typecheck",
+      "evidence": "Exit code 0. The reference app has no typecheck script yet (audit)."
+    },
+    {
+      "id": "nextjs-lint",
+      "description": "ESLint with Next.js rules.",
+      "required": true,
+      "command": "npm run lint",
+      "evidence": "Exit code 0."
+    },
+    {
+      "id": "nextjs-unit-tests",
+      "description": "Unit and component tests for server/client boundaries, data contracts, and forms.",
+      "required": true,
+      "command": "npm test",
+      "evidence": "Exit code 0 with test counts. The reference app has no tests yet (audit)."
+    },
+    {
+      "id": "nextjs-build",
+      "description": "Production build in the recorded hostingMode.",
+      "required": true,
+      "command": "npm run build",
+      "evidence": "Exit code 0 and the output artifact (out/ or server build)."
+    },
+    {
+      "id": "nextjs-dependency-audit",
+      "description": "Production dependency and framework advisories at high or critical severity.",
+      "required": true,
+      "command": "npm audit --audit-level=high --omit=dev",
+      "evidence": "Exit code 0, or each finding has an owned, expiring allowlist entry."
+    },
+    {
+      "id": "nextjs-mode-scripts",
+      "description": "Scripts match the recorded hostingMode; static export never pairs with next start.",
+      "required": true,
+      "evidence": "package.json scripts reviewed against hostingMode."
+    },
+    {
+      "id": "nextjs-static-routes",
+      "description": "Static output serves generated dynamic routes, asset paths, metadata exports, canonical URLs, host headers, redirects, and 404s.",
+      "required": true,
+      "when": "hostingMode=static-export",
+      "evidence": "Static server, route list, and results."
+    },
+    {
+      "id": "nextjs-node-server",
+      "description": "Server artifact, reverse proxy, health checks, environment/secret boundaries, process lifecycle, promotion, and restoration.",
+      "required": true,
+      "when": "hostingMode=node-server",
+      "evidence": "Environment, artifact identity, and results."
+    },
+    {
+      "id": "nextjs-cache-isolation",
+      "description": "Per-user data never leaks across server requests; cache keys, freshness, invalidation, and multi-instance behavior match the pinned Next.js version.",
+      "required": true,
+      "when": "hostingMode=node-server",
+      "evidence": "Two-user and cache invalidation test results."
+    },
+    {
+      "id": "nextjs-private-operations",
+      "description": "Server paths enforce identity, input validation, record/action access, and safe output.",
+      "required": true,
+      "evidence": "Direct denied and cross-user test results. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "nextjs-external-runtime",
+      "description": "Any separate form or backend runtime is declared and tested in staging.",
+      "required": true,
+      "evidence": "Runtime, environment, and integration result (audit: PHP contact handler). NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "nextjs-rendering",
+      "description": "Hydration, direct routes, failure states, and forms in the actual deployment mode.",
+      "required": true,
+      "command": "npx playwright test",
+      "evidence": "Browser journey results against the production output."
+    },
+    {
+      "id": "nextjs-seo",
+      "description": "Canonical URLs, redirects, metadata, sitemap/robots, structured data, and indexing rules.",
+      "required": true,
+      "evidence": "Route sample and results. Preserve existing reference mechanisms (audit). NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "nextjs-accessibility",
+      "description": "Keyboard/focus, screen-reader names, contrast, and reduced motion on affected pages.",
+      "required": true,
+      "evidence": "Automated results plus manual check notes per affected page."
+    },
+    {
+      "id": "nextjs-performance",
+      "description": "Measured page, image/font, and motion cost against agreed budgets.",
+      "required": true,
+      "evidence": "Budget, device/browser, and measured value. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "nextjs-deployed-smoke",
+      "description": "Externally served routes, headers, configuration, and release identity in the target environment.",
+      "required": true,
+      "evidence": "Environment, artifact identity, and results. Needs a deployed environment; report NOT RUN without one."
+    }
+  ],
+  "exceptionsPolicy": [
+    "ID-02",
+    "ID-03"
+  ],
+  "notes": [
+    "Next.js remains inside react-sdlc with explicit static/Node branches and fixtures (plan section 4).",
+    "rules/stack/react.md applies except where rules/stack/nextjs.md overrides routing, build tooling, and server data (REACT-01 names React Router and Vite).",
+    "identity.md is listed once per authenticated webIdentity option; a resolver must treat repeated conditional paths as alternatives.",
+    "Static export cannot host server sessions itself; an authenticated static site needs a separate identity backend."
+  ]
+}

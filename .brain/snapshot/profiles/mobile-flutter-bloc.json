@@ -1,0 +1,219 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "mobile-flutter-bloc",
+  "title": "New Flutter app with BLoC",
+  "kind": "mobile",
+  "status": "candidate",
+  "summary": "New Flutter apps on the BLoC framework: Cubit for straightforward features, Bloc for explicit event-driven workflows.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "universal"
+  ],
+  "composableWith": [
+    "web-react",
+    "web-react-pwa",
+    "web-nextjs",
+    "backend-oracle-ords",
+    "backend-node-service"
+  ],
+  "conflictsWith": [],
+  "rules": {
+    "required": [
+      "rules/platform/mobile.md",
+      "rules/stack/flutter.md",
+      "rules/standards/identity.md",
+      "rules/standards/design.md",
+      "rules/standards/api.md",
+      "rules/standards/offline-sync.md"
+    ]
+  },
+  "workflows": [
+    "workflow/design.md",
+    "workflow/release-mobile.md"
+  ],
+  "skills": [
+    "sdlc-core/ui-ux-mobile",
+    "sdlc-core/ui-ux-review",
+    "sdlc-core/design-system",
+    "sdlc-core/design-brainstorm",
+    "docs-architect/docs-application-design",
+    "docs-architect/docs-guide",
+    "flutter-sdlc/flutter-bootstrap",
+    "flutter-sdlc/flutter-slice",
+    "flutter-sdlc/flutter-verify",
+    "flutter-sdlc/flutter-ship"
+  ],
+  "packages": [
+    "flutter-bloc"
+  ],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json"
+    ],
+    "notes": "Same document families as React, populated with native startup/resume/process death, permissions, deep links, device storage, signing, stores, symbols, and patch content (audit)."
+  },
+  "choices": [
+    {
+      "id": "nativeIdentity",
+      "question": "Which native identity flow applies: the existing approved contract, or OAuth/OIDC authorization code with PKCE?",
+      "options": [
+        "existing-native-contract",
+        "oauth-oidc-pkce"
+      ],
+      "requiredDecision": true
+    },
+    {
+      "id": "mobileOfflineData",
+      "question": "What must work offline on the device: online only, cached reads, or durable pending writes?",
+      "options": [
+        "online-only",
+        "read-cache",
+        "durable-writes"
+      ],
+      "requiredDecision": true
+    },
+    {
+      "id": "patchDelivery",
+      "question": "Does the app ship eligible patches through Shorebird, or store releases only?",
+      "options": [
+        "shorebird",
+        "store-only"
+      ],
+      "requiredDecision": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "flutter-analyze",
+      "description": "Analyzer with the profile lint set.",
+      "required": true,
+      "command": "flutter analyze --fatal-infos",
+      "evidence": "Exit code 0; suppressions listed in the owned exception ledger."
+    },
+    {
+      "id": "flutter-format",
+      "description": "Formatting matches dart format.",
+      "required": true,
+      "command": "dart format --output=none --set-exit-if-changed .",
+      "evidence": "Exit code 0."
+    },
+    {
+      "id": "flutter-boundaries",
+      "description": "Feature and layer boundary check.",
+      "required": true,
+      "command": "dart run tools/check_boundaries.dart",
+      "evidence": "Exit code 0."
+    },
+    {
+      "id": "flutter-test",
+      "description": "Host unit, widget, repository, and state-owner tests.",
+      "required": true,
+      "command": "flutter test",
+      "evidence": "Exit code 0 with test counts."
+    },
+    {
+      "id": "flutter-package-tests",
+      "description": "Tests for every owned or vendored package under packages/.",
+      "required": true,
+      "evidence": "Package list and flutter test result per package. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "flutter-codegen-clean",
+      "description": "Generators run cleanly and committed output is current.",
+      "required": true,
+      "command": "dart run build_runner build --delete-conflicting-outputs",
+      "evidence": "Exit code 0 and an empty git diff afterwards. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "flutter-dependency-audit",
+      "description": "Dependency advisories for pubspec.lock.",
+      "required": true,
+      "command": "osv-scanner --lockfile=pubspec.lock",
+      "evidence": "Findings with owned, expiring exceptions. The dependency-audit skill marks these flags as unexecuted; failure to run reports NOT RUN."
+    },
+    {
+      "id": "flutter-dependency-pins",
+      "description": "SDK pinned exactly; no Git dependency tracks a branch.",
+      "required": true,
+      "evidence": "Pinned SDK version and resolved Git revisions (audit: no SDK pin; customs tracks master)."
+    },
+    {
+      "id": "flutter-credential-storage",
+      "description": "Credentials live in suitable secure storage; no tokens or passwords in shared_preferences, logs, or presentation state (FLUTTER-10).",
+      "required": true,
+      "evidence": "Storage inspection and test results."
+    },
+    {
+      "id": "flutter-identity-lifecycle",
+      "description": "Token refresh on resume, connectivity loss, and process death during renewal; logout and account switch clear credentials and user data.",
+      "required": true,
+      "evidence": "Named test cases and results."
+    },
+    {
+      "id": "flutter-offline-outbox",
+      "description": "Durable outbox survives process death, upgrade, duplicate delivery, account switch, and partial sync.",
+      "required": true,
+      "when": "mobileOfflineData=durable-writes",
+      "evidence": "Scenario and device results."
+    },
+    {
+      "id": "flutter-device-journeys",
+      "description": "integration_test journeys on supported devices: cold start, resume, process death, deep links, permissions.",
+      "required": true,
+      "command": "flutter test integration_test",
+      "evidence": "Device, OS version, and results. Needs a device or emulator; report NOT RUN without one."
+    },
+    {
+      "id": "flutter-accessibility",
+      "description": "Semantics, text scaling, contrast, reduced motion, and phone/tablet layouts.",
+      "required": true,
+      "evidence": "Device checks per affected screen."
+    },
+    {
+      "id": "flutter-performance",
+      "description": "Startup, frame, memory, network, battery, and binary budgets in profile mode on physical devices.",
+      "required": true,
+      "evidence": "Budget, device, and measured value. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "flutter-android-release",
+      "description": "Signed Android release build; the build fails without release signing; one verified Gradle configuration.",
+      "required": true,
+      "command": "flutter build appbundle --release",
+      "evidence": "Failure without signing, success with protected signing, artifact identity. Needs signing material; report NOT RUN without it."
+    },
+    {
+      "id": "flutter-ios-release",
+      "description": "Signed iOS build and TestFlight distribution on macOS/Xcode.",
+      "required": true,
+      "evidence": "Xcode version, artifact identity, TestFlight build. Needs macOS; report NOT RUN without it. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "flutter-crash-reporting",
+      "description": "Release symbols upload and a real crash report reaches Crashlytics.",
+      "required": true,
+      "evidence": "Release identity and crash report reference."
+    },
+    {
+      "id": "flutter-shorebird-patch",
+      "description": "Patch tested against the exact baseline, flavor, and toolchain in staging before promotion.",
+      "required": true,
+      "when": "patchDelivery=shorebird",
+      "evidence": "Baseline release, patch number, staging result, and observation."
+    }
+  ],
+  "exceptionsPolicy": [
+    "ID-02",
+    "ID-03",
+    "FLUTTER-01",
+    "FLUTTER-10"
+  ],
+  "notes": [
+    "The BLoC framework covers Cubit and Bloc; this is one framework choice (plan section 4).",
+    "Specify and test the event-processing policy for asynchronous events; use bloc_concurrency where appropriate.",
+    "docs-prd (legacy MD.050 writer) is not selected for new apps; use docs-application-design."
+  ]
+}

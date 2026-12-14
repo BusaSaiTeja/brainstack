@@ -1,0 +1,5 @@
+// Compatibility template retained from the source inventory.
+// docker/entrypoint.sh owns runtime configuration and serializes values with jq.
+// Supply one serialized JSON object here only when implementing another entrypoint.
+// Keep backend credentials outside the browser configuration.
+window.__ENV__ = Object.freeze(__RUNTIME_CONFIG_JSON__);

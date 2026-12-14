@@ -1,0 +1,163 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "nextjs",
+  "title": "Next.js overrides to the React baseline (App Router, static or Node hosting)",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "react"
+  ],
+  "toolchain": {
+    "node": {
+      "version": ">=20.9.0",
+      "status": "candidate",
+      "source": "engines field of next 16.1.6, installed in nalsoft-nextjs/node_modules",
+      "notes": "The reference app declares no engines field and uses @types/node ^20. Static export needs Node only at build time."
+    }
+  },
+  "packages": [
+    {
+      "name": "next",
+      "ecosystem": "npm",
+      "purpose": "App Router framework: routing, rendering, data, and build.",
+      "scope": "required",
+      "version": {
+        "candidate": "16.4.6",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/next",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "New scaffold candidate 16.4.6, checked against npm registry metadata on 2026-11-12. The original reference app has 16.1.6. Fixture compilation and browser evidence determine support."
+    },
+    {
+      "name": "eslint-config-next",
+      "ecosystem": "npm",
+      "purpose": "Next.js lint rules.",
+      "scope": "required",
+      "version": {
+        "candidate": "16.4.6",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint-config-next",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "New scaffold candidate 16.4.6, checked against npm registry metadata on 2026-11-12. The original reference app has 16.1.6. Fixture compilation and browser evidence determine support."
+    },
+    {
+      "name": "@tailwindcss/postcss",
+      "ecosystem": "npm",
+      "purpose": "Tailwind integration through PostCSS.",
+      "scope": "required",
+      "version": {
+        "candidate": "^4",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@tailwindcss/postcss",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Reference app declares ^4 (installed 4.1.18); the react record seeds tailwindcss 4.3.3."
+    },
+    {
+      "name": "sharp",
+      "ecosystem": "npm",
+      "purpose": "Server image optimization for next/image.",
+      "scope": "conditional",
+      "condition": "Product records hostingMode=node-server and uses next/image optimization.",
+      "version": {
+        "candidate": "^0.34.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/sharp",
+      "license": "Apache-2.0",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "The reference app uses static export with images.unoptimized and declares sharp as a development dependency."
+    },
+    {
+      "name": "eslint",
+      "ecosystem": "npm",
+      "purpose": "Lint gate.",
+      "scope": "required",
+      "version": {
+        "candidate": "9.39.5",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/eslint",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Next.js 16.4.6 lint dependencies declare ESLint peers through 9. The generated Next.js fixture uses 9.39.5; it does not inherit the SPA ESLint 10 override."
+    }
+  ],
+  "overrides": [
+    {
+      "name": "react-router",
+      "action": "replace",
+      "replacement": "next",
+      "reason": "App Router owns routing (plan section 4, Next.js overrides)."
+    },
+    {
+      "name": "vite",
+      "action": "remove",
+      "reason": "Next.js owns the build. Do not use a Vite scaffold unchanged (docs/flutter-nextjs-audit.md)."
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "action": "make-conditional",
+      "reason": "[Likely] Needed only as the JSX transform when Vitest runs component tests; never a build dependency."
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "action": "replace",
+      "replacement": "@tailwindcss/postcss",
+      "reason": "Next.js integrates Tailwind through PostCSS."
+    },
+    {
+      "name": "eslint-plugin-react-refresh",
+      "action": "remove",
+      "reason": "[Likely] Vite fast-refresh rule set; eslint-config-next supplies framework rules."
+    },
+    {
+      "name": "@tanstack/react-query",
+      "action": "make-conditional",
+      "reason": "Framework server data mechanisms come first; add a client cache only for a demonstrated responsibility."
+    },
+    {
+      "name": "zustand",
+      "action": "make-conditional",
+      "reason": "Client-only shared state only for a demonstrated responsibility. Prevent per-user state leakage across server requests."
+    },
+    {
+      "name": "axios",
+      "action": "make-conditional",
+      "reason": "Select server data access first; add a client HTTP boundary only when client calls need it."
+    }
+  ],
+  "seedSources": [
+    "D:/madhan-projects/nalsoft/products/nalsoft-nextjs/package.json"
+  ],
+  "notes": [
+    "The reference app declares react and react-dom 19.2.3; the react record seeds 19.2.8. Not aligned automatically.",
+    "The reference app pairs output: \"export\" with \"start\": \"next start\" (audit). Scripts must match the recorded hostingMode.",
+    "The reference app has lint and build scripts only; it has no typecheck or test scripts and no tests (audit).",
+    "Reference-site packages (framer-motion, lenis, lucide-react, @radix-ui/react-slot, class-variance-authority, @svgr/webpack) are product choices, not profile defaults.",
+    "Validate framework versions and advisories before marking this baseline supported; the reference manifest is evidence, not approval (audit).",
+    "License from the declared license field in installed product node_modules package.json."
+  ]
+}

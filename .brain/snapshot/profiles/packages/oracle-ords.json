@@ -1,0 +1,135 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "oracle-ords",
+  "title": "Oracle schema, PL/SQL, ORDS, and API contract tooling",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-13",
+  "toolchain": {
+    "oracle-database": {
+      "version": "UNKNOWN",
+      "status": "candidate",
+      "notes": "GAP: deployed Oracle Database version is not recorded in inspected sources - owner: technical-owner - acceptance: version recorded from the target test environment."
+    },
+    "ords": {
+      "version": "UNKNOWN",
+      "status": "candidate",
+      "notes": "GAP: installed ORDS version is not recorded in inspected sources - owner: technical-owner - acceptance: version recorded and metadata transaction behavior tested against it (ORDS-06)."
+    },
+    "mcp-toolbox-for-databases": {
+      "version": "UNKNOWN",
+      "status": "candidate",
+      "source": "https://github.com/googleapis/mcp-toolbox",
+      "notes": "User-reported primary database access on 2026-11-13 across Claude Code, Codex, Antigravity, and other MCP clients. GAP: record the deployed Toolbox version, toolset, target schemas, permitted operations, and per-host discovery - owner: technical-owner - acceptance: configured tools pass scoped database fixtures; SELECT-only tools do not establish migration/deployment support."
+    },
+    "node": {
+      "version": ">=22.22.0",
+      "status": "candidate",
+      "source": "D:/madhan-projects/nalsoft/products/nalsoft-portal/docs/06-api-design/tooling/package.json engines; D:/madhan-projects/nalsoft/products/timecapture-react/docs/06-api-design/tooling/package.json engines",
+      "notes": "Contract tooling only. Redocly CLI 2.76.0 declares node >=22.12.0 || >=20.19.0 <21.0.0 in the Portal tooling lock."
+    }
+  },
+  "packages": [
+    {
+      "name": "mcp-toolbox-for-databases",
+      "ecosystem": "tool",
+      "purpose": "Primary agent database access through configured MCP tools for queries, schema inspection, and supported checks.",
+      "scope": "required",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://github.com/googleapis/mcp-toolbox",
+      "license": "Apache-2.0",
+      "cost": "free; database and hosting costs remain environment-specific",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13",
+      "notes": "Required access capability, provided by the configured MCP server; Dev Brain does not install or configure the server. Honor each exposed tool's permissions. GAP: pin the server version and validate scoped operations and host discovery - owner: technical-owner - acceptance: isolated database fixtures pass through the selected toolset on each intended host. License source: upstream LICENSE."
+    },
+    {
+      "name": "sqlcl",
+      "ecosystem": "oracle",
+      "purpose": "Conditional fallback executor for versioned SQL, compilation, and deployment when explicitly selected by the product.",
+      "scope": "conditional",
+      "condition": "The product selects SQLcl for an approved execution route that configured MCP tools cannot perform.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/",
+      "license": "UNKNOWN",
+      "cost": "GAP: license terms not reviewed - owner: business-owner - acceptance: recorded license decision.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13",
+      "notes": "Not required for Toolbox MCP access. Portal migration-policy.json records runner: null. GAP: if selected, record the exact executor version and compatibility - owner: technical-owner - acceptance: compile, migration, and injected-failure fixtures pass with it."
+    },
+    {
+      "name": "ords",
+      "ecosystem": "oracle",
+      "purpose": "REST module metadata and thin HTTP handlers (ORDS-01 to ORDS-07).",
+      "scope": "required",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.oracle.com/database/technologies/appdev/rest.html",
+      "license": "UNKNOWN",
+      "cost": "GAP: license terms not reviewed - owner: business-owner - acceptance: recorded license decision.",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Bind guidance to the deployed ORDS version (rules/stack/oracle-ords.md)."
+    },
+    {
+      "name": "@redocly/cli",
+      "ecosystem": "npm",
+      "purpose": "Lint and bundle the canonical OpenAPI contract.",
+      "scope": "required",
+      "version": {
+        "candidate": "2.76.0",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/@redocly/cli",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Declared in Portal and TimeCapture contract tooling manifests. Portal's installed copy has no package.json, so the license comes from the Portal tooling package-lock.json."
+    },
+    {
+      "name": "utplsql",
+      "ecosystem": "other",
+      "purpose": "PL/SQL unit tests for domain packages.",
+      "scope": "conditional",
+      "condition": "The technical owner approves utPLSQL for the target schema.",
+      "version": {
+        "candidate": "UNSEEDED",
+        "exact": null
+      },
+      "status": "candidate",
+      "source": "https://github.com/utPLSQL/utPLSQL",
+      "license": "UNKNOWN",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "notes": "Candidate only; real HTTP contract tests are still required. GAP: no inspected manifest declares this package - owner: dev-brain-maintainer - acceptance: an exact version passes the profile fixture install, checks, and audit."
+    }
+  ],
+  "seedSources": [
+    "D:/madhan-projects/nalsoft/products/nalsoft-portal/docs/06-api-design/tooling/package.json",
+    "D:/madhan-projects/nalsoft/products/nalsoft-portal/docs/06-api-design/tooling/package-lock.json",
+    "D:/madhan-projects/nalsoft/products/timecapture-react/docs/06-api-design/tooling/package.json",
+    "D:/madhan-projects/nalsoft/products/nalsoft-portal/database/migrations/migration-policy.json"
+  ],
+  "notes": [
+    "MCP Toolbox for Databases is the primary agent access path; SQLcl remains conditional. Tool permissions and product release authority govern execution.",
+    "Inventory and lint checks do not prove compiled packages, ORDS metadata, or deployed behavior (plan section 4).",
+    "One outer block per module is a packaging rule; it does not prove atomic deployment across ORDS versions.",
+    "Generated client types belong to the consuming client record (react: openapi-typescript).",
+    "The contract tooling also declares yaml 2.9.1 and typescript 5.9.3 for its own scripts; they are tool internals, not stack decisions."
+  ]
+}

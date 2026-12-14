@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MobileDevNalsoft/dev-brain/plugins/sdlc-core/skills/doc-coherence/templates/traceability.schema.json",
+  "title": "Dev Brain traceability registry, schemaVersion 1",
+  "description": "Backend-neutral registry at docs/13-traceability/traceability.json. Links requirements to capabilities, contracts, data entities, source files, verification evidence, and release evidence. It records declared links only; it does not prove acceptance, deployment, or test execution. Backend-specific facts live under extensions, keyed by profile ID. The legacy flat format (app/artifacts/units) is described by traceability-legacy.schema.json and migrates with scripts/migrate-traceability.ps1.",
+  "type": "object",
+  "required": ["schemaVersion", "requirements", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "project": { "type": "string", "minLength": 1, "description": "Product name or application code, e.g. NPT." },
+    "status": { "type": "string", "description": "Registry lifecycle label, e.g. scaffold or active. It is not an acceptance decision." },
+    "documents": {
+      "type": "object",
+      "description": "Repository-relative paths of the documents this registry binds. Declare only documents that exist; the coherence checker reports NOT RUN for a declared path that does not resolve.",
+      "additionalProperties": false,
+      "properties": {
+        "prd": { "$ref": "#/$defs/relativePath" },
+        "applicationDesign": { "$ref": "#/$defs/relativePath" },
+        "architecture": { "$ref": "#/$defs/relativePath" },
+        "securityDesign": { "$ref": "#/$defs/relativePath" },
+        "apiDesign": { "$ref": "#/$defs/relativePath" },
+        "apiReference": { "$ref": "#/$defs/relativePath" },
+        "openapi": { "$ref": "#/$defs/relativePath" },
+        "databaseDesign": { "$ref": "#/$defs/relativePath" },
+        "databaseReference": { "$ref": "#/$defs/relativePath" },
+        "apiCollection": { "$ref": "#/$defs/relativePath" },
+        "testPlan": { "$ref": "#/$defs/relativePath" },
+        "testCases": { "$ref": "#/$defs/relativePath" },
+        "runbook": { "$ref": "#/$defs/relativePath" }
+      }
+    },
+    "sharedEntityPrefixes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "Prefixes of data entities owned by another system. They are referenced, not defined, in this product's database design, so SCHEMA-MISSING and ORPHAN-TABLE skip them."
+    },
+    "requirements": { "type": "array", "items": { "$ref": "#/$defs/requirement" } },
+    "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
+    "extensions": { "$ref": "#/$defs/extensions" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+      "description": "Stable identifier. Never renumber or reuse; withdraw instead."
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!(.*[/\\\\])?\\.\\.([/\\\\]|$)).+$",
+      "description": "Repository-relative path that stays inside the repository."
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^(?:(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) /\\S*|[A-Za-z][A-Za-z0-9_.-]*)$",
+      "description": "'METHOD /path' or an OpenAPI operationId."
+    },
+    "evidenceRef": {
+      "oneOf": [
+        { "$ref": "#/$defs/relativePath" },
+        {
+          "type": "object",
+          "required": ["path"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "$ref": "#/$defs/relativePath" },
+            "kind": { "type": "string", "description": "e.g. unit-test, run-report, manual, uat, review." },
+            "result": { "enum": ["PASS", "FAIL", "NOT RUN", "NOT APPLICABLE"] },
+            "contentFingerprint": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "description": "Change-manifest fingerprint the evidence was bound to." }
+          }
+        }
+      ]
+    },
+    "releaseRef": {
+      "type": "object",
+      "required": ["release"],
+      "additionalProperties": false,
+      "properties": {
+        "release": { "type": "string", "minLength": 1, "description": "Release ID from the release record." },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "contentFingerprint": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "access": {
+      "oneOf": [
+        { "type": "string", "minLength": 1, "description": "Named access policy, e.g. public or authenticated." },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": { "type": "string" },
+            "roles": { "type": "array", "items": { "type": "string" }, "description": "Role or persona codes allowed to use the capability." },
+            "permissions": { "type": "array", "items": { "type": "string" }, "description": "Permission or group grants gating the capability." },
+            "mode": { "enum": ["view", "modify"] },
+            "admin": { "type": "boolean" },
+            "derived": { "type": "array", "items": { "type": "string" }, "description": "Access derived at runtime, e.g. manager or owner." }
+          }
+        }
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Profile-specific facts keyed by profile ID, e.g. backend-oracle-ords: { appId, objectPrefix, groupPrefix }.",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": { "type": "object" }
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "status": { "enum": ["proposed", "approved", "withdrawn"], "description": "Recorded by the owning role; never inferred." },
+        "capabilityIds": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "acceptance": { "type": "array", "items": { "type": "string" } },
+        "verificationEvidence": { "type": "array", "items": { "$ref": "#/$defs/evidenceRef" } },
+        "releaseEvidence": { "type": "array", "items": { "$ref": "#/$defs/releaseRef" } },
+        "workItems": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "notes": { "type": "string" }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "pageId": { "$ref": "#/$defs/id", "description": "Stable MD.050 page ID. The checker requires it in documents.applicationDesign." },
+        "designLocator": { "type": "string", "description": "Heading or page label in the design document, e.g. 'Page 7'." },
+        "route": { "type": "string" },
+        "routes": { "type": "array", "items": { "type": "string" } },
+        "access": { "$ref": "#/$defs/access" },
+        "status": {
+          "enum": ["planned", "starter", "in progress", "implemented", "withdrawn"],
+          "description": "implemented requires sourceFiles that resolve. withdrawn keeps the ID for inbound references."
+        },
+        "requirementIds": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "sourceFiles": { "type": "array", "items": { "$ref": "#/$defs/relativePath" }, "description": "Existing implementation paths. Every entry must resolve." },
+        "plannedSourceFiles": { "type": "array", "items": { "$ref": "#/$defs/relativePath" }, "description": "Intended paths that do not exist yet. Not checked." },
+        "apiOperations": { "type": "array", "items": { "$ref": "#/$defs/operation" } },
+        "dataEntities": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "collectionRequests": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "'Folder / Request name' exactly as in the API collection." },
+        "verificationEvidence": { "type": "array", "items": { "$ref": "#/$defs/evidenceRef" } },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    }
+  }
+}

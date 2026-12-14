@@ -1,0 +1,73 @@
+{
+  "//": [
+    "PINNED DEPENDENCY BASELINE ? react-bootstrap greenfield profile.",
+    "Direct package metadata was checked against registry.npmjs.org on 2026-11-09.",
+    "Targeted security updates preserve existing package majors except happy-dom:",
+    "happy-dom 21.0.4 is required because the known advisory includes releases through 21.0.3.",
+    "Vitest and @vitest/coverage-v8 remain paired at 4.1.12.",
+    "An isolated npm install --package-lock-only --ignore-scripts resolved this baseline on Node 24.",
+    "Its npm audit reported 0 high, 0 critical, and 14 moderate development-tool findings.",
+    "Those moderate findings trace to minimatch >=7.0.0 <11.0.1 through ESLint and typescript-eslint.",
+    "No cross-major minimatch override or incompatible audit-recommended downgrade is applied.",
+    "This snapshot does not claim application checks passed; rerun install, checks, build, and audit after generation.",
+    "Versions are exact pins, not permanent guarantees. Refresh advisories before a new scaffold.",
+    "For adoption, inspect installed majors and existing contracts before choosing upgrades."
+  ],
+  "dependencies": {
+    "@hookform/resolvers": "5.5.7",
+    "@tanstack/react-query": "5.101.4",
+    "axios": "1.21.0",
+    "clsx": "2.1.1",
+    "i18next": "26.3.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-error-boundary": "6.1.2",
+    "react-hook-form": "7.83.0",
+    "react-i18next": "17.0.11",
+    "react-router": "8.3.0",
+    "tailwind-merge": "3.6.0",
+    "zod": "4.6.7",
+    "zustand": "5.0.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@tanstack/eslint-plugin-query": "5.101.4",
+    "@tanstack/react-query-devtools": "5.101.4",
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "@vitest/coverage-v8": "4.1.12",
+    "eslint": "10.14.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-plugin-boundaries": "7.4.2",
+    "eslint-plugin-import-x": "4.18.1",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.3",
+    "globals": "17.8.0",
+    "happy-dom": "21.0.4",
+    "msw": "2.15.0",
+    "prettier": "3.9.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "vite": "8.3.6",
+    "vitest": "4.1.12",
+    "@types/node": "24.0.0"
+  },
+  "overrides": {
+    "//": [
+      "Registry latest eslint-plugin-jsx-a11y remains 6.10.2 and declares peer ESLint support only through major 9.",
+      "Retain the existing explicit peer override for the ESLint 10 baseline.",
+      "Validate actual jsx-a11y rule execution and remove this override when upstream declares compatible support."
+    ],
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
+}

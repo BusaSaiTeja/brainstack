@@ -1,0 +1,197 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "web-react",
+  "title": "React SPA web client",
+  "kind": "web",
+  "status": "candidate",
+  "summary": "React SPA with strict TypeScript, Vite, React Router, TanStack Query, Zustand, and Axios, served as a static build.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-12",
+  "extends": [
+    "universal"
+  ],
+  "composableWith": [
+    "backend-oracle-ords",
+    "backend-node-service",
+    "mobile-flutter-bloc"
+  ],
+  "conflictsWith": [
+    "web-nextjs"
+  ],
+  "rules": {
+    "required": [
+      "rules/platform/web.md",
+      "rules/stack/react.md",
+      "rules/standards/identity.md",
+      "rules/standards/design.md",
+      "rules/standards/api.md"
+    ]
+  },
+  "workflows": [
+    "workflow/design.md",
+    "workflow/release-web.md"
+  ],
+  "skills": [
+    "sdlc-core/ui-ux-web",
+    "sdlc-core/ui-ux-review",
+    "sdlc-core/design-system",
+    "sdlc-core/design-brainstorm",
+    "docs-architect/docs-application-design",
+    "docs-architect/docs-prd",
+    "docs-architect/docs-guide",
+    "react-sdlc/react-bootstrap",
+    "react-sdlc/react-slice",
+    "react-sdlc/react-verify",
+    "react-sdlc/react-ship"
+  ],
+  "packages": [
+    "react"
+  ],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json"
+    ],
+    "notes": "docs-prd stays as the legacy MD.050 writer until its reviewed migration to docs-application-design."
+  },
+  "choices": [
+    {
+      "id": "webIdentity",
+      "question": "Which browser identity profile does the client use (rules/standards/identity.md)?",
+      "options": [
+        "nalsoft-browser",
+        "browser-session-bff",
+        "browser-token-refresh-cookie"
+      ],
+      "requiredDecision": true
+    },
+    {
+      "id": "errorReporter",
+      "question": "Which single error reporter does the web client use (Sentry is a candidate after privacy and cost review)?",
+      "options": [
+        "sentry",
+        "other"
+      ],
+      "requiredDecision": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "web-typecheck",
+      "description": "Strict TypeScript check of app and tooling configurations.",
+      "required": true,
+      "command": "npm run typecheck",
+      "evidence": "Exit code 0 on the reviewed content."
+    },
+    {
+      "id": "web-lint",
+      "description": "ESLint with feature boundary, hook, accessibility, and query rules.",
+      "required": true,
+      "command": "npm run lint",
+      "evidence": "Exit code 0; no rule disabled without an owned exception."
+    },
+    {
+      "id": "web-format",
+      "description": "Formatting matches Prettier.",
+      "required": false,
+      "command": "npm run format:check",
+      "evidence": "Exit code 0."
+    },
+    {
+      "id": "web-design-tokens",
+      "description": "Components use semantic tokens only.",
+      "required": false,
+      "command": "npm run check:tokens",
+      "evidence": "Exit code 0 where the product has the token checker."
+    },
+    {
+      "id": "web-unit-tests",
+      "description": "Vitest, Testing Library, and MSW behavior tests, including adapter and failure cases.",
+      "required": true,
+      "command": "npm test",
+      "evidence": "Exit code 0 with test counts; skipped required tests report NOT RUN."
+    },
+    {
+      "id": "web-api-contract",
+      "description": "Generated types and request fixtures match the canonical OpenAPI contract.",
+      "required": true,
+      "command": "npm run api:check",
+      "evidence": "Exit code 0 against the pinned contract revision. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "web-traceability",
+      "description": "Requirement and test links resolve.",
+      "required": true,
+      "command": "npm run traceability:check",
+      "evidence": "Exit code 0."
+    },
+    {
+      "id": "web-build",
+      "description": "Production build succeeds.",
+      "required": true,
+      "command": "npm run build",
+      "evidence": "Exit code 0 and the build artifact identity."
+    },
+    {
+      "id": "web-dependency-audit",
+      "description": "Production dependency advisories at high or critical severity.",
+      "required": true,
+      "command": "npm audit --audit-level=high --omit=dev",
+      "evidence": "Exit code 0, or each finding has an owned, expiring allowlist entry."
+    },
+    {
+      "id": "web-runtime-config",
+      "description": "Production rejects missing required settings and unauthorized mocks (REACT-12).",
+      "required": true,
+      "evidence": "Startup test or fixture output showing rejection."
+    },
+    {
+      "id": "web-identity-races",
+      "description": "Parallel expiry, two-tab refresh, lost refresh response, logout, and account-switch cases for the selected webIdentity (ID-07 to ID-11).",
+      "required": true,
+      "evidence": "Named test cases and results."
+    },
+    {
+      "id": "web-browser-journeys",
+      "description": "Playwright runs the critical business journeys against the production build.",
+      "required": true,
+      "command": "npx playwright test",
+      "evidence": "Journey list, browsers, and results. No seed product has Playwright yet; report NOT RUN until added."
+    },
+    {
+      "id": "web-accessibility",
+      "description": "Keyboard/focus, screen-reader names, contrast, reduced motion, and applicable automated axe checks on affected pages.",
+      "required": true,
+      "evidence": "Automated results plus manual check notes per affected page."
+    },
+    {
+      "id": "web-performance",
+      "description": "Startup, Core Web Vitals, interaction, and bundle budgets measured on the weakest supported targets.",
+      "required": true,
+      "evidence": "Budget, workload, device/browser, and measured value per affected budget. NOT APPLICABLE needs a recorded reason and owner."
+    },
+    {
+      "id": "web-deployed-smoke",
+      "description": "Externally served route, direct routes, gateway headers/cookies, runtime settings, CSP/security headers, and release identity on the target VM.",
+      "required": true,
+      "evidence": "Environment, artifact digest, and results. Needs a deployed environment; report NOT RUN without one."
+    },
+    {
+      "id": "web-error-reporting",
+      "description": "The chosen reporter receives a redacted test error from the released build.",
+      "required": true,
+      "evidence": "Reporter, release identity, and event reference. Applies at release."
+    }
+  ],
+  "exceptionsPolicy": [
+    "ID-02",
+    "ID-03",
+    "ID-11",
+    "REACT-12"
+  ],
+  "notes": [
+    "Serve the Vite production build through the selected static server or reverse proxy; React alone needs no Node production runtime (plan section 6).",
+    "Default check commands match the Portal, TimeCapture, and react-bootstrap script names. Products may override commands in brain.json."
+  ]
+}

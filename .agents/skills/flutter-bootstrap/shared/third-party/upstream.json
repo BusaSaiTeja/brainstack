@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "description": "Pinned source provenance for Dev Brain: accepted copied resources, adapted methods written in owned words, and candidate resource imports. Source: DEV-BRAIN-PLAN.md section 7 and docs/reference-adoption.md.",
+  "policy": [
+    "An accepted import records repository, revision, paths, file hashes, notices, owner, local modifications, supported profiles, checks, and review date.",
+    "Store each accepted import's license and attribution files under third-party/notices/<id>/.",
+    "Owned guidance may adapt a source method in its own words. This is not a resource import; record it under adapted and add a one-line Referenced from repo attribution at each local target.",
+    "Never import an entire upstream marketplace. Never add a second workflow authority or automatic delegation.",
+    "A repository may supply an adapted method while its resource bundle remains candidate-not-imported. Source review does not verify an installed integration or product runtime."
+  ],
+  "accepted": [
+    {
+      "id": "very-good-analysis",
+      "repository": "https://github.com/VeryGoodOpenSource/very_good_analysis",
+      "revision": "063e9581db95c3425f7dfe1b1900e38bf237f62f",
+      "sourcePath": "lib/analysis_options.10.3.0.yaml",
+      "originSha256": "7ab2ac8f808d214bba83a1e28bae0f2c9bbcc7e7b3320d2ea2ed752266eebe82",
+      "license": "MIT",
+      "notice": "third-party/notices/very-good-analysis/LICENSE",
+      "files": [
+        {
+          "path": "plugins/flutter-sdlc/skills/flutter-bootstrap/analysis_options.yaml",
+          "sha256": "a0fd0129a1ed032b704ea1941ce30b551b98dfbc520972fc0229c0b620b319aa"
+        }
+      ],
+      "localModifications": [
+        "Owned analyzer exceptions and generated exclusions.",
+        "Disabled simple_directive_paths because it is unavailable on Dart 3.11.4."
+      ],
+      "supportedProfiles": [
+        "mobile-flutter-bloc"
+      ],
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "checks": [
+        "Flutter 3.41.6 / Dart 3.11.4 fixture analysis: PASS.",
+        "Suppression ledger tests: PASS."
+      ]
+    },
+    {
+      "id": "go-router-refresh-stream",
+      "repository": "https://github.com/flutter/packages",
+      "revision": "33554bab2ff542b5cfcdf92af2cd1f4819095730",
+      "sourcePath": "packages/go_router/lib/src/misc/refresh_stream.dart",
+      "originSha256": "900110472255654e7e7511dd4fc04089986d2ebc3f95ca7f7c2147f943a15ced",
+      "license": "BSD-3-Clause",
+      "notice": "third-party/notices/go-router-refresh-stream/LICENSE",
+      "files": [
+        {
+          "path": "plugins/flutter-sdlc/skills/flutter-bootstrap/templates/core/router/go_router_refresh_stream.dart",
+          "sha256": "62de4fb2b2f89c55d3267ce8928aab5d4b98f956a02aba78423b57d6a994be4d"
+        }
+      ],
+      "localModifications": [
+        "Preserved provenance, adapted comments and imports, and made subscription cancellation explicit.",
+        "Formatted against the pinned Dart SDK."
+      ],
+      "supportedProfiles": [
+        "mobile-flutter-bloc"
+      ],
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-12",
+      "checks": [
+        "Compiled in the generated Flutter fixture."
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "wshobson-agents",
+      "repository": "https://github.com/wshobson/agents",
+      "revision": "9c61ab243def98f72da12abd41cfcf5bcd91af9d",
+      "intendedUse": "tools/adapters, validate_generated.py, doc_gardener.py, discovery fixtures -> host adapters and validators",
+      "license": "MIT (per plan review)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "agent-os",
+      "repository": "https://github.com/buildermethods/agent-os",
+      "revision": "e892e61d322759165e7d9173e92c1010406c9f4d",
+      "intendedUse": "discover-standards, inject-standards, index-standards -> observed conventions and targeted context",
+      "license": "MIT (per plan review)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "spec-kit",
+      "repository": "https://github.com/github/spec-kit",
+      "revision": "979b0a3c1277283371c9901ad0eed04b64a99997",
+      "intendedUse": "constitution/analyze/checklist/converge templates -> readiness and coherence checks; pilot before duplicating distribution machinery",
+      "license": "MIT (per plan review)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "bmad-method",
+      "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "revision": "bab9082c3e884e0d72c759bcd1a6d90bcc01be84",
+      "intendedUse": "src/bmm-skills/plan/bmad-prd, bmad-architecture, bmad-ux -> planning and handoff references",
+      "license": "MIT terms plus trademark notice (inspect the accepted revision's notices)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "superpowers",
+      "repository": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "intendedUse": "systematic debugging, verification-before-completion, planning/review -> sdlc-core process methods (adapted in owned words)",
+      "license": "MIT (per plan review)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "vercel-agent-skills",
+      "repository": "https://github.com/vercel-labs/agent-skills",
+      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "intendedUse": "React performance and composition references",
+      "license": "MIT in React/composition headers; web-design entry has no declaration and fetches moving instructions - resolve before redistribution",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "flutter-agent-plugins",
+      "repository": "https://github.com/flutter/agent-plugins",
+      "revision": "e5a88d2be19cbf7ba1ef974375e5846492aca2ac",
+      "intendedUse": "architecture, adaptive layouts, widget/integration tests -> Flutter implementation and verification references",
+      "license": "BSD-3-Clause (per plan review)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "dart-skills",
+      "repository": "https://github.com/dart-lang/skills",
+      "revision": "fa691671fda391ea1d1f8c7ae61bddc03348ec85",
+      "intendedUse": "unit tests, analyzer diagnostics, dependency conflicts -> Flutter quality and maintenance",
+      "license": "BSD-3-Clause (per plan review)",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "anthropic-skills",
+      "repository": "https://github.com/anthropics/skills",
+      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "intendedUse": "skills/frontend-design -> web authoring source; skills/doc-coauthoring -> documentation refinement and reader checks",
+      "license": "inspect skill-local licenses",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "6ae86f61f520d6ca229d2f40e070410638c908c5",
+      "intendedUse": "design discovery search/data/stack references including React and Flutter; retain runnable dependency closure",
+      "license": "UNKNOWN until inspected",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
+      "intendedUse": "web review/polish playbooks; optional authoring source; verify native tools, downloads, offline use, and any Flutter adapter",
+      "license": "Apache-2.0; NOTICE.md identifies additional MIT-derived native references",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "emil-skills",
+      "repository": "https://github.com/emilkowalski/skills",
+      "revision": "4061b67b8d976a186aca118594f54b638c5f718a",
+      "intendedUse": "skills/emil-design-eng -> interaction/motion details; mobile-native -> mobile web fixes (not Flutter)",
+      "license": "UNKNOWN until inspected",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "taste-skill",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "revision": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+      "intendedUse": "optional public-site art direction and browser finish checks",
+      "license": "MIT; external image/font licenses separate",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "trailofbits-skills",
+      "repository": "https://github.com/trailofbits/skills",
+      "revision": "e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff",
+      "intendedUse": "plugins/differential-review/skills/differential-review -> security-review diff/impact methods",
+      "license": "UNKNOWN until inspected",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "anthropic-claude-plugins-official",
+      "repository": "https://github.com/anthropics/claude-plugins-official",
+      "revision": "e0ab6e51219eef74e417a0e1d89e5d53e5e763d4",
+      "intendedUse": "plugins/pr-review-toolkit/agents methods -> owned review; optional plugins/code-review/commands/code-review.md for Claude/GitHub",
+      "license": "UNKNOWN until inspected",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "matt-pocock-skills",
+      "repository": "https://github.com/mattpocock/skills",
+      "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "intendedUse": "Demonstrated complexity behind small interfaces; independent behavioral expectations; requirement and standards assessment; explicit blockers and verifiable slices.",
+      "license": "MIT",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "ponytail",
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "intendedUse": "Smallest complete change and reuse order; preserve required scope and safeguards.",
+      "license": "MIT",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "cloudflare-security-audit",
+      "repository": "https://github.com/cloudflare/security-audit-skill",
+      "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "intendedUse": "Source-traced boundary violations, attempted disproof, candidate verdicts, audit coverage and explicit gaps inside the owned review contract.",
+      "license": "MIT",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "anatomy",
+      "repository": "https://github.com/wheresryan22/anatomy",
+      "revision": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "intendedUse": "One represented model for geometry and readouts; reachable state, transition, and boundary validation when interactive explanations help. Mandatory analogies rejected.",
+      "license": "MIT",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "diagram-design",
+      "repository": "https://github.com/cathrynlavery/diagram-design",
+      "revision": "f6db0decea96de66b901331a0f79a8d4b147ebae",
+      "intendedUse": "Relationship-first diagram choice, source import fidelity, overview/detail separation, connector geometry, and accessible SVG; retain owned artifact rules.",
+      "license": "MIT",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "graphify",
+      "repository": "https://github.com/Graphify-Labs/graphify",
+      "revision": "52cb28218eea0c68d80a9f4b2ae102d2fa63e267",
+      "intendedUse": "Scoped graph queries, producer and format checks, source coverage/freshness, preserved edge evidence and weakest-hop confidence; verify consequential source claims.",
+      "license": "Apache-2.0; retained MIT contributions identified by NOTICE",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "hallmark",
+      "repository": "https://github.com/Nutlope/hallmark",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "intendedUse": "Real/stand-in/absent material inventory, truthful proof and form feedback, and separation of hard defects from aesthetic preference.",
+      "license": "MIT",
+      "status": "candidate-not-imported"
+    },
+    {
+      "id": "modern-web-guidance",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "revision": "583b65a74d801452949eee62242c1e432b804b1e",
+      "intendedUse": "Optional telemetry-disabled legacy-scan audit, Baseline @supports/feature fallbacks, native web UI primitives, and INP/rendering efficiency guidance for web UI repos only.",
+      "license": "Apache-2.0 code/CLI; CC-BY-4.0 guide content",
+      "status": "candidate-not-imported"
+    }
+  ],
+  "adapted": [
+    {
+      "id": "matt-pocock-skills",
+      "repository": "https://github.com/mattpocock/skills",
+      "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/engineering/codebase-design/SKILL.md",
+        "skills/engineering/tdd/SKILL.md",
+        "skills/engineering/code-review/SKILL.md",
+        "skills/engineering/to-tickets/SKILL.md"
+      ],
+      "localTargets": [
+        "rules/universal/engineering.md",
+        "plugins/docs-architect/skills/docs-delivery-plan/SKILL.md",
+        "plugins/sdlc-core/skills/code-review/SKILL.md"
+      ],
+      "intendedUse": "Demonstrated complexity behind small interfaces; independent behavioral expectations; requirement and standards assessment; explicit blockers and verifiable slices.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "ponytail",
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/ponytail/SKILL.md"
+      ],
+      "localTargets": [
+        "rules/universal/engineering.md"
+      ],
+      "intendedUse": "Smallest complete change and reuse order; preserve required scope and safeguards.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "cloudflare-security-audit",
+      "repository": "https://github.com/cloudflare/security-audit-skill",
+      "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/security-audit/SKILL.md",
+        "skills/security-audit/RECONNAISSANCE.md",
+        "skills/security-audit/VALIDATION-AND-REPORTING.md"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/security-review/SKILL.md"
+      ],
+      "intendedUse": "Source-traced boundary violations, attempted disproof, candidate verdicts, audit coverage and explicit gaps inside the owned review contract.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
+      "license": "Apache-2.0; NOTICE.md identifies additional MIT-derived native references",
+      "licensePaths": [
+        "LICENSE",
+        "NOTICE.md"
+      ],
+      "sourcePaths": [
+        ".agents/skills/impeccable/SKILL.md",
+        ".agents/skills/impeccable/reference/critique.md",
+        ".agents/skills/impeccable/reference/audit.md",
+        ".agents/skills/impeccable/reference/harden.md"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/ui-ux-web/SKILL.md",
+        "plugins/sdlc-core/skills/ui-ux-mobile/SKILL.md",
+        "plugins/sdlc-core/skills/ui-ux-review/SKILL.md",
+        "plugins/sdlc-core/skills/design-system/SKILL.md",
+        "workflow/design.md"
+      ],
+      "intendedUse": "Incumbent design context, purpose-led critique, scoped refinement, token evidence, and rendered-state checks; native runtime acceptance remains separate.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "anatomy",
+      "repository": "https://github.com/wheresryan22/anatomy",
+      "revision": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "README.md",
+        "SKILL.md",
+        "references/motion.md",
+        "references/verify.md"
+      ],
+      "localTargets": [
+        "plugins/docs-architect/skills/docs-architecture/SKILL.md",
+        "plugins/sdlc-core/skills/walkthrough/SKILL.md",
+        "plugins/sdlc-core/skills/explain-concept/SKILL.md"
+      ],
+      "intendedUse": "One represented model for geometry and readouts; reachable state, transition, and boundary validation when interactive explanations help. Mandatory analogies rejected.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "diagram-design",
+      "repository": "https://github.com/cathrynlavery/diagram-design",
+      "revision": "f6db0decea96de66b901331a0f79a8d4b147ebae",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "README.md",
+        "skills/diagram-design/SKILL.md"
+      ],
+      "localTargets": [
+        "plugins/docs-architect/skills/docs-architecture/SKILL.md",
+        "plugins/docs-architect/skills/docs-onboarding/SKILL.md",
+        "plugins/sdlc-core/skills/explain-concept/SKILL.md"
+      ],
+      "intendedUse": "Relationship-first diagram choice, source import fidelity, overview/detail separation, connector geometry, and accessible SVG; retain owned artifact rules.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "graphify",
+      "repository": "https://github.com/Graphify-Labs/graphify",
+      "revision": "52cb28218eea0c68d80a9f4b2ae102d2fa63e267",
+      "license": "Apache-2.0; retained MIT contributions identified by NOTICE",
+      "licensePaths": [
+        "LICENSE",
+        "LICENSE-MIT",
+        "NOTICE"
+      ],
+      "sourcePaths": [
+        "README.md"
+      ],
+      "localTargets": [
+        "plugins/docs-architect/skills/docs-context/SKILL.md"
+      ],
+      "intendedUse": "Scoped graph queries, producer and format checks, source coverage/freshness, preserved edge evidence and weakest-hop confidence; verify consequential source claims.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "superpowers",
+      "repository": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/systematic-debugging/SKILL.md",
+        "skills/receiving-code-review/SKILL.md"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/systematic-debugging/SKILL.md",
+        "workflow/code-review.md"
+      ],
+      "intendedUse": "Retained root-cause phases, failed-fix stop, diagnostic red flags, and verification of review feedback; attribution normalized without enabling another lifecycle.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "taste-skill",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "revision": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+      "license": "MIT; external image/font licenses separate",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/taste-skill/SKILL.md"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/ui-ux-web/SKILL.md",
+        "workflow/design.md"
+      ],
+      "intendedUse": "Public-site browser finish checks, truthful stand-ins and asset credits; preserve established enterprise interaction and tokens.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "hallmark",
+      "repository": "https://github.com/Nutlope/hallmark",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/hallmark/SKILL.md",
+        "skills/hallmark/references/gates.md",
+        "skills/hallmark/references/patterns.md"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/ui-ux-web/SKILL.md",
+        "plugins/sdlc-core/skills/ui-ux-review/SKILL.md",
+        "workflow/design.md"
+      ],
+      "intendedUse": "Real/stand-in/absent material inventory, truthful proof and form feedback, and separation of hard defects from aesthetic preference.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "trailofbits-skills",
+      "repository": "https://github.com/trailofbits/skills",
+      "revision": "e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff",
+      "license": "Skill-local license must be reviewed before any resource import",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "plugins/differential-review/skills/differential-review"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/security-review/SKILL.md"
+      ],
+      "intendedUse": "Retained security diff risk triage, history, callers, blast radius, and adversarial scenarios; attribution normalized.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "anthropic-claude-plugins-official",
+      "repository": "https://github.com/anthropics/claude-plugins-official",
+      "revision": "e0ab6e51219eef74e417a0e1d89e5d53e5e763d4",
+      "license": "Plugin-local license must be reviewed before any resource import",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "plugins/pr-review-toolkit/agents"
+      ],
+      "localTargets": [
+        "plugins/sdlc-core/skills/code-review/SKILL.md",
+        "workflow/code-review.md"
+      ],
+      "intendedUse": "Retained focused review of code, tests, errors, types, and comments; simplification remains implementation work.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-11-13"
+    },
+    {
+      "id": "modern-web-guidance",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "revision": "583b65a74d801452949eee62242c1e432b804b1e",
+      "license": "Apache-2.0 CLI/code; CC-BY-4.0 guides",
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "sourcePaths": [
+        "skills/modern-web-guidance/SKILL.md"
+      ],
+      "localTargets": [
+        "rules/platform/web.md",
+        "plugins/sdlc-core/skills/ui-ux-web/SKILL.md",
+        "plugins/sdlc-core/skills/ui-ux-review/SKILL.md",
+        "plugins/sdlc-core/skills/performance-review/SKILL.md",
+        "workflow/design.md"
+      ],
+      "intendedUse": "Baseline Widely Available vs Newly Available @supports/feature fallbacks, native HTML/CSS/INP complements (dialog, popover, container queries, :user-invalid, scheduler.yield, content-visibility: auto, View Transitions + reduced motion), and optional telemetry-disabled legacy-scan rubric for web UI audits.",
+      "status": "method-adapted-no-files-copied",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-12-14"
+    }
+  ]
+}

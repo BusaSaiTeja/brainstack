@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+coverage
+.env
+.deploy.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.code-review-graph
+graphify-out
+.planning
+*.log

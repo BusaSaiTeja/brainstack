@@ -1,0 +1,70 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "backend-mcp-fastmcp",
+  "title": "Python FastMCP server",
+  "kind": "backend",
+  "status": "candidate",
+  "summary": "FastMCP server with typed tools, a selected transport, scoped access, and verification at the intended host and backend.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-11-19",
+  "extends": ["universal"],
+  "composableWith": ["web-react", "web-react-pwa", "web-nextjs", "mobile-flutter-bloc", "backend-oracle-ords", "backend-node-service"],
+  "rules": {
+    "required": ["rules/platform/backend.md", "rules/stack/mcp-fastmcp.md", "rules/standards/identity.md"]
+  },
+  "workflows": ["workflow/release-mcp.md"],
+  "skills": ["mcp-sdlc/mcp-bootstrap", "mcp-sdlc/mcp-slice", "mcp-sdlc/mcp-verify", "mcp-sdlc/mcp-ship"],
+  "packages": ["fastmcp"],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": ["profiles/documents/timecapture-structure.json"],
+    "notes": "Record the actual transport, tool contract, authorization, storage authority, and release evidence."
+  },
+  "choices": [
+    {
+      "id": "mcpTransport",
+      "question": "Which transport is the primary MCP server entry point?",
+      "options": ["stdio", "streamable-http"],
+      "requiredDecision": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "mcp-fixtures",
+      "description": "Local contract and domain behavior checks, with results tied to the pinned code.",
+      "required": true,
+      "command": "uv run --locked pytest -q",
+      "evidence": "Exit code, executed cases, and fixture limitations."
+    },
+    {
+      "id": "mcp-protocol",
+      "description": "Selected transport exercises discovery, argument validation, permitted invocation, and safe errors.",
+      "required": true,
+      "evidence": "Client, protocol version, tool schema, and observed calls."
+    },
+    {
+      "id": "mcp-data-authority",
+      "description": "Server enforces action and resource authorization, including replay and read-back for applicable mutations.",
+      "required": true,
+      "evidence": "Named backend and role cases. For tools without data access, record a reason for NOT APPLICABLE."
+    },
+    {
+      "id": "mcp-http-ingress",
+      "description": "Network deployment verifies reachable TLS, readiness, Host and Origin, and the configured credential flow.",
+      "required": true,
+      "when": "mcpTransport=streamable-http",
+      "evidence": "Target endpoint, credential cases, and deployment digest."
+    },
+    {
+      "id": "mcp-target-host",
+      "description": "Every advertised host discovers and invokes tools from the released server.",
+      "required": true,
+      "evidence": "Named host and version, configured transport, and observed result."
+    }
+  ],
+  "notes": [
+    "The MadVibe pilot informs the candidate baseline. OCI, Oracle, and hosted clients need their own environment evidence.",
+    "Oracle JDBC and OCI are optional deployment choices. Selecting MCP does not select ORDS, a cloud provider, or an agent runtime."
+  ]
+}

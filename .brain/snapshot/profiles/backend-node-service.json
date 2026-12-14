@@ -1,0 +1,92 @@
+{
+  "$schema": "./profile.schema.json",
+  "schemaVersion": 1,
+  "id": "backend-node-service",
+  "title": "Node.js backend HTTP service and gateway",
+  "kind": "backend",
+  "status": "candidate",
+  "summary": "Standalone or composable Node.js LTS backend service (HTTP API, OIDC/BFF gateway, or Redis-backed broker) with hardened edge proxy and systemd/container delivery.",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-12-14",
+  "extends": [
+    "universal"
+  ],
+  "composableWith": [
+    "web-react",
+    "web-react-pwa",
+    "web-nextjs",
+    "mobile-flutter-bloc",
+    "backend-oracle-ords",
+    "backend-mcp-fastmcp"
+  ],
+  "rules": {
+    "required": [
+      "rules/platform/backend.md",
+      "rules/stack/node-service.md",
+      "rules/standards/api.md",
+      "rules/standards/identity.md"
+    ]
+  },
+  "workflows": [
+    "workflow/release-node-service.md"
+  ],
+  "skills": [
+    "node-sdlc/node-bootstrap",
+    "node-sdlc/node-slice",
+    "node-sdlc/node-verify",
+    "node-sdlc/node-ship"
+  ],
+  "packages": [
+    "node-service"
+  ],
+  "documents": {
+    "catalog": "profiles/documents/catalog.json",
+    "structureProfiles": [
+      "profiles/documents/timecapture-structure.json"
+    ],
+    "notes": "Record service listeners, secret files, state store contracts, upstream integrations, and deployment topology under docs/."
+  },
+  "choices": [
+    {
+      "id": "serviceHosting",
+      "question": "Which runtime hosting model delivers this Node.js backend service?",
+      "options": [
+        "systemd-nginx",
+        "container"
+      ],
+      "default": "systemd-nginx",
+      "requiredDecision": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "node-syntax-and-tests",
+      "description": "Node syntax check and unit/contract test suite pass against the reviewed manifest.",
+      "required": true,
+      "command": "npm run check",
+      "evidence": "Exit code 0 with executed test count; skipped required tests report NOT RUN."
+    },
+    {
+      "id": "node-dependency-audit",
+      "description": "Production npm dependency advisories at high or critical severity.",
+      "required": true,
+      "command": "npm audit --omit=dev --audit-level=high",
+      "evidence": "Exit code 0 when manifest/lockfile/Dockerfile changed, or SKIPPED with trigger note when unchanged."
+    },
+    {
+      "id": "node-live-integration",
+      "description": "Real store (for example Redis), external identity/API upstream, and proxy ingress checks in target test environment.",
+      "required": true,
+      "evidence": "Executed test output and proxy smoke status; synthetic doubles alone report NOT RUN."
+    },
+    {
+      "id": "node-concurrency-readiness",
+      "description": "W -> lambda -> L -> Proof concurrency audit across edge proxy, Node server timeouts, and downstream pools (BACK-18, NODE-08).",
+      "required": true,
+      "evidence": "Proxy inspection, 429 limit check, correlated $request_id trace, and staged load proof."
+    }
+  ],
+  "notes": [
+    "Informed by the Nalsoft IAM SSO gateway service (nalsoft-sso-service). Compose with backend-oracle-ords when the service also owns Oracle packages or ORDS modules."
+  ]
+}

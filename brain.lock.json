@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "dev-brain",
+    "version": "0.1.0"
+  },
+  "brain": {
+    "version": "0.1.0",
+    "commit": "e1560430a46a55b144b11b63dc29ca73110492e3",
+    "shortCommit": "e156043",
+    "dirty": false,
+    "allowDirty": false,
+    "repository": "https://github.com/MobileDevNalsoft/dev-brain.git",
+    "cacheId": "0.1.0+e156043",
+    "contentHash": "8ef530fcc4fdeaf967facb890e81a793897d7e9c147bb1752406d11a17d59937",
+    "componentsHash": "bf3061877078502fa3039ef244b231ded0b1d0e2af813ae20995cb1ad22da1a8"
+  },
+  "selection": {
+    "routing": "auto",
+    "profiles": [
+      "universal"
+    ],
+    "expandedProfiles": [
+      "universal"
+    ],
+    "choices": {},
+    "status": "candidate",
+    "warnings": [
+      "Selection status is candidate: not advertised as verified support.",
+      "Automatic routing: all supported skills are available; stack and business contracts are selected from task context."
+    ],
+    "rules": [
+      "rules/organizations/nalsoft.md",
+      "rules/platform/backend.md",
+      "rules/platform/mobile.md",
+      "rules/platform/web.md",
+      "rules/stack/flutter.md",
+      "rules/stack/mcp-fastmcp.md",
+      "rules/stack/nextjs.md",
+      "rules/stack/node-service.md",
+      "rules/stack/oracle-ords.md",
+      "rules/stack/react-pwa.md",
+      "rules/stack/react.md",
+      "rules/standards/api.md",
+      "rules/standards/compatibility.md",
+      "rules/standards/design.md",
+      "rules/standards/identity.md",
+      "rules/standards/offline-sync.md",
+      "rules/universal/change-authority.md",
+      "rules/universal/engineering.md",
+      "rules/universal/evidence.md",
+      "rules/universal/security.md"
+    ],
+    "workflows": [
+      "workflow/auto-routing.md",
+      "workflow/branching-and-environments.md",
+      "workflow/checklists.md",
+      "workflow/code-review.md",
+      "workflow/design.md",
+      "workflow/documentation.md",
+      "workflow/lifecycle.md",
+      "workflow/machine-entry.md",
+      "workflow/operations.md",
+      "workflow/release-backend.md",
+      "workflow/release-mcp.md",
+      "workflow/release-mobile.md",
+      "workflow/release-node-service.md",
+      "workflow/release-web.md",
+      "workflow/stack-decision.md",
+      "workflow/task-routing.md"
+    ],
+    "skills": [
+      "sdlc-core/arbitration",
+      "sdlc-core/dependency-audit",
+      "sdlc-core/doc-coherence",
+      "sdlc-core/evidence-contract",
+      "sdlc-core/output-contracts",
+      "sdlc-core/secret-scan",
+      "sdlc-core/ui-ux-web",
+      "sdlc-core/ui-ux-mobile",
+      "sdlc-core/ui-ux-review",
+      "sdlc-core/vendoring-freshness",
+      "sdlc-core/walkthrough",
+      "sdlc-core/stack-decide",
+      "sdlc-core/maintain",
+      "sdlc-core/code-review",
+      "sdlc-core/security-review",
+      "sdlc-core/performance-review",
+      "sdlc-core/systematic-debugging",
+      "sdlc-core/design-system",
+      "sdlc-core/design-brainstorm",
+      "sdlc-core/explain-concept",
+      "docs-architect/docs-prd",
+      "docs-architect/docs-scaffold",
+      "docs-architect/docs-context",
+      "docs-architect/docs-onboarding",
+      "docs-architect/docs-reference",
+      "docs-architect/docs-guide",
+      "docs-architect/docs-product-prd",
+      "docs-architect/docs-application-design",
+      "docs-architect/docs-architecture",
+      "docs-architect/docs-security",
+      "docs-architect/docs-delivery-plan",
+      "docs-architect/docs-test-plan",
+      "docs-architect/docs-deployment",
+      "docs-architect/docs-operations",
+      "react-sdlc/react-bootstrap",
+      "react-sdlc/react-slice",
+      "react-sdlc/react-verify",
+      "react-sdlc/react-ship",
+      "flutter-sdlc/flutter-bootstrap",
+      "flutter-sdlc/flutter-slice",
+      "flutter-sdlc/flutter-verify",
+      "flutter-sdlc/flutter-ship",
+      "api-architect/api-contract",
+      "api-architect/api-document",
+      "api-architect/api-emit-handler",
+      "api-architect/api-collection",
+      "api-architect/api-audit",
+      "api-architect/api-publish",
+      "schema-architect/schema-model",
+      "schema-architect/schema-emit",
+      "schema-architect/schema-document",
+      "schema-architect/schema-audit",
+      "schema-architect/schema-promote",
+      "schema-architect/plsql-conventions",
+      "agent-sdlc/agent-bootstrap",
+      "agent-sdlc/agent-slice",
+      "agent-sdlc/agent-verify",
+      "agent-sdlc/agent-ship",
+      "mcp-sdlc/mcp-bootstrap",
+      "mcp-sdlc/mcp-slice",
+      "mcp-sdlc/mcp-verify",
+      "mcp-sdlc/mcp-ship",
+      "node-sdlc/node-bootstrap",
+      "node-sdlc/node-slice",
+      "node-sdlc/node-verify",
+      "node-sdlc/node-ship"
+    ],
+    "plugins": [
+      "sdlc-core",
+      "docs-architect",
+      "react-sdlc",
+      "flutter-sdlc",
+      "api-architect",
+      "schema-architect",
+      "agent-sdlc",
+      "mcp-sdlc",
+      "node-sdlc"
+    ],
+    "checks": [
+      {
+        "id": "brain-lock-current",
+        "required": true,
+        "command": "dev-brain sync --check"
+      },
+      {
+        "id": "secret-scan",
+        "required": true
+      },
+      {
+        "id": "code-review",
+        "required": true
+      },
+      {
+        "id": "security-review",
+        "required": true
+      },
+      {
+        "id": "doc-coherence",
+        "required": true
+      },
+      {
+        "id": "evidence-binding",
+        "required": true
+      },
+      {
+        "id": "release-record",
+        "required": true
+      }
+    ],
+    "exceptionsPolicy": [
+      "GLOBAL-01",
+      "GLOBAL-04",
+      "GLOBAL-08",
+      "GLOBAL-09",
+      "SEC-02",
+      "SEC-10",
+      "ID-02",
+      "ID-03",
+      "EVID-03",
+      "MOB-11",
+      "SEC-14",
+      "SEC-15"
+    ]
+  },
+  "components": [
+    {
+      "id": "rule:rules/global.md",
+      "path": "rules/global.md",
+      "sha256": "0817b23d5b95865149d6ad2cf117dba0bb61408beddd7f4771681ab35d518857"
+    },
+    {
+      "id": "rule:rules/organizations/nalsoft.md",
+      "path": "rules/organizations/nalsoft.md",
+      "sha256": "bd88d4bde1dc40795eaad6c44f2bffa3d66f7e0acbf5e9404b020949446de8f7"
+    },
+    {
+      "id": "rule:rules/platform/backend.md",
+      "path": "rules/platform/backend.md",
+      "sha256": "d0cb4b34098bf736c7ea3815c8e96b93c56707207f58e1c9322115b84f90d19a"
+    },
+    {
+      "id": "rule:rules/platform/mobile.md",
+      "path": "rules/platform/mobile.md",
+      "sha256": "e74a1cecf476ce7d5b7d11f662b2a64a3f0417ac14a3589225173d3824e1e77f"
+    },
+    {
+      "id": "rule:rules/platform/web.md",
+      "path": "rules/platform/web.md",
+      "sha256": "9e96033abdc69a18074713be437e4bc98803dc019ee7945b57e862c59bbb041a"
+    },
+    {
+      "id": "rule:rules/stack/flutter.md",
+      "path": "rules/stack/flutter.md",
+      "sha256": "4f4befada453d9c732c1b12edca2d867a02ea6995abf512e342bb1c4069cdd46"
+    },
+    {
+      "id": "rule:rules/stack/mcp-fastmcp.md",
+      "path": "rules/stack/mcp-fastmcp.md",
+      "sha256": "69abafd93a2c9fddb850f0ea2bf162ba103be70ad53a9c3f984b80d717472633"
+    },
+    {
+      "id": "rule:rules/stack/nextjs.md",
+      "path": "rules/stack/nextjs.md",
+      "sha256": "94033c2ef3150076a2ab23c3b2576c686ab46d5d23b27d0e84458402124eab35"
+    },
+    {
+      "id": "rule:rules/stack/node-service.md",
+      "path": "rules/stack/node-service.md",
+      "sha256": "86ddf3e8e61c3d4b9c44866575cbd651053ff744638702cb9fd90b5003a03b29"
+    },
+    {
+      "id": "rule:rules/stack/oracle-ords.md",
+      "path": "rules/stack/oracle-ords.md",
+      "sha256": "74630de19dba649d8f728271a880a9dd95d0c00fd9a056e9305756023541e03d"
+    },
+    {
+      "id": "rule:rules/stack/react-pwa.md",
+      "path": "rules/stack/react-pwa.md",
+      "sha256": "d23c86f1e36c66b108c3142f9e420202c27f42c009327a0caa3b828fb401a6b0"
+    },
+    {
+      "id": "rule:rules/stack/react.md",
+      "path": "rules/stack/react.md",
+      "sha256": "e82fd6a8a702788ba7728fd400e7b29ee6dfcaa7b1e8266c3ec98e99f20c9134"
+    },
+    {
+      "id": "rule:rules/standards/api.md",
+      "path": "rules/standards/api.md",
+      "sha256": "ac2ea95ac5c80da8a7283fbc6646fc716b36f36f86e891d2caf70a2dfa338671"
+    },
+    {
+      "id": "rule:rules/standards/compatibility.md",
+      "path": "rules/standards/compatibility.md",
+      "sha256": "e273cc93d7983d5f2cdace23f99c956c56918cf94a5352d04e03ea0985be7549"
+    },
+    {
+      "id": "rule:rules/standards/design.md",
+      "path": "rules/standards/design.md",
+      "sha256": "cbcfb5cb80e4766e35852d056fa679dde4f1758eaea8d4d4f621b4f93dc47377"
+    },
+    {
+      "id": "rule:rules/standards/identity.md",
+      "path": "rules/standards/identity.md",
+      "sha256": "bc7d5a02a52d4fe8e797be2b5c64214b8d922661ad46a5f206d058d851291b94"
+    },
+    {
+      "id": "rule:rules/standards/offline-sync.md",
+      "path": "rules/standards/offline-sync.md",
+      "sha256": "c6cedaca715e26697dc9ebb1466f16e5e562bca7a0e564b2caf0e1cf43a315f7"
+    },
+    {
+      "id": "rule:rules/universal/change-authority.md",
+      "path": "rules/universal/change-authority.md",
+      "sha256": "17d0192fe5eeb6a93d2a8b1128c1e2756938b33ee2b886192a306ed9cb743c30"
+    },
+    {
+      "id": "rule:rules/universal/engineering.md",
+      "path": "rules/universal/engineering.md",
+      "sha256": "51b6b067ad41381d5b8951402e642643bac41f58d68881e15e692b0e883d26d0"
+    },
+    {
+      "id": "rule:rules/universal/evidence.md",
+      "path": "rules/universal/evidence.md",
+      "sha256": "6cd1b123e5933946a778ab0b4b93a57cb0919c904c8ca0483a89437bfb2af352"
+    },
+    {
+      "id": "rule:rules/universal/security.md",
+      "path": "rules/universal/security.md",
+      "sha256": "bec6767b4e6668fe8cd137044baa622647c1c16f413964594200f22b6772a1e1"
+    },
+    {
+      "id": "workflow:workflow/auto-routing.md",
+      "path": "workflow/auto-routing.md",
+      "sha256": "bb5b477b35fd6bf75fb82eeef41dc77344ebf371442c983cfc1bdb9d7398c3e2"
+    },
+    {
+      "id": "workflow:workflow/branching-and-environments.md",
+      "path": "workflow/branching-and-environments.md",
+      "sha256": "fd6ec2d692ba88ca4ac78f59992861ce26bff9a819b87383d061311f6b2dea6e"
+    },
+    {
+      "id": "workflow:workflow/checklists.md",
+      "path": "workflow/checklists.md",
+      "sha256": "184f77fad418371e5b22324b8d8bcb284eef89a03bbb9d0a87617eff7db78392"
+    },
+    {
+      "id": "workflow:workflow/code-review.md",
+      "path": "workflow/code-review.md",
+      "sha256": "f97d0ddf9b1840a496a18c44d0fb4bc05ac1464afcef55a6f995cd6d72fb825c"
+    },
+    {
+      "id": "workflow:workflow/design.md",
+      "path": "workflow/design.md",
+      "sha256": "2f3ec1c1e32a90142221c9e251847ea97eac6d6398ffeb148c032c1268992108"
+    },
+    {
+      "id": "workflow:workflow/documentation.md",
+      "path": "workflow/documentation.md",
+      "sha256": "d5d581993a065dbb7387d277bc7746c7deae835a7cad7329711981a8a5bbb918"
+    },
+    {
+      "id": "workflow:workflow/lifecycle.md",
+      "path": "workflow/lifecycle.md",
+      "sha256": "e3f0f5f57861741fd8db5f347f15ef9dde44e2806b417f067ffc1f61b3e4b1a0"
+    },
+    {
+      "id": "workflow:workflow/machine-entry.md",
+      "path": "workflow/machine-entry.md",
+      "sha256": "fa7250850095ae905383d791b8bd54ea79714ce87777db051ba882fdfd27676e"
+    },
+    {
+      "id": "workflow:workflow/operations.md",
+      "path": "workflow/operations.md",
+      "sha256": "5a6132af9501067f0301863e7b3fe45548e36a23b295d13b57a04ad85dd110a2"
+    },
+    {
+      "id": "workflow:workflow/release-backend.md",
+      "path": "workflow/release-backend.md",
+      "sha256": "f9318d0f0355a5b8d6f0d4c3d3b0ac59d9d0f6250cab50e791e74622170855e0"
+    },
+    {
+      "id": "workflow:workflow/release-mcp.md",
+      "path": "workflow/release-mcp.md",
+      "sha256": "accd87844294d9748a79c77b0c5879f7257ad3d6ca4471c179ea9c10953e039b"
+    },
+    {
+      "id": "workflow:workflow/release-mobile.md",
+      "path": "workflow/release-mobile.md",
+      "sha256": "2cd446cdabcd0934042b108041e1b2894e60d8bb94a6cbfb2acbcf3a02ba8dac"
+    },
+    {
+      "id": "workflow:workflow/release-node-service.md",
+      "path": "workflow/release-node-service.md",
+      "sha256": "6e4374a3d134fd03af4f527659f7644c2bca96243cb4305f59ee66b18533c6de"
+    },
+    {
+      "id": "workflow:workflow/release-web.md",
+      "path": "workflow/release-web.md",
+      "sha256": "84b3afacc1ef83683dceb9394ac71af620c4b29dde9895112feb56519fa6ae48"
+    },
+    {
+      "id": "workflow:workflow/stack-decision.md",
+      "path": "workflow/stack-decision.md",
+      "sha256": "fc27867e93a11c572df1a134e5c54c675ebee3461645a4f69075a5d5f451567b"
+    },
+    {
+      "id": "workflow:workflow/task-routing.md",
+      "path": "workflow/task-routing.md",
+      "sha256": "e626c385981a25480dfba535c6e9170a97f5bdb856060a1052b2e7c10c35a245"
+    },
+    {
+      "id": "profile:profiles/universal.json",
+      "path": "profiles/universal.json",
+      "sha256": "8625cb093ced61ea5f8df0e5a6281c6e2a3ae62c97ceb50dfd3c28ef169b933f"
+    },
+    {
+      "id": "skill:sdlc-core/arbitration",
+      "path": "plugins/sdlc-core/skills/arbitration",
+      "files": 1,
+      "sha256": "ea42172f7f8d6cf11138a7c5f48ead407f357a3a5fb2c7dea957c8d7cd4a47cb"
+    },
+    {
+      "id": "skill:sdlc-core/dependency-audit",
+      "path": "plugins/sdlc-core/skills/dependency-audit",
+      "files": 4,
+      "sha256": "759b369749d6ab272c1d718a402614d941e5bd09c73ec3ff18c44cbc6bc556fe"
+    },
+    {
+      "id": "skill:sdlc-core/doc-coherence",
+      "path": "plugins/sdlc-core/skills/doc-coherence",
+      "files": 6,
+      "sha256": "0f40a9dc957383ca9ed634777d3e607e63bc816fd0b9a37166cc21ec08557a8f"
+    },
+    {
+      "id": "skill:sdlc-core/evidence-contract",
+      "path": "plugins/sdlc-core/skills/evidence-contract",
+      "files": 3,
+      "sha256": "38fa0fad3daeaeef37518c00dc21fc8c3f5c94a76eb295d949fa71c9b687ea7a"
+    },
+    {
+      "id": "skill:sdlc-core/output-contracts",
+      "path": "plugins/sdlc-core/skills/output-contracts",
+      "files": 1,
+      "sha256": "be2c955fc8e085cea034732d8539e7d58da0bf5bc08f112180256609fbfcc88c"
+    },
+    {
+      "id": "skill:sdlc-core/secret-scan",
+      "path": "plugins/sdlc-core/skills/secret-scan",
+      "files": 2,
+      "sha256": "d682c2b857c6a16e796ff67b73dd7333d3ffe67e9a7c35558bc1551491b888c1"
+    },
+    {
+      "id": "skill:sdlc-core/ui-ux-web",
+      "path": "plugins/sdlc-core/skills/ui-ux-web",
+      "files": 1,
+      "sha256": "b4e7574bf324ce71f6fb0fcfd912b172b9f607be81274248f998d992f73c3ff1"
+    },
+    {
+      "id": "skill:sdlc-core/ui-ux-mobile",
+      "path": "plugins/sdlc-core/skills/ui-ux-mobile",
+      "files": 1,
+      "sha256": "91cf2418548ade2fb8f6f6d99a9b9532f6bcd27ef903e3889f86cc10546bbfdd"
+    },
+    {
+      "id": "skill:sdlc-core/ui-ux-review",
+      "path": "plugins/sdlc-core/skills/ui-ux-review",
+      "files": 1,
+      "sha256": "b4aa1c8d669e1cabff68a67b48079cc60d588820213cb3bbc410928ecb54b097"
+    },
+    {
+      "id": "skill:sdlc-core/vendoring-freshness",
+      "path": "plugins/sdlc-core/skills/vendoring-freshness",
+      "files": 1,
+      "sha256": "07e0a298ba678c7c4c76c3297c28e243ed4a0291e9716e7f7683072313ece692"
+    },
+    {
+      "id": "skill:sdlc-core/walkthrough",
+      "path": "plugins/sdlc-core/skills/walkthrough",
+      "files": 1,
+      "sha256": "22b9d58bcdf4acd8cabf4211442639ae75be0d9bbcce4ea6517a45e0adbe5be6"
+    },
+    {
+      "id": "skill:sdlc-core/stack-decide",
+      "path": "plugins/sdlc-core/skills/stack-decide",
+      "files": 2,
+      "sha256": "4633f72574ea84826c0b4b70bb3e76d5707f3ad667f5e2eeb9b25daf6dfb3473"
+    },
+    {
+      "id": "skill:sdlc-core/maintain",
+      "path": "plugins/sdlc-core/skills/maintain",
+      "files": 1,
+      "sha256": "5858fe59e17cb8709339645300539da0543e2ad267c8347101cd7c96f9f3f8ca"
+    },
+    {
+      "id": "skill:sdlc-core/code-review",
+      "path": "plugins/sdlc-core/skills/code-review",
+      "files": 2,
+      "sha256": "dac4d59b57ab39dd1a3c9e6b58865566f41330106ac2de690235475e0042fb7e"
+    },
+    {
+      "id": "skill:sdlc-core/security-review",
+      "path": "plugins/sdlc-core/skills/security-review",
+      "files": 1,
+      "sha256": "93b15220ec1cfcd4fbf8dad11126f846cfc6fb836651e59cbf27b20dbd12a3c0"
+    },
+    {
+      "id": "skill:sdlc-core/performance-review",
+      "path": "plugins/sdlc-core/skills/performance-review",
+      "files": 1,
+      "sha256": "157aad30f078778753c8363819c28bed971687c920e3400c611c0b3b0c5efee5"
+    },
+    {
+      "id": "skill:sdlc-core/systematic-debugging",
+      "path": "plugins/sdlc-core/skills/systematic-debugging",
+      "files": 1,
+      "sha256": "c1717842f2196ea7f8e8cd87924a139cc81c878d60f69434e7730947449822a8"
+    },
+    {
+      "id": "skill:sdlc-core/design-system",
+      "path": "plugins/sdlc-core/skills/design-system",
+      "files": 3,
+      "sha256": "b49a2297c6487d1d97a35ac8e307e3a49f2dd81dd6c50c4fe65017694875ff69"
+    },
+    {
+      "id": "skill:sdlc-core/design-brainstorm",
+      "path": "plugins/sdlc-core/skills/design-brainstorm",
+      "files": 2,
+      "sha256": "aa02c51bf8cc9dc866d38dbb14e9770cf3d958619418e18e7dab7b571db6956f"
+    },
+    {
+      "id": "skill:sdlc-core/explain-concept",
+      "path": "plugins/sdlc-core/skills/explain-concept",
+      "files": 1,
+      "sha256": "9824c8276df48f3acfe3d096bfbd38f857f175879aa1cecd950927bdfc952711"
+    },
+    {
+      "id": "skill:docs-architect/docs-prd",
+      "path": "plugins/docs-architect/skills/docs-prd",
+      "files": 4,
+      "sha256": "acd646bfe279acac9da88961c23d6df8febf688c88cdade60ab42f99926f05aa"
+    },
+    {
+      "id": "skill:docs-architect/docs-scaffold",
+      "path": "plugins/docs-architect/skills/docs-scaffold",
+      "files": 15,
+      "sha256": "b983d0205dbf9e8f376b823edccb92a67f5d5b7c5e8f3d7dfb72c4fc191d7735"
+    },
+    {
+      "id": "skill:docs-architect/docs-context",
+      "path": "plugins/docs-architect/skills/docs-context",
+      "files": 2,
+      "sha256": "885f2482879fc988f239a231c23edda7fb37a7cc059089353a46a588c52c7eb6"
+    },
+    {
+      "id": "skill:docs-architect/docs-onboarding",
+      "path": "plugins/docs-architect/skills/docs-onboarding",
+      "files": 1,
+      "sha256": "01d2fc9e27ca9c3e826ded64b1e3d1988261c631fb0162d047692124b1bb3446"
+    },
+    {
+      "id": "skill:docs-architect/docs-reference",
+      "path": "plugins/docs-architect/skills/docs-reference",
+      "files": 1,
+      "sha256": "a22464bb369e63b807fc327cd37759320aa7e12a86a41d4920975a0235be01a6"
+    },
+    {
+      "id": "skill:docs-architect/docs-guide",
+      "path": "plugins/docs-architect/skills/docs-guide",
+      "files": 2,
+      "sha256": "6f98daf1d1246b7910aff69953aae66667a6e3d3fc719e17207574d976e5149b"
+    },
+    {
+      "id": "skill:docs-architect/docs-product-prd",
+      "path": "plugins/docs-architect/skills/docs-product-prd",
+      "files": 1,
+      "sha256": "1549762448b6fadfc78471cc1712db8c8d3d0033a80f59b7634bec03deb8bbbd"
+    },
+    {
+      "id": "skill:docs-architect/docs-application-design",
+      "path": "plugins/docs-architect/skills/docs-application-design",
+      "files": 1,
+      "sha256": "71d818796475fb3105115d4fc8109ece07f61c97aa0e48db66903d9418386777"
+    },
+    {
+      "id": "skill:docs-architect/docs-architecture",
+      "path": "plugins/docs-architect/skills/docs-architecture",
+      "files": 1,
+      "sha256": "f90717fd97fcd1a36be50207dd69d3d5ac1fb0054f4ba353b5f39eff68ec1198"
+    },
+    {
+      "id": "skill:docs-architect/docs-security",
+      "path": "plugins/docs-architect/skills/docs-security",
+      "files": 2,
+      "sha256": "7329d699ec99709b3cc2324bc9eeda055d5f23f29765d5c0d32d52afdfed8cba"
+    },
+    {
+      "id": "skill:docs-architect/docs-delivery-plan",
+      "path": "plugins/docs-architect/skills/docs-delivery-plan",
+      "files": 2,
+      "sha256": "e9c97efa4f3259a03e94f449dd8355fc6fe448c8ed6c9caa0130ebea56fd6c58"
+    },
+    {
+      "id": "skill:docs-architect/docs-test-plan",
+      "path": "plugins/docs-architect/skills/docs-test-plan",
+      "files": 1,
+      "sha256": "9358c6dbb39f99f8f933bfdb28438cb7cab55bc4f499c5dea63c0f30cc47ebe5"
+    },
+    {
+      "id": "skill:docs-architect/docs-deployment",
+      "path": "plugins/docs-architect/skills/docs-deployment",
+      "files": 3,
+      "sha256": "09866c9a808cf88b518f23bb16f64876326c9f4ed91dfd9ed46b459def24b4ce"
+    },
+    {
+      "id": "skill:docs-architect/docs-operations",
+      "path": "plugins/docs-architect/skills/docs-operations",
+      "files": 4,
+      "sha256": "17c9a5a8cf2cfc5276670fc1e0956b90200b1b7dcfad68889e97d5d5e2210c93"
+    },
+    {
+      "id": "skill:react-sdlc/react-bootstrap",
+      "path": "plugins/react-sdlc/skills/react-bootstrap",
+      "files": 220,
+      "sha256": "e42673687b6af6c146aa70a77f9529dccca306daf5969beab822de47139ca22b"
+    },
+    {
+      "id": "skill:react-sdlc/react-slice",
+      "path": "plugins/react-sdlc/skills/react-slice",
+      "files": 8,
+      "sha256": "0f2d47d1d733fbc65314cfbdc48738551f26e6cc5d496139f028b337b7dddeb2"
+    },
+    {
+      "id": "skill:react-sdlc/react-verify",
+      "path": "plugins/react-sdlc/skills/react-verify",
+      "files": 6,
+      "sha256": "8ce0399b54620b691f4aa8c23cd4c32b0520ebf69216a6f6a673d6fe06cfa236"
+    },
+    {
+      "id": "skill:react-sdlc/react-ship",
+      "path": "plugins/react-sdlc/skills/react-ship",
+      "files": 12,
+      "sha256": "96da8aea52cda19d255095d944a1b5e17665112ec9a63cbe227333ad1f08777b"
+    },
+    {
+      "id": "skill:flutter-sdlc/flutter-bootstrap",
+      "path": "plugins/flutter-sdlc/skills/flutter-bootstrap",
+      "files": 65,
+      "sha256": "69c7660ce1caae9d834044743499ee3d623b706e76d1aca56f5895b994fa5eea"
+    },
+    {
+      "id": "skill:flutter-sdlc/flutter-slice",
+      "path": "plugins/flutter-sdlc/skills/flutter-slice",
+      "files": 12,
+      "sha256": "a2402f731edc962be9180ba7b6d92451b8b757c07552f899bb3cf15b9b35e0f7"
+    },
+    {
+      "id": "skill:flutter-sdlc/flutter-verify",
+      "path": "plugins/flutter-sdlc/skills/flutter-verify",
+      "files": 4,
+      "sha256": "e52fcbb580ad2a74a8e86f49a3ef8eb1eba31d166fdff1c1d753ae9673285017"
+    },
+    {
+      "id": "skill:flutter-sdlc/flutter-ship",
+      "path": "plugins/flutter-sdlc/skills/flutter-ship",
+      "files": 2,
+      "sha256": "bb134b4f0533e651e65c1650a923db6f729e5464c5fe2477cc1411f190765422"
+    },
+    {
+      "id": "skill:api-architect/api-contract",
+      "path": "plugins/api-architect/skills/api-contract",
+      "files": 2,
+      "sha256": "946c0dd4cbb94a57fe8c9b1a4252d65652ff6ae6c1fc49e925e666ddf470da79"
+    },
+    {
+      "id": "skill:api-architect/api-document",
+      "path": "plugins/api-architect/skills/api-document",
+      "files": 4,
+      "sha256": "0df2490b3621be1dd8627406a829a499c68eb05b797c9607b89fb2e6af3dca1e"
+    },
+    {
+      "id": "skill:api-architect/api-emit-handler",
+      "path": "plugins/api-architect/skills/api-emit-handler",
+      "files": 11,
+      "sha256": "aab842377e903b593cdfbd130933a64d905a0c87bbf0a00735443b7865c9eede"
+    },
+    {
+      "id": "skill:api-architect/api-collection",
+      "path": "plugins/api-architect/skills/api-collection",
+      "files": 5,
+      "sha256": "3b4cc909f36abc36984be695f688f4cc449c2dcc5acbc6a00bdc95f4e020ae5f"
+    },
+    {
+      "id": "skill:api-architect/api-audit",
+      "path": "plugins/api-architect/skills/api-audit",
+      "files": 4,
+      "sha256": "208714f71eee8910a6e5b0f95cedad680711ec4fb5e208cc863ef1ae9cc1c382"
+    },
+    {
+      "id": "skill:api-architect/api-publish",
+      "path": "plugins/api-architect/skills/api-publish",
+      "files": 4,
+      "sha256": "44eb94d7fc731f583265e984774a17f08ed752785003547d2465ec51d21a1fe4"
+    },
+    {
+      "id": "skill:schema-architect/schema-model",
+      "path": "plugins/schema-architect/skills/schema-model",
+      "files": 1,
+      "sha256": "b290ab1fd68ecbea2eabda1bbefde0f0293073f3a938dce27bde77f8ec83e465"
+    },
+    {
+      "id": "skill:schema-architect/schema-emit",
+      "path": "plugins/schema-architect/skills/schema-emit",
+      "files": 4,
+      "sha256": "daea7a56b3444fba2fc810806281f63a2b0fbcd78ec840f448f62708f0602bab"
+    },
+    {
+      "id": "skill:schema-architect/schema-document",
+      "path": "plugins/schema-architect/skills/schema-document",
+      "files": 4,
+      "sha256": "f8933adcd6b6cf153411f10884d0b5b0e2328dfcdb4c64ffef9772ce4f1767fe"
+    },
+    {
+      "id": "skill:schema-architect/schema-audit",
+      "path": "plugins/schema-architect/skills/schema-audit",
+      "files": 5,
+      "sha256": "68c764ce436db5397ce4d8fde0ae5d70c04e77f7513d050a1927b4b7b744dd5e"
+    },
+    {
+      "id": "skill:schema-architect/schema-promote",
+      "path": "plugins/schema-architect/skills/schema-promote",
+      "files": 5,
+      "sha256": "9e4f68c516cf7284cf0fb9041ce1aba04335be45915f940276d7cf99f8b2ad3a"
+    },
+    {
+      "id": "skill:schema-architect/plsql-conventions",
+      "path": "plugins/schema-architect/skills/plsql-conventions",
+      "files": 2,
+      "sha256": "e2a873ce4835d8d0e3c0b41bb6916055487d4fdf874dd97f2bff73518276cc30"
+    },
+    {
+      "id": "skill:agent-sdlc/agent-bootstrap",
+      "path": "plugins/agent-sdlc/skills/agent-bootstrap",
+      "files": 1,
+      "sha256": "ec4ce63dce836639a8f77e623e740778b13f074c7671a9cb7db53463c2c79993"
+    },
+    {
+      "id": "skill:agent-sdlc/agent-slice",
+      "path": "plugins/agent-sdlc/skills/agent-slice",
+      "files": 1,
+      "sha256": "d1cefd2f2a556b257be2958eb989971a8f2f2168c4034fa1a9e492c7e7acd208"
+    },
+    {
+      "id": "skill:agent-sdlc/agent-verify",
+      "path": "plugins/agent-sdlc/skills/agent-verify",
+      "files": 1,
+      "sha256": "9c3fcafbc09e8fc215805f5ca616e5db7973225e4aff7ab626ed92f547e07c45"
+    },
+    {
+      "id": "skill:agent-sdlc/agent-ship",
+      "path": "plugins/agent-sdlc/skills/agent-ship",
+      "files": 1,
+      "sha256": "acf4fa36435f2772053dfb2ef4f862cd0b022a10cbe685409305b2eb4e2dcee6"
+    },
+    {
+      "id": "skill:mcp-sdlc/mcp-bootstrap",
+      "path": "plugins/mcp-sdlc/skills/mcp-bootstrap",
+      "files": 4,
+      "sha256": "b2b22f64597452c6126ed71905ae493b456434881a6ec898c726c8bb9565221e"
+    },
+    {
+      "id": "skill:mcp-sdlc/mcp-slice",
+      "path": "plugins/mcp-sdlc/skills/mcp-slice",
+      "files": 1,
+      "sha256": "9f257e3e05f4a5e7cd8d7458bed45ed088985f72eea7d29844eee1bb0a78ac49"
+    },
+    {
+      "id": "skill:mcp-sdlc/mcp-verify",
+      "path": "plugins/mcp-sdlc/skills/mcp-verify",
+      "files": 1,
+      "sha256": "4421239b678616851c0f1200d98c6decc53cc829f6272581ca82316a4828db08"
+    },
+    {
+      "id": "skill:mcp-sdlc/mcp-ship",
+      "path": "plugins/mcp-sdlc/skills/mcp-ship",
+      "files": 2,
+      "sha256": "878f8753a095cf4e72ac30710e77334413f77b3bfb250280133771015745466d"
+    },
+    {
+      "id": "skill:node-sdlc/node-bootstrap",
+      "path": "plugins/node-sdlc/skills/node-bootstrap",
+      "files": 8,
+      "sha256": "9a337e679fde2ebd4a3fb8a28f5f07e75aa340119be25d1c5e7bb9fdd809ff06"
+    },
+    {
+      "id": "skill:node-sdlc/node-slice",
+      "path": "plugins/node-sdlc/skills/node-slice",
+      "files": 1,
+      "sha256": "2dcffd31b6534e8f8ad123440ab99623ff565943fca0f273849d6ab0527a33ea"
+    },
+    {
+      "id": "skill:node-sdlc/node-verify",
+      "path": "plugins/node-sdlc/skills/node-verify",
+      "files": 5,
+      "sha256": "259b9875849d033d3700c0bce9a3463323eab06db4d5ccf5ee500c6ac69997d1"
+    },
+    {
+      "id": "skill:node-sdlc/node-ship",
+      "path": "plugins/node-sdlc/skills/node-ship",
+      "files": 6,
+      "sha256": "f62673b42cf66b4a272c6dc8dd2fa32933d355d5dc5f0701c2553a3a31236933"
+    },
+    {
+      "id": "role:plugins/sdlc-core/agents/sdlc-plan.md",
+      "path": "plugins/sdlc-core/agents/sdlc-plan.md",
+      "sha256": "2c4da90ab5dbebbf9276d623ea05f99526b63756b78c61da5e0862eb89f92c6c"
+    },
+    {
+      "id": "role:plugins/sdlc-core/agents/sdlc-developer.md",
+      "path": "plugins/sdlc-core/agents/sdlc-developer.md",
+      "sha256": "168ec1995a5099dfe8980c0bd8dae541b32d77642b4664656fc62010beb990fb"
+    },
+    {
+      "id": "role:plugins/sdlc-core/agents/sdlc-verify.md",
+      "path": "plugins/sdlc-core/agents/sdlc-verify.md",
+      "sha256": "2a6d724d13b415699308d64f6b3891967f25d12d65786b52d51b7d3eb13b26e5"
+    },
+    {
+      "id": "role:plugins/sdlc-core/agents/sdlc-review.md",
+      "path": "plugins/sdlc-core/agents/sdlc-review.md",
+      "sha256": "e03bce08989e0d171694df480d3cbdc96dde8582cda45ccaf1eaba629af0c077"
+    },
+    {
+      "id": "role:plugins/sdlc-core/agents/sdlc-documentation.md",
+      "path": "plugins/sdlc-core/agents/sdlc-documentation.md",
+      "sha256": "87942023584b6b5f19568cd147fd607fe57c44d2488ae05b4700dc1a1048747f"
+    },
+    {
+      "id": "role:plugins/sdlc-core/commands/sdlc-task.md",
+      "path": "plugins/sdlc-core/commands/sdlc-task.md",
+      "sha256": "04f4993132359f2d5e505586fa8a10b17ddfbfa79a45c5722bbc8403bc540161"
+    }
+  ],
+  "packages": {
+    "records": [],
+    "packages": []
+  },
+  "hosts": [
+    {
+      "id": "claude-code",
+      "instructionFile": "CLAUDE.md",
+      "native": null,
+      "skillsDir": null,
+      "skills": 0
+    },
+    {
+      "id": "codex",
+      "instructionFile": "CODEX.md",
+      "native": "AGENTS.md",
+      "skillsDir": ".agents/skills",
+      "skills": 66
+    },
+    {
+      "id": "antigravity",
+      "instructionFile": "GEMINI.md",
+      "native": null,
+      "skillsDir": null,
+      "skills": 0
+    },
+    {
+      "id": "cursor",
+      "instructionFile": null,
+      "native": "AGENTS.md",
+      "skillsDir": null,
+      "skills": 0
+    }
+  ],
+  "managed": {
+    "AGENTS.md#brain:global": "0817b23d5b95865149d6ad2cf117dba0bb61408beddd7f4771681ab35d518857",
+    "AGENTS.md#brain:profiles": "4147317f2f1f42bc0ec7ee08e846ef3c9eb9e6ee42bcbbac412dcaed642a745c",
+    "CLAUDE.md": "59a4bdcb340ddd221d8814d689dcbe8ea7c6d20f9b434b2e9db9efd46bc5a0d5",
+    "CODEX.md": "ea5f9a8353c509d260a845aa942cd53078bc11ed07dffdc2f626f5690b727e1d",
+    "GEMINI.md": "3fc13011479892ea708c109faad17306b06813e5d11d7cdd96c8573d5ebab294",
+    ".github/copilot-instructions.md": "34d5fabd600c7323311dc32d114cdff4f9b02d7a2861e1c33daf4f91c42a32ce",
+    ".github/agents/sdlc-plan.agent.md": "e3c6a4905429d5a05cc9c86bfff907fa4bc7d3d0ca9325c000e80e208cb69233",
+    ".github/agents/sdlc-developer.agent.md": "9304a5118e50cc91f7732002d2fe1ba0d94826c108cd3fd58d91aa997f2a4a13",
+    ".github/agents/sdlc-verify.agent.md": "6441836b9d5ca1d843e591dade2a0f40d9f6c4d281e333a93a8a14e84f3167dd",
+    ".github/agents/sdlc-review.agent.md": "6399d95b03e9ed452cca9223a848febfc7bd384a949d79aa23b4769de71ddb03",
+    ".github/agents/sdlc-documentation.agent.md": "836be06bb1c9f176fc49801ff65cde8028e9a94847fa1ecf3d1e9e4ef0943207",
+    ".github/prompts/sdlc-task.prompt.md": "9edcb53f030b1b008ee051a0eff9f475f7c76a1c6c373bcd9d7369e24d9527bd",
+    ".agents/skills/arbitration/": "ea42172f7f8d6cf11138a7c5f48ead407f357a3a5fb2c7dea957c8d7cd4a47cb",
+    ".agents/skills/dependency-audit/": "759b369749d6ab272c1d718a402614d941e5bd09c73ec3ff18c44cbc6bc556fe",
+    ".agents/skills/doc-coherence/": "0f40a9dc957383ca9ed634777d3e607e63bc816fd0b9a37166cc21ec08557a8f",
+    ".agents/skills/evidence-contract/": "5f8ab8a18a1c161145f71a65edcfcc97172c6f767f19e0cb3f50887c21145273",
+    ".agents/skills/output-contracts/": "be2c955fc8e085cea034732d8539e7d58da0bf5bc08f112180256609fbfcc88c",
+    ".agents/skills/secret-scan/": "d682c2b857c6a16e796ff67b73dd7333d3ffe67e9a7c35558bc1551491b888c1",
+    ".agents/skills/ui-ux-web/": "27c2bfdd05e8fd81365094ae588acb9607dadee6a64746f4661733b52a4ea7c8",
+    ".agents/skills/ui-ux-mobile/": "c55688710d5095e19a293c0707f329949a2304f5d64c81502c8f2120dae2a6cb",
+    ".agents/skills/ui-ux-review/": "b4aa1c8d669e1cabff68a67b48079cc60d588820213cb3bbc410928ecb54b097",
+    ".agents/skills/vendoring-freshness/": "07e0a298ba678c7c4c76c3297c28e243ed4a0291e9716e7f7683072313ece692",
+    ".agents/skills/walkthrough/": "cf9af55d8540faed5d7748942db3bc5fc4b7964b5c50e4405be53db770cfcd92",
+    ".agents/skills/stack-decide/": "574489d642748c745cc502ce3441bc027191e418a44a93bf887e42e9428b46ca",
+    ".agents/skills/maintain/": "75d2323322e1261f5370dd1d47700454048db00bd8df18538b18d93025e5e15a",
+    ".agents/skills/code-review/": "4d08e9a859066cd6e48ff913d0e880c4617d7c0681098af37ab03b9169f23511",
+    ".agents/skills/security-review/": "0238ee18503453d2a329d448136ff173618dd6622688efe3149e9b26c237bc3b",
+    ".agents/skills/performance-review/": "24c9ec7a31d8d0c7136eaf3dfaaa7def5b01e2e75d17dda0a07587bacd984ac7",
+    ".agents/skills/systematic-debugging/": "5342b99b553b8b186bc30223d35fbf0a585f73739c28a2f7ebb5ebfe0a84f834",
+    ".agents/skills/design-system/": "861718e86c3ab613d6f96d35084152216123d354d8f4a470bd2662ec07207a3b",
+    ".agents/skills/design-brainstorm/": "9300fe9adf5721f80b53acf06c4da48dfcb906ba95ec8ba5edd7bc51c5015157",
+    ".agents/skills/explain-concept/": "9824c8276df48f3acfe3d096bfbd38f857f175879aa1cecd950927bdfc952711",
+    ".agents/skills/docs-prd/": "c7a8cbc81f881f71aee6e65ce25e83de1dffaefe9a0349afa41dfd6ca2578b0d",
+    ".agents/skills/docs-scaffold/": "97cbd18e076550efa6eddaa0ddb07c18841d63ba569928e02b767ee992a3a3f3",
+    ".agents/skills/docs-context/": "885f2482879fc988f239a231c23edda7fb37a7cc059089353a46a588c52c7eb6",
+    ".agents/skills/docs-onboarding/": "b3bd416b233b35317b6f5e6ccb52529305692f634d79b1dfb2d71e7417e37469",
+    ".agents/skills/docs-reference/": "37d86692a08d12c897fad973e771b6274df53bff0804ef5c0e1539f22922706e",
+    ".agents/skills/docs-guide/": "8a4b3c2100afc0d4bdecfb711fd67c272c0f26fa4f43b97950ab32fb8b19019c",
+    ".agents/skills/docs-product-prd/": "f37141ff76e5072b09c44bb471d6e66ddf1b212ab0136a5d13517540fb60b4f4",
+    ".agents/skills/docs-application-design/": "9a0575c21d460dc2d6d36d5f837974bb528738072e0aef0f908a7d3f742a29ae",
+    ".agents/skills/docs-architecture/": "50183e04c0dbeff2ce656020541ab14aa51f23e50dfabe45fb3d4d4bcea3a18f",
+    ".agents/skills/docs-security/": "8358e1f7d95c18b7db2a7d3bdd28c47f4089a6ad63188132ef5dd71aa93cf19d",
+    ".agents/skills/docs-delivery-plan/": "0416bd94e3a87a512654796b58e666bb1fabbe24b06cd7fb9764fc92beb21309",
+    ".agents/skills/docs-test-plan/": "f6aa1f664f6c675f81d78d71a2be14f75b13416683465ee30103fe9d31baf4c1",
+    ".agents/skills/docs-deployment/": "3fbd1e0db3562b7830bfef7d63d95530fe45032f90038eddc8ff0f889d08777a",
+    ".agents/skills/docs-operations/": "df4f30722b9198fb1707288a7d6460861a003516bba95cd0dc3e85f12072da2b",
+    ".agents/skills/react-bootstrap/": "e42673687b6af6c146aa70a77f9529dccca306daf5969beab822de47139ca22b",
+    ".agents/skills/react-slice/": "117a1d8fbd1d552e9d4c4b9199f74c2486893f311a758cec7d295af99c9643e8",
+    ".agents/skills/react-verify/": "d5da6732512d7df189ba7bee1ff5447ad0fe8a656b400ddf56590f7553107347",
+    ".agents/skills/react-ship/": "56aa41edd6bed1494cade90e741020c69586dd1cad06da974ca100728abfe87e",
+    ".agents/skills/flutter-bootstrap/": "800eb0af545fb2cdf8a0bd3db251f7f9e8e6070fe5249261ad3513c73a9423a2",
+    ".agents/skills/flutter-slice/": "f744db10e64850213131cbb0eeed057acdf635db8188f2e25a9ad13d2a7af13f",
+    ".agents/skills/flutter-verify/": "b06286fa27ebb5b9acf41ab10a832ffb9bfe5cd53be732d4a585ffa14dc04190",
+    ".agents/skills/flutter-ship/": "389a86e01fe9d49bb6bf5361c8d0d6c59e1d0c0f89e8224f6eb0783cce124e76",
+    ".agents/skills/api-contract/": "f8440dca6d7a6cd23170e9f76bca6563abb027987a8743e00c412b5429c191a0",
+    ".agents/skills/api-document/": "71544e1ca52797da523c166298d20461f3266f34342b52352ecc7589f467b672",
+    ".agents/skills/api-emit-handler/": "d203279a7f4d817588b6b0d0aaa16e50e4dd11e31efa3e512d9b113297bd7c29",
+    ".agents/skills/api-collection/": "f2d8a5fd743a5403c0737450c0281e76c6ea674cbff22b102d835f5ee1d6eca8",
+    ".agents/skills/api-audit/": "b3f71f99468faf73047590594c6fef67d33256dfeb92695ae202e57f4d629c42",
+    ".agents/skills/api-publish/": "a7093f2d21670bd893048c7dc46ef3ee4057a873bdb3c6f93209bf03205c235d",
+    ".agents/skills/schema-model/": "92ecb17877ae2459fb9d082f2e0395f074d81d3426b364eb1732f82bfcd74bac",
+    ".agents/skills/schema-emit/": "54739d4e7fbe69a9a11e98842cc21a1a9e98b53207a4b199c6d6c277786f9e67",
+    ".agents/skills/schema-document/": "4c65883757f689d4a90af529a3ac4eb474aeea495b41cbcb557ab7b78b6481bd",
+    ".agents/skills/schema-audit/": "68c764ce436db5397ce4d8fde0ae5d70c04e77f7513d050a1927b4b7b744dd5e",
+    ".agents/skills/schema-promote/": "0de104a48e5f4250e95f1f878fed94db3e4d85956c0d54496cec9dbc5b4a4b46",
+    ".agents/skills/plsql-conventions/": "e2a873ce4835d8d0e3c0b41bb6916055487d4fdf874dd97f2bff73518276cc30",
+    ".agents/skills/agent-bootstrap/": "ec4ce63dce836639a8f77e623e740778b13f074c7671a9cb7db53463c2c79993",
+    ".agents/skills/agent-slice/": "b0752706b905eb58c88d8e615a53926968ccf39c7b73edb05831ae548a3aad00",
+    ".agents/skills/agent-verify/": "9c3fcafbc09e8fc215805f5ca616e5db7973225e4aff7ab626ed92f547e07c45",
+    ".agents/skills/agent-ship/": "3c64eeae031f4df71f33192a898f414e912213e4811bb78398453bd716cd4322",
+    ".agents/skills/mcp-bootstrap/": "30543b8f36e45c42dee7b9ddc85d78cfff0a8e6ca6b6ebd3c30ed18327bf5f6b",
+    ".agents/skills/mcp-slice/": "9d45309487b0e48a6feb24708e6b2996c2cdc3cc543781e60bab6572207029f1",
+    ".agents/skills/mcp-verify/": "0afef6bee8a77f5b6f0c6850c72f1a7a3a24a19044e57ce59c44630a2a7d2ece",
+    ".agents/skills/mcp-ship/": "63e94bd4ab92fd959531dac1c4ba98331d4ae2aa8d9064bcc2b79e3ac7dd9039",
+    ".agents/skills/node-bootstrap/": "e7d793f1a52f2fc397fac864e562f2d3f70135f008865d2042e0b078d64ce936",
+    ".agents/skills/node-slice/": "5446209702c772eede4a2824d88db8144460db6642c8a8e644a3707b927895ab",
+    ".agents/skills/node-verify/": "7b78ab8aea78e674e2130003a6b5532e6bda430cebb3e6135235072b8c85fd89",
+    ".agents/skills/node-ship/": "204c7edca3322f5054ed9be1b1872729b9af99e2d18548fbfddb57795b282eda"
+  },
+  "redirects": [
+    {
+      "path": "CLAUDE.md",
+      "reference": "@AGENTS.md",
+      "target": "AGENTS.md"
+    },
+    {
+      "path": "CODEX.md",
+      "reference": "AGENTS.md",
+      "target": "AGENTS.md"
+    },
+    {
+      "path": "GEMINI.md",
+      "reference": "@./AGENTS.md",
+      "target": "./AGENTS.md"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "reference": "../AGENTS.md",
+      "target": "../AGENTS.md"
+    }
+  ],
+  "snapshot": [
+    {
+      "path": ".brain/snapshot/DEV-BRAIN-PLAN.md",
+      "sha256": "45253abd3f16c446fe820aed6cbda8c7cb10a9b577b95c62f27f81e37bab1f64"
+    },
+    {
+      "path": ".brain/snapshot/profiles/backend-mcp-fastmcp.json",
+      "sha256": "e15deba28c07bccb624e7cf5f788bbbf2df0ca97ffdc9b33fa67b3e769325b2c"
+    },
+    {
+      "path": ".brain/snapshot/profiles/backend-node-service.json",
+      "sha256": "939a5d1d2a26f6b7bfbf21874a3e8c4a16e2b042f1fc941ac7ef016653fa5841"
+    },
+    {
+      "path": ".brain/snapshot/profiles/backend-oracle-ords.json",
+      "sha256": "60340c092caecb8ed7f2002209e18afd2c9a1caac85a5c8f964b895259da77fc"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/catalog.json",
+      "sha256": "55d6d866802ab99fd374388cde66df1ff4b11bc189dd324f4bdf756a23fba7f3"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/design-brainstorm-page.md",
+      "sha256": "f6008bb719b8e70643de13f899ae2cf7234e9b024b51f95da39353d8b9ea8430"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/nalsoft-structure.json",
+      "sha256": "8cd19b50b10bafc07ad5d08a9d9d9f9c39948e1e577af9a7485727e50361b837"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/test-cases.md",
+      "sha256": "a98dbf25ce1938cd19ba8c7322b9ccdb173307ffef3c38c64b9ee43332da3cd6"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/test-plan.md",
+      "sha256": "20476f025ba4fb4be3fc312529689f6bc4d0045653c7393abea1259066751434"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/test-report.md",
+      "sha256": "10f419dabf9139c698a6d0d9174522b0e46ac3b9bdc1aeef0c741cb2eedb8afb"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/timecapture-structure.json",
+      "sha256": "e45614bf81f0f157995af86921c380ea35735caba342c6cb34bbdf0010c1155d"
+    },
+    {
+      "path": ".brain/snapshot/profiles/documents/uat.md",
+      "sha256": "1f306c8eee345a3594b4ae4923f68e734042322180a7f5c32bac7dca37f8a386"
+    },
+    {
+      "path": ".brain/snapshot/profiles/mobile-flutter-bloc.json",
+      "sha256": "16e2a6754e57f7744761983b30c72ccdf3157e7e1afbb1680455c9f9e23b8655"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages.schema.json",
+      "sha256": "d89e6edb6b0dbd4cb87d48cffddc49ebd3367d301beecb7a1080d7e207d49b50"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/fastmcp.json",
+      "sha256": "3284da0e28383d50467d5e754f33b3e1f925cdea96a4ad3c63e6fe7a07dc4096"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/flutter-bloc.json",
+      "sha256": "345fa3d2b51121db9de626e45f1fee4cd597459cdc199f2344aff542e886606f"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/flutter.json",
+      "sha256": "da7d4d8c08caf3714b38328bdea7db633e156676443b4f27c8ddb484e00b3bc6"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/nextjs.json",
+      "sha256": "9c89bc0d4c2cf614001b6151330e67567a92913b76a864e50fef066c0d47c920"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/node-service.json",
+      "sha256": "9040a30e48274d6f9e85eb066419286d0f1658887015773dbb4e237a45fd08f9"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/oracle-ords.json",
+      "sha256": "b1a0a7331df64d0a89e3dc70579fbab68c9882db28531760b231e7652b2f1c6b"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/react-pwa.json",
+      "sha256": "7e562d4cb1253f1df60093e778cf8288cdfe6415a5c396d4d8c316a36614c83e"
+    },
+    {
+      "path": ".brain/snapshot/profiles/packages/react.json",
+      "sha256": "885dff9bc7725e39fb48e60d3aa6ac4eff3a35fe67505f1cec9fc5cd8b0fb029"
+    },
+    {
+      "path": ".brain/snapshot/profiles/profile.schema.json",
+      "sha256": "1c15990cb16552e0119d207215b366db72cca40d027c3926e4ae87e1d7cd225d"
+    },
+    {
+      "path": ".brain/snapshot/profiles/universal.json",
+      "sha256": "8625cb093ced61ea5f8df0e5a6281c6e2a3ae62c97ceb50dfd3c28ef169b933f"
+    },
+    {
+      "path": ".brain/snapshot/profiles/web-nextjs.json",
+      "sha256": "c5c279c3189c8b52ab2f53bd4e15c8736ef5e9497bcad6659c1492acb4daa99b"
+    },
+    {
+      "path": ".brain/snapshot/profiles/web-react-pwa.json",
+      "sha256": "d830b46075acee1a2cd58e973d6b34d263fc5eaac028d2446f4c6480013e583a"
+    },
+    {
+      "path": ".brain/snapshot/profiles/web-react.json",
+      "sha256": "e5845c7a155cf102e93c168edac117d360a70ad85f61b9989fdb529d5e2ddcbb"
+    },
+    {
+      "path": ".brain/snapshot/rules/global.md",
+      "sha256": "0817b23d5b95865149d6ad2cf117dba0bb61408beddd7f4771681ab35d518857"
+    },
+    {
+      "path": ".brain/snapshot/rules/organizations/nalsoft.md",
+      "sha256": "bd88d4bde1dc40795eaad6c44f2bffa3d66f7e0acbf5e9404b020949446de8f7"
+    },
+    {
+      "path": ".brain/snapshot/rules/platform/backend.md",
+      "sha256": "d0cb4b34098bf736c7ea3815c8e96b93c56707207f58e1c9322115b84f90d19a"
+    },
+    {
+      "path": ".brain/snapshot/rules/platform/mobile.md",
+      "sha256": "e74a1cecf476ce7d5b7d11f662b2a64a3f0417ac14a3589225173d3824e1e77f"
+    },
+    {
+      "path": ".brain/snapshot/rules/platform/web.md",
+      "sha256": "9e96033abdc69a18074713be437e4bc98803dc019ee7945b57e862c59bbb041a"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/flutter.md",
+      "sha256": "4f4befada453d9c732c1b12edca2d867a02ea6995abf512e342bb1c4069cdd46"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/mcp-fastmcp.md",
+      "sha256": "69abafd93a2c9fddb850f0ea2bf162ba103be70ad53a9c3f984b80d717472633"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/nextjs.md",
+      "sha256": "94033c2ef3150076a2ab23c3b2576c686ab46d5d23b27d0e84458402124eab35"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/node-service.md",
+      "sha256": "86ddf3e8e61c3d4b9c44866575cbd651053ff744638702cb9fd90b5003a03b29"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/oracle-ords.md",
+      "sha256": "74630de19dba649d8f728271a880a9dd95d0c00fd9a056e9305756023541e03d"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/react-pwa.md",
+      "sha256": "d23c86f1e36c66b108c3142f9e420202c27f42c009327a0caa3b828fb401a6b0"
+    },
+    {
+      "path": ".brain/snapshot/rules/stack/react.md",
+      "sha256": "e82fd6a8a702788ba7728fd400e7b29ee6dfcaa7b1e8266c3ec98e99f20c9134"
+    },
+    {
+      "path": ".brain/snapshot/rules/standards/api.md",
+      "sha256": "ac2ea95ac5c80da8a7283fbc6646fc716b36f36f86e891d2caf70a2dfa338671"
+    },
+    {
+      "path": ".brain/snapshot/rules/standards/compatibility.md",
+      "sha256": "e273cc93d7983d5f2cdace23f99c956c56918cf94a5352d04e03ea0985be7549"
+    },
+    {
+      "path": ".brain/snapshot/rules/standards/design.md",
+      "sha256": "cbcfb5cb80e4766e35852d056fa679dde4f1758eaea8d4d4f621b4f93dc47377"
+    },
+    {
+      "path": ".brain/snapshot/rules/standards/identity.md",
+      "sha256": "bc7d5a02a52d4fe8e797be2b5c64214b8d922661ad46a5f206d058d851291b94"
+    },
+    {
+      "path": ".brain/snapshot/rules/standards/offline-sync.md",
+      "sha256": "c6cedaca715e26697dc9ebb1466f16e5e562bca7a0e564b2caf0e1cf43a315f7"
+    },
+    {
+      "path": ".brain/snapshot/rules/universal/change-authority.md",
+      "sha256": "17d0192fe5eeb6a93d2a8b1128c1e2756938b33ee2b886192a306ed9cb743c30"
+    },
+    {
+      "path": ".brain/snapshot/rules/universal/engineering.md",
+      "sha256": "51b6b067ad41381d5b8951402e642643bac41f58d68881e15e692b0e883d26d0"
+    },
+    {
+      "path": ".brain/snapshot/rules/universal/evidence.md",
+      "sha256": "6cd1b123e5933946a778ab0b4b93a57cb0919c904c8ca0483a89437bfb2af352"
+    },
+    {
+      "path": ".brain/snapshot/rules/universal/security.md",
+      "sha256": "bec6767b4e6668fe8cd137044baa622647c1c16f413964594200f22b6772a1e1"
+    },
+    {
+      "path": ".brain/snapshot/workflow/auto-routing.md",
+      "sha256": "bb5b477b35fd6bf75fb82eeef41dc77344ebf371442c983cfc1bdb9d7398c3e2"
+    },
+    {
+      "path": ".brain/snapshot/workflow/branching-and-environments.md",
+      "sha256": "fd6ec2d692ba88ca4ac78f59992861ce26bff9a819b87383d061311f6b2dea6e"
+    },
+    {
+      "path": ".brain/snapshot/workflow/checklists.md",
+      "sha256": "184f77fad418371e5b22324b8d8bcb284eef89a03bbb9d0a87617eff7db78392"
+    },
+    {
+      "path": ".brain/snapshot/workflow/code-review.md",
+      "sha256": "f97d0ddf9b1840a496a18c44d0fb4bc05ac1464afcef55a6f995cd6d72fb825c"
+    },
+    {
+      "path": ".brain/snapshot/workflow/design.md",
+      "sha256": "2f3ec1c1e32a90142221c9e251847ea97eac6d6398ffeb148c032c1268992108"
+    },
+    {
+      "path": ".brain/snapshot/workflow/documentation.md",
+      "sha256": "d5d581993a065dbb7387d277bc7746c7deae835a7cad7329711981a8a5bbb918"
+    },
+    {
+      "path": ".brain/snapshot/workflow/lifecycle.md",
+      "sha256": "e3f0f5f57861741fd8db5f347f15ef9dde44e2806b417f067ffc1f61b3e4b1a0"
+    },
+    {
+      "path": ".brain/snapshot/workflow/machine-entry.md",
+      "sha256": "fa7250850095ae905383d791b8bd54ea79714ce87777db051ba882fdfd27676e"
+    },
+    {
+      "path": ".brain/snapshot/workflow/operations.md",
+      "sha256": "5a6132af9501067f0301863e7b3fe45548e36a23b295d13b57a04ad85dd110a2"
+    },
+    {
+      "path": ".brain/snapshot/workflow/release-backend.md",
+      "sha256": "f9318d0f0355a5b8d6f0d4c3d3b0ac59d9d0f6250cab50e791e74622170855e0"
+    },
+    {
+      "path": ".brain/snapshot/workflow/release-mcp.md",
+      "sha256": "accd87844294d9748a79c77b0c5879f7257ad3d6ca4471c179ea9c10953e039b"
+    },
+    {
+      "path": ".brain/snapshot/workflow/release-mobile.md",
+      "sha256": "2cd446cdabcd0934042b108041e1b2894e60d8bb94a6cbfb2acbcf3a02ba8dac"
+    },
+    {
+      "path": ".brain/snapshot/workflow/release-node-service.md",
+      "sha256": "6e4374a3d134fd03af4f527659f7644c2bca96243cb4305f59ee66b18533c6de"
+    },
+    {
+      "path": ".brain/snapshot/workflow/release-web.md",
+      "sha256": "84b3afacc1ef83683dceb9394ac71af620c4b29dde9895112feb56519fa6ae48"
+    },
+    {
+      "path": ".brain/snapshot/workflow/stack-decision.md",
+      "sha256": "fc27867e93a11c572df1a134e5c54c675ebee3461645a4f69075a5d5f451567b"
+    },
+    {
+      "path": ".brain/snapshot/workflow/task-routing.md",
+      "sha256": "e626c385981a25480dfba535c6e9170a97f5bdb856060a1052b2e7c10c35a245"
+    },
+    {
+      "path": ".brain/snapshot/check-rules.mjs",
+      "sha256": "81d916f6cb181be7b3989c183344db01928918653508669426f87c2a3c00fa4a"
+    }
+  ]
+}

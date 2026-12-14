@@ -1,0 +1,28 @@
+# .brownfield.yaml - owned lint suppression ledger.
+#
+# Copy to the project root (and to each owned package root that has its own
+# analysis_options.yaml). tools/check_suppressions.dart enforces it:
+#   - every entry has id, kind, target, reason, owner (an owner role), review_by;
+#   - review_by is a YYYY-MM-DD date that has not passed;
+#   - kind rule-ignore   -> analysis_options.yaml has `analyzer: errors: <target>: ignore`;
+#   - kind path-exclude  -> analysis_options.yaml lists <target> under `analyzer: exclude:`;
+#   - every project `ignore` and `exclude` line in analysis_options.yaml has an entry.
+# The vendored upstream ignore (close_sinks) and generated-file excludes need no entry.
+#
+# Adding an entry (adopt-provider adoption or a later exception):
+#   1. Run `flutter analyze --fatal-infos` and group the diagnostics by rule.
+#   2. Fix what the adoption change can fix. Prefer `rule-ignore` over `path-exclude`:
+#      an excluded path also hides compile-time errors from the analyzer.
+#   3. Add one entry per remaining rule or path. Use an owner role, never a name.
+#   4. Mirror the target into analysis_options.yaml and run the checker.
+# Keep values on one line. The checker reads this restricted shape, not full YAML.
+
+version: 2
+suppressions:
+  - id: SUP-001
+    kind: rule-ignore
+    target: invalid_annotation_target
+    reason: "Freezed per-field annotations on factory parameters trip this warning; freezed README documents the ignore."
+    owner: technical-owner
+    added_on: "2026-11-12"
+    review_by: "2027-05-12"

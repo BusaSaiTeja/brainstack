@@ -1,0 +1,1514 @@
+{
+  "schemaVersion": 1,
+  "profileId": "nalsoft-portal-design-v1",
+  "snapshotDate": "2026-11-12",
+  "status": "structural-source-captured; document-writer-adaptation-pending",
+  "sourceRoot": "D:/madhan-projects/nalsoft/products/nalsoft-portal",
+  "requiredFor": [
+    "api-design",
+    "database-design"
+  ],
+  "fidelityRules": [
+    "Use Portal MD.060 and MD.070 structure for the Nalsoft document profile; preserve document/source status.",
+    "Endpoint and table instances repeat for the approved target model; never copy NPT business entities, routes, app IDs or approval status.",
+    "api-contract and schema-model own approved design decisions. Generated runtime references cannot silently rewrite the design.",
+    "Record any mismatch between the existing writer structure and this profile as an adaptation task before claiming compatibility."
+  ],
+  "documents": [
+    {
+      "sourcePath": "docs/06-api-design/NPT-MD060-API-Design.md",
+      "sha256": "164062d940e783acee1a444479a7288a69a2257e909e8946f7b84af98948c9a1",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Nalsoft Portal — API Design (MD.060)",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "OpenAPI contracts and coverage",
+          "line": 15
+        },
+        {
+          "level": 1,
+          "title": "1. Architectural Protocol & REST Conventions",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "1.1 Base URI & Transport Security",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "1.2 Identity & Access Control Protocol",
+          "line": 48
+        },
+        {
+          "level": 2,
+          "title": "1.3 Response & Error Structure",
+          "line": 70
+        },
+        {
+          "level": 2,
+          "title": "1.4 Collection, Date & Version Rules",
+          "line": 103
+        },
+        {
+          "level": 1,
+          "title": "2. Endpoint Contracts",
+          "line": 135
+        },
+        {
+          "level": 2,
+          "title": "2.1 Domain 1: Identity, Employees & Application Access",
+          "line": 142
+        },
+        {
+          "level": 3,
+          "title": "2.1.1 `POST /auth/login`",
+          "line": 146
+        },
+        {
+          "level": 3,
+          "title": "2.1.2 SSO session adoption",
+          "line": 155
+        },
+        {
+          "level": 3,
+          "title": "2.1.3 `POST /auth/logout`, refresh & password reset",
+          "line": 163
+        },
+        {
+          "level": 3,
+          "title": "2.1.4 `GET /profile/me`",
+          "line": 174
+        },
+        {
+          "level": 3,
+          "title": "2.1.5 Self-service profile writes — integration gap",
+          "line": 182
+        },
+        {
+          "level": 3,
+          "title": "2.1.6 `GET /employees`",
+          "line": 189
+        },
+        {
+          "level": 3,
+          "title": "2.1.7 `GET /employees/{id}`",
+          "line": 207
+        },
+        {
+          "level": 3,
+          "title": "2.1.8 `PATCH /employees/{id}/manager`",
+          "line": 249
+        },
+        {
+          "level": 3,
+          "title": "2.1.9 `GET /onboarding/pipeline`",
+          "line": 265
+        },
+        {
+          "level": 3,
+          "title": "2.1.10 `GET /applications`",
+          "line": 297
+        },
+        {
+          "level": 3,
+          "title": "2.1.11 `GET /access-grants`",
+          "line": 315
+        },
+        {
+          "level": 3,
+          "title": "2.1.12 Access path compatibility",
+          "line": 357
+        },
+        {
+          "level": 3,
+          "title": "2.1.13 `GET /lookup-values`",
+          "line": 363
+        },
+        {
+          "level": 3,
+          "title": "2.1.14 Employee profile sub-resources — common rules (`NPT-P20`, `NPT-P21`)",
+          "line": 378
+        },
+        {
+          "level": 3,
+          "title": "2.1.15 `GET /employees/{id}/access`",
+          "line": 395
+        },
+        {
+          "level": 3,
+          "title": "2.1.16 `GET /employees/{id}/activity`",
+          "line": 407
+        },
+        {
+          "level": 3,
+          "title": "2.1.17 `GET /employees/{id}/reporting-line`",
+          "line": 420
+        },
+        {
+          "level": 3,
+          "title": "2.1.18 `GET /employees/{id}/timesheets`",
+          "line": 439
+        },
+        {
+          "level": 3,
+          "title": "2.1.19 `GET /timesheets/{id}/summary`",
+          "line": 456
+        },
+        {
+          "level": 3,
+          "title": "2.1.20 `GET /employees/{id}/tickets`",
+          "line": 493
+        },
+        {
+          "level": 3,
+          "title": "2.1.21 `GET /employees/{id}/manager-impact` — RETIRED",
+          "line": 507
+        },
+        {
+          "level": 3,
+          "title": "2.1.22 `GET /auth/session`",
+          "line": 512
+        },
+        {
+          "level": 2,
+          "title": "2.2 Domain 2: Asset Management",
+          "line": 536
+        },
+        {
+          "level": 3,
+          "title": "2.2.1 `GET /assets`",
+          "line": 543
+        },
+        {
+          "level": 3,
+          "title": "2.2.2 `POST /assets`",
+          "line": 562
+        },
+        {
+          "level": 3,
+          "title": "2.2.3 `GET /assets/{id}` & `PATCH /assets/{id}`",
+          "line": 571
+        },
+        {
+          "level": 3,
+          "title": "2.2.4 Kit assignment — `GET /assets/kit`, `POST /assets/kit`",
+          "line": 581
+        },
+        {
+          "level": 3,
+          "title": "2.2.5 Returns — `GET /assets/returns`, `POST /assets/returns`",
+          "line": 600
+        },
+        {
+          "level": 3,
+          "title": "2.2.6 `GET /assets/mine` & stock / holder resources",
+          "line": 622
+        },
+        {
+          "level": 2,
+          "title": "2.3 Domain 3: Internal Tickets & SLA",
+          "line": 653
+        },
+        {
+          "level": 3,
+          "title": "2.3.1 `POST /tickets`",
+          "line": 660
+        },
+        {
+          "level": 3,
+          "title": "2.3.2 `GET /tickets`",
+          "line": 672
+        },
+        {
+          "level": 3,
+          "title": "2.3.3 Groups, assignment pool & assigned work",
+          "line": 683
+        },
+        {
+          "level": 3,
+          "title": "2.3.4 `GET /tickets/{id}` & `GET /tickets/by-number/{ticket_number}`",
+          "line": 698
+        },
+        {
+          "level": 3,
+          "title": "2.3.5 `POST /tickets/{id}/comments`",
+          "line": 723
+        },
+        {
+          "level": 3,
+          "title": "2.3.6 `POST /tickets/{id}/transition`",
+          "line": 732
+        },
+        {
+          "level": 3,
+          "title": "2.3.7 `POST /tickets/{id}/assign`",
+          "line": 753
+        },
+        {
+          "level": 3,
+          "title": "2.3.8 Internal Tickets dashboard",
+          "line": 763
+        },
+        {
+          "level": 3,
+          "title": "2.3.9 `GET /sla-policies` & ticket approval settings",
+          "line": 785
+        },
+        {
+          "level": 2,
+          "title": "2.4 Domain 4: Communications & Posts",
+          "line": 803
+        },
+        {
+          "level": 2,
+          "title": "2.5 Domain 5: Timesheet Approvals",
+          "line": 872
+        },
+        {
+          "level": 3,
+          "title": "2.5.1 `GET /approvals`, detail & day summary",
+          "line": 883
+        },
+        {
+          "level": 3,
+          "title": "2.5.1a `GET /approvals/weeks`",
+          "line": 908
+        },
+        {
+          "level": 3,
+          "title": "2.5.2 Timesheet decisions",
+          "line": 933
+        },
+        {
+          "level": 2,
+          "title": "2.6 Domain 6: Notifications & Security Audit",
+          "line": 950
+        },
+        {
+          "level": 3,
+          "title": "2.6.1 Notifications",
+          "line": 954
+        },
+        {
+          "level": 3,
+          "title": "2.6.2 `GET /audit` & `POST /audit/export-audit`",
+          "line": 973
+        },
+        {
+          "level": 2,
+          "title": "2.7 Domain 7: SaaS Subscriptions",
+          "line": 989
+        },
+        {
+          "level": 3,
+          "title": "2.7.1 `GET /subscriptions`",
+          "line": 995
+        },
+        {
+          "level": 3,
+          "title": "2.7.2 `GET /subscriptions/{id}`",
+          "line": 1015
+        },
+        {
+          "level": 3,
+          "title": "2.7.3 `POST /subscriptions`",
+          "line": 1019
+        },
+        {
+          "level": 3,
+          "title": "2.7.4 `PUT /subscriptions/{id}`",
+          "line": 1027
+        },
+        {
+          "level": 3,
+          "title": "2.7.5 `DELETE /subscriptions/{id}`",
+          "line": 1032
+        },
+        {
+          "level": 3,
+          "title": "2.7.6 `POST /subscriptions/{id}/reveal-password`",
+          "line": 1037
+        },
+        {
+          "level": 2,
+          "title": "2.8 Domain 8: Service Desk (ManageEngine, read-only)",
+          "line": 1045
+        },
+        {
+          "level": 3,
+          "title": "2.8.1 `GET /npt/service-desk/tickets`",
+          "line": 1061
+        },
+        {
+          "level": 3,
+          "title": "2.8.2 `GET /npt/service-desk/tickets/{request_id}`",
+          "line": 1094
+        },
+        {
+          "level": 3,
+          "title": "2.8.3 `GET /npt/service-desk/dashboard` (legacy)",
+          "line": 1115
+        },
+        {
+          "level": 3,
+          "title": "2.8.4 `GET /npt/service-desk/sla-names`",
+          "line": 1123
+        },
+        {
+          "level": 3,
+          "title": "2.8.5 `GET /npt/service-desk/technicians/{id}`",
+          "line": 1129
+        },
+        {
+          "level": 3,
+          "title": "2.8.6 Dashboard blocks — `GET /npt/service-desk/dashboard/{block}`",
+          "line": 1151
+        },
+        {
+          "level": 3,
+          "title": "2.8.7 `GET /service-desk/requesters`",
+          "line": 1172
+        },
+        {
+          "level": 2,
+          "title": "2.9 Dashboards & Departments",
+          "line": 1178
+        },
+        {
+          "level": 2,
+          "title": "2.10 Global Search — `GET /search-results`",
+          "line": 1200
+        },
+        {
+          "level": 2,
+          "title": "2.11 Screen Groups",
+          "line": 1216
+        },
+        {
+          "level": 2,
+          "title": "2.12 HelpDesk AI — separate service",
+          "line": 1233
+        },
+        {
+          "level": 1,
+          "title": "3. Package Ownership & Transaction Boundaries",
+          "line": 1260
+        },
+        {
+          "level": 1,
+          "title": "4. Contract Coverage & Traceability",
+          "line": 1284
+        },
+        {
+          "level": 1,
+          "title": "5. Verification Limits & Open Integration Items",
+          "line": 1297
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "Nalsoft Portal — API Design (MD.060)"
+          ],
+          "line": 3,
+          "columns": [
+            "Item",
+            "Value"
+          ]
+        },
+        {
+          "section": [
+            "1. Architectural Protocol & REST Conventions",
+            "1.3 Response & Error Structure"
+          ],
+          "line": 74,
+          "columns": [
+            "Family",
+            "Success / failure contract"
+          ]
+        },
+        {
+          "section": [
+            "1. Architectural Protocol & REST Conventions",
+            "1.3 Response & Error Structure"
+          ],
+          "line": 85,
+          "columns": [
+            "HTTP status",
+            "Meaning"
+          ]
+        },
+        {
+          "section": [
+            "1. Architectural Protocol & REST Conventions",
+            "1.4 Collection, Date & Version Rules"
+          ],
+          "line": 108,
+          "columns": [
+            "Collection family",
+            "Request paging",
+            "Response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.1 Domain 1: Identity, Employees & Application Access",
+            "2.1.3 `POST /auth/logout`, refresh & password reset"
+          ],
+          "line": 165,
+          "columns": [
+            "Method and path",
+            "Request",
+            "Result"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.1 Domain 1: Identity, Employees & Application Access",
+            "2.1.9 `GET /onboarding/pipeline`"
+          ],
+          "line": 286,
+          "columns": [
+            "Method and path",
+            "Request / rule",
+            "Success"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.1 Domain 1: Identity, Employees & Application Access",
+            "2.1.10 `GET /applications`"
+          ],
+          "line": 306,
+          "columns": [
+            "Method and path",
+            "Contract"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.1 Domain 1: Identity, Employees & Application Access",
+            "2.1.11 `GET /access-grants`"
+          ],
+          "line": 330,
+          "columns": [
+            "Method and path",
+            "Contract"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.2 Domain 2: Asset Management",
+            "2.2.1 `GET /assets`"
+          ],
+          "line": 553,
+          "columns": [
+            "Read",
+            "Query",
+            "Response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.2 Domain 2: Asset Management",
+            "2.2.6 `GET /assets/mine` & stock / holder resources"
+          ],
+          "line": 627,
+          "columns": [
+            "Method and path",
+            "Request / response rule"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.3 Domain 3: Internal Tickets & SLA",
+            "2.3.3 Groups, assignment pool & assigned work"
+          ],
+          "line": 685,
+          "columns": [
+            "Method and path",
+            "Response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.3 Domain 3: Internal Tickets & SLA",
+            "2.3.8 Internal Tickets dashboard"
+          ],
+          "line": 770,
+          "columns": [
+            "Method and path",
+            "Query / response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.3 Domain 3: Internal Tickets & SLA",
+            "2.3.9 `GET /sla-policies` & ticket approval settings"
+          ],
+          "line": 794,
+          "columns": [
+            "Method and path",
+            "Administrator contract"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.4 Domain 4: Communications & Posts"
+          ],
+          "line": 829,
+          "columns": [
+            "Method and path",
+            "Who",
+            "Request",
+            "Response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.5 Domain 5: Timesheet Approvals",
+            "2.5.1 `GET /approvals`, detail & day summary"
+          ],
+          "line": 901,
+          "columns": [
+            "Method and path",
+            "Response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.5 Domain 5: Timesheet Approvals",
+            "2.5.2 Timesheet decisions"
+          ],
+          "line": 940,
+          "columns": [
+            "Method and path",
+            "Request",
+            "Response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.6 Domain 6: Notifications & Security Audit",
+            "2.6.1 Notifications"
+          ],
+          "line": 959,
+          "columns": [
+            "Method and path",
+            "Request / response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.8 Domain 8: Service Desk (ManageEngine, read-only)",
+            "2.8.1 `GET /npt/service-desk/tickets`"
+          ],
+          "line": 1063,
+          "columns": [
+            "Parameter",
+            "Contract"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.8 Domain 8: Service Desk (ManageEngine, read-only)",
+            "2.8.6 Dashboard blocks — `GET /npt/service-desk/dashboard/{block}`"
+          ],
+          "line": 1159,
+          "columns": [
+            "Block",
+            "Response fields"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.9 Dashboards & Departments"
+          ],
+          "line": 1183,
+          "columns": [
+            "Method and path",
+            "Contract"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.11 Screen Groups"
+          ],
+          "line": 1222,
+          "columns": [
+            "Method and path",
+            "Request / response"
+          ]
+        },
+        {
+          "section": [
+            "2. Endpoint Contracts",
+            "2.12 HelpDesk AI — separate service"
+          ],
+          "line": 1240,
+          "columns": [
+            "Method and service-relative path",
+            "Request / response"
+          ]
+        },
+        {
+          "section": [
+            "3. Package Ownership & Transaction Boundaries"
+          ],
+          "line": 1268,
+          "columns": [
+            "Section",
+            "Owner",
+            "Source"
+          ]
+        },
+        {
+          "section": [
+            "5. Verification Limits & Open Integration Items"
+          ],
+          "line": 1299,
+          "columns": [
+            "Item",
+            "Current evidence / required resolution"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    },
+    {
+      "sourcePath": "docs/07-database-design/NPT-MD070-Database-Design.md",
+      "sha256": "3affd2aa8e224c992f0c13ba8bcf627f2070c7f9ade097d7ac799ec57f56083c",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Nalsoft Portal - Database Design (MD.070)",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "title": "1. Naming and database contract",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "title": "2. Audit, deletion, and concurrency",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "3. Executive summary",
+          "line": 51
+        },
+        {
+          "level": 2,
+          "title": "4. ER diagrams",
+          "line": 67
+        },
+        {
+          "level": 2,
+          "title": "5. Table catalog",
+          "line": 90
+        },
+        {
+          "level": 3,
+          "title": "5.1 Table inventory",
+          "line": 95
+        },
+        {
+          "level": 3,
+          "title": "5.2 Application module (implemented test scope)",
+          "line": 112
+        },
+        {
+          "level": 4,
+          "title": "`XXCUST_APPLICATIONS_T`",
+          "line": 114
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_APPLICATION_CONFIG_T`",
+          "line": 125
+        },
+        {
+          "level": 3,
+          "title": "5.3 Time Capture read model (external)",
+          "line": 145
+        },
+        {
+          "level": 3,
+          "title": "5.4 Identity and onboarding",
+          "line": 165
+        },
+        {
+          "level": 4,
+          "title": "`XXINT_EMPLOYEE_MASTER_EXT_T`",
+          "line": 167
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_EMPLOYEE_ONBOARDING_T`",
+          "line": 184
+        },
+        {
+          "level": 3,
+          "title": "5.5 Assets",
+          "line": 208
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ASSET_T`",
+          "line": 210
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ASSET_ASSIGNMENT_T`",
+          "line": 233
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ASSET_ACCESSORY_T`",
+          "line": 247
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ASSET_ACCESSORY_ASSIGN_T`",
+          "line": 263
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ASSET_COMPONENT_T`",
+          "line": 277
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ASSET_COMPONENT_INSTALL_T`",
+          "line": 294
+        },
+        {
+          "level": 3,
+          "title": "5.6 Service desk and SLA",
+          "line": 325
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_TICKET_GROUP_T`",
+          "line": 327
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SLA_POLICY_T`",
+          "line": 340
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_TICKET_T`",
+          "line": 367
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_TICKET_COMMENT_T`",
+          "line": 392
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_TICKET_APPROVAL_EXEMPT_T`",
+          "line": 405
+        },
+        {
+          "level": 4,
+          "title": "ManageEngine ServiceDesk snapshot (external source, NPT-owned sync tables)",
+          "line": 437
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SD_USER_T`",
+          "line": 443
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SD_TICKET_T`",
+          "line": 459
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SD_TECHNICIAN_T`",
+          "line": 475
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SD_SYNC_STATE_T`",
+          "line": 493
+        },
+        {
+          "level": 3,
+          "title": "5.7 Access-change audit evidence",
+          "line": 524
+        },
+        {
+          "level": 3,
+          "title": "5.8 Communications, operations, and subscriptions",
+          "line": 535
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_POST_T`",
+          "line": 537
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_POST_AUDIENCE_T`",
+          "line": 554
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_ATTACHMENT_T`",
+          "line": 563
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_NOTIFICATION_T`",
+          "line": 596
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_AUDIT_T`",
+          "line": 616
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SUBSCRIPTION_T`",
+          "line": 639
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SUBSCRIPTION_KEY_T`",
+          "line": 659
+        },
+        {
+          "level": 4,
+          "title": "Search cache and refresh-token storage",
+          "line": 681
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SEARCH_CACHE_EPOCH_T`",
+          "line": 683
+        },
+        {
+          "level": 4,
+          "title": "`XXNPT_SEARCH_GROUPS_CACHE_T`",
+          "line": 692
+        },
+        {
+          "level": 4,
+          "title": "`XXINT_REFRESH_TOKENS_T`",
+          "line": 709
+        },
+        {
+          "level": 2,
+          "title": "6. Relationship matrix",
+          "line": 731
+        },
+        {
+          "level": 2,
+          "title": "7. Shared lookup seed registry",
+          "line": 751
+        },
+        {
+          "level": 2,
+          "title": "8. Operational conventions",
+          "line": 769
+        },
+        {
+          "level": 2,
+          "title": "9. Traceability",
+          "line": 787
+        },
+        {
+          "level": 2,
+          "title": "10. Assumptions and open questions",
+          "line": 804
+        },
+        {
+          "level": 2,
+          "title": "11. Coverage report",
+          "line": 816
+        },
+        {
+          "level": 2,
+          "title": "12. DDL appendix",
+          "line": 825
+        }
+      ],
+      "tables": [
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)"
+          ],
+          "line": 3,
+          "columns": [
+            "Field",
+            "Contract"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "2. Audit, deletion, and concurrency"
+          ],
+          "line": 29,
+          "columns": [
+            "Columns",
+            "Definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "2. Audit, deletion, and concurrency"
+          ],
+          "line": 36,
+          "columns": [
+            "Exception",
+            "Actual behavior"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "3. Executive summary"
+          ],
+          "line": 53,
+          "columns": [
+            "Domain",
+            "Persistent responsibility",
+            "Boundary"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.1 Table inventory"
+          ],
+          "line": 97,
+          "columns": [
+            "Scope",
+            "Objects",
+            "Source"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.2 Application module (implemented test scope)",
+            "`XXCUST_APPLICATIONS_T`"
+          ],
+          "line": 118,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.2 Application module (implemented test scope)",
+            "`XXNPT_APPLICATION_CONFIG_T`"
+          ],
+          "line": 129,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.3 Time Capture read model (external)"
+          ],
+          "line": 153,
+          "columns": [
+            "Existing object",
+            "Columns used by NPT",
+            "Integrity contract"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.4 Identity and onboarding",
+            "`XXINT_EMPLOYEE_MASTER_EXT_T`"
+          ],
+          "line": 171,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.4 Identity and onboarding",
+            "`XXNPT_EMPLOYEE_ONBOARDING_T`"
+          ],
+          "line": 188,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_T`"
+          ],
+          "line": 214,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_ASSIGNMENT_T`"
+          ],
+          "line": 237,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_ACCESSORY_T`"
+          ],
+          "line": 251,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_ACCESSORY_ASSIGN_T`"
+          ],
+          "line": 267,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_COMPONENT_T`"
+          ],
+          "line": 281,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_COMPONENT_INSTALL_T`"
+          ],
+          "line": 298,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.5 Assets",
+            "`XXNPT_ASSET_COMPONENT_INSTALL_T`"
+          ],
+          "line": 308,
+          "columns": [
+            "Invariant",
+            "Enforcement"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_TICKET_GROUP_T`"
+          ],
+          "line": 331,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SLA_POLICY_T`"
+          ],
+          "line": 344,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SLA_POLICY_T`"
+          ],
+          "line": 357,
+          "columns": [
+            "ID / priority",
+            "First response minutes",
+            "Resolution minutes",
+            "Clock"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_TICKET_T`"
+          ],
+          "line": 371,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_TICKET_COMMENT_T`"
+          ],
+          "line": 396,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_TICKET_APPROVAL_EXEMPT_T`"
+          ],
+          "line": 409,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SD_USER_T`"
+          ],
+          "line": 447,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SD_TICKET_T`"
+          ],
+          "line": 463,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SD_TECHNICIAN_T`"
+          ],
+          "line": 479,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SD_SYNC_STATE_T`"
+          ],
+          "line": 497,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.6 Service desk and SLA",
+            "`XXNPT_SD_SYNC_STATE_T`"
+          ],
+          "line": 512,
+          "columns": [
+            "Sync concern",
+            "Contract"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_POST_T`"
+          ],
+          "line": 541,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_POST_AUDIENCE_T`"
+          ],
+          "line": 558,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_ATTACHMENT_T`"
+          ],
+          "line": 567,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_NOTIFICATION_T`"
+          ],
+          "line": 600,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_AUDIT_T`"
+          ],
+          "line": 620,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_SUBSCRIPTION_T`"
+          ],
+          "line": 643,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_SUBSCRIPTION_KEY_T`"
+          ],
+          "line": 663,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_SEARCH_CACHE_EPOCH_T`"
+          ],
+          "line": 687,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXNPT_SEARCH_GROUPS_CACHE_T`"
+          ],
+          "line": 696,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "5. Table catalog",
+            "5.8 Communications, operations, and subscriptions",
+            "`XXINT_REFRESH_TOKENS_T`"
+          ],
+          "line": 713,
+          "columns": [
+            "Column(s)",
+            "SQL definition"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "6. Relationship matrix"
+          ],
+          "line": 733,
+          "columns": [
+            "Parent/reference",
+            "Dependent",
+            "Enforcement / lifecycle"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "7. Shared lookup seed registry"
+          ],
+          "line": 756,
+          "columns": [
+            "Use",
+            "Lookup family / exception"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "8. Operational conventions"
+          ],
+          "line": 771,
+          "columns": [
+            "Concern",
+            "Required behavior"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "9. Traceability"
+          ],
+          "line": 789,
+          "columns": [
+            "Capability",
+            "Persistent sources"
+          ]
+        },
+        {
+          "section": [
+            "Nalsoft Portal - Database Design (MD.070)",
+            "10. Assumptions and open questions"
+          ],
+          "line": 806,
+          "columns": [
+            "Decision requiring evidence",
+            "Why it remains open"
+          ]
+        }
+      ],
+      "documentControlFields": []
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../packages.schema.json",
+  "schemaVersion": 1,
+  "id": "node-service",
+  "title": "Node.js backend HTTP service baseline",
+  "status": "candidate",
+  "owner": "dev-brain-maintainer",
+  "reviewDate": "2026-12-14",
+  "toolchain": {
+    "node": {
+      "version": ">=24.22.3 <25",
+      "status": "candidate",
+      "source": "D:/madhan-projects/nalsoft/products/nalsoft-sso-service/package.json engines and Node 24 LTS security baseline"
+    },
+    "npm": {
+      "version": ">=10",
+      "status": "candidate",
+      "notes": "Lockfile-driven installs via npm ci --omit=dev in production."
+    },
+    "redis": {
+      "version": ">=7.2",
+      "status": "candidate",
+      "notes": "Optional shared ephemeral state store; require authentication and TLS for non-loopback hosts."
+    }
+  },
+  "packages": [
+    {
+      "name": "node-builtin-http-test",
+      "ecosystem": "other",
+      "purpose": "Native ESM HTTP server, crypto primitives, and built-in node:test runner without mandatory framework bloat.",
+      "scope": "required",
+      "version": { "candidate": ">=24.22.3 <25", "exact": null },
+      "status": "candidate",
+      "source": "https://nodejs.org/en/blog/release/v24.22.3",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-12-14",
+      "notes": "Built into Node.js runtime; zero external runtime dependencies required for minimal HTTP services."
+    },
+    {
+      "name": "redis",
+      "ecosystem": "npm",
+      "purpose": "Shared ephemeral state, atomic Lua/EVAL session transitions, one-time handoffs, and admission counters.",
+      "scope": "conditional",
+      "condition": "The service persists shared sessions, nonces, rate limits, or one-time codes across processes or replicas.",
+      "version": { "candidate": "6.4.0", "exact": null },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/redis",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-12-14",
+      "notes": "Seeded from nalsoft-sso-service/package.json; requires disableOfflineQueue: true and bounded command timeouts (NODE-06)."
+    },
+    {
+      "name": "openid-client",
+      "ecosystem": "npm",
+      "purpose": "OIDC discovery, PKCE authorization code flow, nonce/issuer/audience/JWKS ID token verification.",
+      "scope": "conditional",
+      "condition": "The service acts as an OIDC relying party, SSO broker, or BFF authenticating users against an external identity provider.",
+      "version": { "candidate": "6.9.1", "exact": null },
+      "status": "candidate",
+      "source": "https://www.npmjs.com/package/openid-client",
+      "license": "MIT",
+      "cost": "free",
+      "owner": "dev-brain-maintainer",
+      "reviewDate": "2026-12-14",
+      "notes": "Seeded from nalsoft-sso-service/package.json; pair with pinned issuer/origin checks and bounded fetch timeouts (NODE-07)."
+    }
+  ],
+  "seedSources": [
+    "D:/madhan-projects/nalsoft/products/nalsoft-sso-service/package.json"
+  ],
+  "notes": [
+    "Keep runtime dependencies minimal; validate any additional framework or driver through dependency-audit before adding it.",
+    "Oracle/ORDS integration uses separate database packages and does not require Node Oracle drivers when called over HTTPS/ORDS."
+  ]
+}

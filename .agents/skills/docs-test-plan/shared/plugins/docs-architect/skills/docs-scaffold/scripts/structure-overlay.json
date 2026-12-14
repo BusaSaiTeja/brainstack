@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Parameter and repeat-block overlay for check-structure.mjs. It marks which captured TimeCapture titles are product parameters, which source headings are repeated page instances, which ID columns have a fixed pattern, and which writer template binds each catalog kind. It never adds or removes a required heading or table.",
+  "owner": "docs-architect/docs-scaffold",
+  "status": "authored; move into a reviewed profile revision under profiles/documents when the integrator accepts it",
+  "profiles": {
+    "nalsoft-timecapture-v1": {
+      "profileFile": "profiles/documents/timecapture-structure.json",
+      "templates": {
+        "TimeCapture — Product Requirements Document": "{{PRODUCT_NAME}} — Product Requirements Document",
+        "3.2 App 67 access composition": "3.2 App {{APPLICATION_ID}} access composition",
+        "App 67 grant": "App {{APPLICATION_ID}} grant",
+        "Timesheet actor": "{{PRIMARY_FEATURE}} actor",
+        "TimeCapture — Application Design Document": "{{PRODUCT_NAME}} — Application Design Document",
+        "Timesheet action scope": "{{PRIMARY_FEATURE}} action scope",
+        "Cross-day and master invariants": "Cross-{{PRIMARY_DETAIL}} and master invariants",
+        "Why the timesheets slice owns entry and review": "Why the {{PRIMARY_FEATURE}} slice owns entry and review",
+        "A daily detail read": "A {{PRIMARY_DETAIL}} read",
+        "A manager decision": "A {{DECISION_ACTOR}} decision",
+        "Daily consistency and transitions": "{{PRIMARY_DETAIL}} consistency and transitions",
+        "TimeCapture Application Architecture": "{{PRODUCT_NAME}} Application Architecture",
+        "Nalsoft Portal Reference Adaptation": "{{REFERENCE_APP}} Reference Adaptation",
+        "Decisions requiring TimeCapture contracts": "Decisions requiring {{PRODUCT_NAME}} contracts",
+        "Implemented adaptations (TC-P01, TC-P02)": "Implemented adaptations{{PAGES?}}",
+        "TimeCapture adaptation": "{{PRODUCT_NAME}} adaptation",
+        "TimeCapture implementation": "{{PRODUCT_NAME}} implementation",
+        "Portal behavior": "{{REFERENCE_APP}} behavior"
+      },
+      "documents": {
+        "docs/01-product/TC-PRD.md": {
+          "idRules": [
+            { "columns": ["ID", "Priority", "Requirement", "Acceptance criteria"], "column": "ID", "pattern": "^FR-\\d{2,}$" },
+            { "columns": ["ID", "Requirement", "Acceptance evidence"], "column": "ID", "pattern": "^QR-\\d{2,}$" },
+            { "columns": ["ID", "Decision or risk", "Accountable role / resolution point"], "column": "ID", "pattern": "^[A-Z]{1,3}-\\d{2,}$" }
+          ]
+        },
+        "docs/02-application-design/TC-MD050-Application-Design.md": {
+          "repeatGroups": [
+            {
+              "parent": "Transactions",
+              "level": 2,
+              "sourcePattern": "^Page \\d+: .+$",
+              "pattern": "^page (\\d+): .+$",
+              "min": 1,
+              "instanceTables": "optional",
+              "idLine": { "pattern": "^([A-Z][A-Z0-9]*)-P(\\d{2,})$", "matchNumber": true },
+              "display": "Page <N>: <approved page>",
+              "skeleton": {
+                "heading": "Page 1: {{PAGE_NAME}}",
+                "body": ["`{{APP_CODE}}-P01` · {{PAGE_ROLE}} · {{REQUIREMENT_IDS}}", "", "{{CONTENT}}"]
+              }
+            }
+          ],
+          "idRules": [
+            { "columns": ["ID", "Decision and accountable owner"], "column": "ID", "pattern": "^[A-Z]{1,3}-\\d{2,}$" }
+          ]
+        }
+      }
+    }
+  },
+  "kindTemplates": {
+    "security-design": {
+      "docs/05-security/threat-model.md": "plugins/docs-architect/skills/docs-security/templates/threat-model.md"
+    },
+    "delivery-plan": {
+      "docs/09-delivery-plans/{{TASK_ID}}.md": "plugins/docs-architect/skills/docs-delivery-plan/templates/delivery-plan.md"
+    },
+    "deployment-runbook": {
+      "docs/12-deployment/runbook.md": "plugins/docs-architect/skills/docs-deployment/templates/runbook.md",
+      "docs/12-deployment/releases/{{RELEASE_ID}}.md": "plugins/docs-architect/skills/docs-deployment/templates/release-record.md"
+    },
+    "operations": {
+      "docs/14-operations/service.md": "plugins/docs-architect/skills/docs-operations/templates/service.md",
+      "docs/14-operations/incidents/{{INCIDENT_ID}}.md": "plugins/docs-architect/skills/docs-operations/templates/incident.md",
+      "docs/14-operations/retirement.md": "plugins/docs-architect/skills/docs-operations/templates/retirement.md"
+    }
+  }
+}

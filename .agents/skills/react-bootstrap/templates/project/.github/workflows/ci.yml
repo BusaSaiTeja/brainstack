@@ -1,0 +1,79 @@
+name: Validate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install application dependencies
+        id: install
+        run: npm ci
+      - name: Detect OpenAPI contracts
+        id: contracts
+        run: node -e "const fs=require('node:fs'); console.log('present='+fs.readdirSync('docs/06-api-design/openapi').some(n=>n.endsWith('.openapi.yaml')))" >> "$GITHUB_OUTPUT"
+      - name: Install isolated contract tooling
+        if: ${{ steps.contracts.outputs.present == 'true' }}
+        run: npm ci --prefix docs/06-api-design/tooling
+      - name: Test contract tooling
+        if: ${{ steps.contracts.outputs.present == 'true' }}
+        run: npm run test:api-tooling
+      - name: Check application and declared contracts
+        id: checks
+        env:
+          MIGRATIONS_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: npm run check
+      - name: Build API reference
+        id: api_docs
+        if: ${{ steps.contracts.outputs.present == 'true' }}
+        run: npm run api:docs
+      - name: Detect Storybook profile
+        id: profile
+        run: node -e "const m=require('./.bootstrap/files.json'); console.log('storybook='+Boolean(m.profiles?.includes('storybook')))" >> "$GITHUB_OUTPUT"
+      - name: Build component catalog
+        id: storybook
+        if: ${{ steps.profile.outputs.storybook == 'true' }}
+        run: npm run storybook:build -- --disable-telemetry
+      - name: Generate traceability evidence
+        id: evidence
+        if: ${{ always() && steps.install.outcome == 'success' }}
+        env:
+          TRACE_TEST_RESULT: ${{ steps.checks.outcome == 'success' && 'success' || '' }}
+          TRACE_JIRA_PROJECT_KEYS: ${{ vars.TRACE_JIRA_PROJECT_KEYS }}
+        run: npm run traceability:report
+      - name: Upload traceability evidence
+        if: ${{ always() && steps.evidence.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: traceability-evidence
+          path: |
+            .traceability/report.json
+            .traceability/openapi-inventory.json
+            .traceability/migrations-inventory.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload component catalog
+        if: ${{ always() && steps.storybook.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storybook
+          path: dist/storybook/
+          retention-days: 7
+      - name: Upload API reference
+        if: ${{ always() && steps.api_docs.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: api-reference
+          path: dist/api-reference/
+          if-no-files-found: error
+          retention-days: 7

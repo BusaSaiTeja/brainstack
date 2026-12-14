@@ -1,0 +1,11 @@
+# Authored signing configuration example for Dev Brain, 2026-11-12.
+# Copy to android/key.properties, then supply values through protected setup.
+# Never commit the populated file, keystore, passwords, or signing certificates.
+# Use Java properties escaping for backslashes in a Windows file path.
+# Check the current Play signing-key management procedure when rotating keys.
+# Reference: https://docs.flutter.dev/deployment/android
+
+storePassword=<protected-keystore-password>
+keyPassword=<protected-key-password>
+keyAlias=upload
+storeFile=<absolute-keystore-file-path>

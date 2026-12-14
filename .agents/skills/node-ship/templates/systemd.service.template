@@ -1,0 +1,31 @@
+[Unit]
+Description=<SERVICE_DESCRIPTION>
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=<SERVICE_USER>
+Group=<SERVICE_GROUP>
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/<SERVICE_NAME>/service.env
+WorkingDirectory=/opt/<SERVICE_NAME>
+ExecStart=/usr/bin/node src/main.js
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=15s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

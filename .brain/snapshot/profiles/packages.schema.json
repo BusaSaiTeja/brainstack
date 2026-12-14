@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MobileDevNalsoft/dev-brain/profiles/packages.schema.json",
+  "title": "Dev Brain package record",
+  "description": "Package decisions for one stack layer. A package is advertised as supported only when its status is verified and it carries evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "status", "owner", "reviewDate", "toolchain", "packages"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "description": "Must equal the file name without .json.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string" },
+    "status": {
+      "description": "Status of the combination as a whole. verified requires combinationEvidence.",
+      "enum": ["candidate", "verified", "deprecated", "retired"]
+    },
+    "owner": { "type": "string", "minLength": 2 },
+    "reviewDate": { "type": "string", "format": "date" },
+    "extends": {
+      "description": "Package records this record adds to or overrides.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "uniqueItems": true
+    },
+    "toolchain": {
+      "description": "Toolchain constraints, for example node, flutter, dart, mcp-toolbox-for-databases, ords. Values are version ranges or exact versions.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "status"],
+        "properties": {
+          "version": { "type": "string" },
+          "status": { "enum": ["candidate", "verified", "deprecated", "retired"] },
+          "source": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/package" }
+    },
+    "overrides": {
+      "description": "Packages from an extended record that this record removes or replaces.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "action", "reason"],
+        "properties": {
+          "name": { "type": "string" },
+          "action": { "enum": ["remove", "replace", "make-conditional"] },
+          "replacement": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "combinationEvidence": {
+      "description": "Fixture or pilot evidence for the full combination. Required when status is verified.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "seedSources": {
+      "description": "Product manifests the candidate versions were read from. A seed source is not verification.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } }, "required": ["status"] },
+      "then": { "required": ["combinationEvidence"], "properties": { "combinationEvidence": { "type": "array", "minItems": 1 } } }
+    }
+  ],
+  "$defs": {
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "ecosystem", "purpose", "scope", "version", "status", "source", "license", "cost", "owner", "reviewDate"],
+      "properties": {
+        "name": { "type": "string" },
+        "ecosystem": { "enum": ["npm", "pub", "maven", "oracle", "tool", "github-action", "other"] },
+        "purpose": { "type": "string" },
+        "scope": {
+          "description": "required: always installed for the profile; conditional: installed when condition holds; optional: selected explicitly.",
+          "enum": ["required", "conditional", "optional"]
+        },
+        "condition": { "description": "Required when scope is conditional.", "type": "string" },
+        "version": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["candidate"],
+          "properties": {
+            "candidate": { "description": "Range or version under evaluation.", "type": "string" },
+            "exact": { "description": "Exact verified version. Required when status is verified.", "type": ["string", "null"] }
+          }
+        },
+        "toolchain": { "description": "Toolchain compatibility notes for this package.", "type": "string" },
+        "status": { "enum": ["candidate", "verified", "deprecated", "retired"] },
+        "source": { "description": "Registry or repository URL.", "type": "string" },
+        "license": { "description": "SPDX identifier as declared by the package, or UNKNOWN until inspected.", "type": "string" },
+        "cost": { "description": "free, paid, usage-based, or a short note.", "type": "string" },
+        "owner": { "type": "string" },
+        "reviewDate": { "type": "string", "format": "date" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "scope": { "const": "conditional" } }, "required": ["scope"] },
+          "then": { "required": ["condition"], "properties": { "condition": { "type": "string", "minLength": 1 } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "verified" } }, "required": ["status"] },
+          "then": {
+            "required": ["evidence"],
+            "properties": {
+              "evidence": { "type": "array", "minItems": 1 },
+              "version": { "type": "object", "required": ["exact"], "properties": { "exact": { "type": "string" } } }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check", "result", "date", "reference"],
+      "properties": {
+        "check": { "type": "string" },
+        "result": { "enum": ["PASS", "FAIL", "NOT RUN", "NOT APPLICABLE"] },
+        "date": { "type": "string", "format": "date" },
+        "reference": { "description": "Run ID, CI artifact URL, or fixture path.", "type": "string" }
+      }
+    }
+  }
+}

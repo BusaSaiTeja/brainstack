@@ -1,0 +1,8 @@
+.agents/**
+.brain/**
+.claude/**
+.cursor/**
+.gemini/**
+.github/agents/**
+.github/prompts/**
+.github/skills/**

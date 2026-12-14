@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "engine": null,
+  "runner": null,
+  "notes": "Select a migration runner before adding versioned migrations. Existing SQL outside this folder is not a recorded migration baseline.",
+  "ciValidationScript": null
+}
