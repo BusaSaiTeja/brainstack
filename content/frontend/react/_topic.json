@@ -1,0 +1,5 @@
+{
+  "title": "React",
+  "description": "Understand how React calculates UI, updates state, and synchronizes with external systems.",
+  "order": 1
+}

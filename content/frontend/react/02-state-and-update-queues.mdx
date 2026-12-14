@@ -1,0 +1,86 @@
+---
+title: State and update queues
+domain: frontend
+topic: react
+order: 2
+level: beginner
+tags: [use-state, events, batching, state]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: React Learn · State as a Snapshot
+    url: https://react.dev/learn/state-as-a-snapshot
+  - title: React Learn · Queueing a Series of State Updates
+    url: https://react.dev/learn/queueing-a-series-of-state-updates
+  - title: React API · useState
+    url: https://react.dev/reference/react/useState
+related: [frontend/react/01-render-and-commit, frontend/react/03-effects-and-cleanup]
+---
+
+## TL;DR
+
+An event handler reads the state from the render that created it. A setter queues an update. An updater function receives the pending value as React processes that queue.
+
+## Why it matters
+
+Three setter calls can add one or three to the same counter. The result depends on whether each call queues a replacement or computes from the preceding update.
+
+## Core concepts
+
+Within a single click, `setCount(count + 1)` uses the captured `count` each time. `setCount(n => n + 1)` queues a function. React applies queued functions in order, passing each function the result before it.
+
+## Diagram
+
+<StateQueueDemo />
+
+## Code example
+
+This handler queues three increments on the same state value. Start at zero and click once to get `3`.
+
+```jsx
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  function addThree() {
+    for (let step = 0; step < 3; step++) {
+      setCount(current => current + 1);
+    }
+  }
+
+  return <button onClick={addThree}>Count: {count}</button>;
+}
+```
+
+## Common mistakes
+
+- Reading the same `count` variable after calling its setter and expecting a new value. That handler still has its original snapshot.
+- Mutating an array or object held in state. Create a new value when making a change.
+- Putting side effects inside updater functions. React can call updaters extra times in development to check purity.
+
+## Cheat sheet
+
+<CompareTable
+  label="What each setter queues"
+  headings={['Setter call', 'Queue entry', 'From 0, called three times']}
+  rows={[
+    ['setCount(count + 1)', 'Replace with the computed value', '1'],
+    ['setCount(n => n + 1)', 'Calculate from the pending value', '3'],
+  ]}
+/>
+
+## Practice
+
+<Answer question="Count is 5. One handler calls setCount(count + 1) three times. What does the next render show?">
+  It shows 6. Each call replaces the pending value with the same number.
+</Answer>
+
+<Answer question="From 0, what happens if you queue a replacement with 5, then queue n => n + 1?">
+  The replacement sets the pending value to 5. The updater receives 5 and returns 6.
+</Answer>
+
+<Answer question="Why should an updater function avoid sending an HTTP request?">
+  React can evaluate the updater more than once in development. Keep it pure and perform the request in the event handler if the user action causes it.
+</Answer>

@@ -1,0 +1,103 @@
+---
+title: React vs Flutter Architecture Guide
+domain: frontend
+topic: react-architecture
+order: 2
+level: intermediate
+tags: [flutter, lifecycle, routing, forms, overlays, state]
+status: published
+updated: 2026-12-14
+origin: notion
+notionId: 3fe030b9-3c71-81e0-875a-dcde29f454a4
+sources:
+  - title: 'React vs Flutter: Architectural Equivalency Guide · Notion'
+    url: https://app.notion.com/p/3fe030b93c7181e0875adcde29f454a4
+related: [frontend/react/06-hooks, frontend/react/07-router, frontend/react/09-forms-and-validation, frontend/react/11-ui-patterns-and-portals]
+---
+
+## TL;DR
+
+React and Flutter both rebuild UI descriptions from state. Translate the responsibility first. Widget lifecycles, focus handles, and overlay placement use different runtime mechanisms.
+
+## Why it matters
+
+If you know one framework, an architectural mapping gives you a starting point in the other. A direct API translation can miss differences in lifecycle, identity, or platform behavior.
+
+## Core concepts
+
+### Local state and lifecycle
+
+React function components use Hook state. Flutter stateful widgets pair widget configuration with a separate `State` object. React’s `useEffect` setup and cleanup can resemble some work done in Flutter’s `initState`, `didUpdateWidget`, and `dispose`. These hooks have different triggers, so choose the lifecycle owner for the resource you are managing.
+
+### Controllers, context, and shared state
+
+A React ref can hold a DOM handle or mutable value. In Flutter, a `TextEditingController` and `FocusNode` have specific responsibilities and need disposal when their owner is removed. React context and Flutter’s inherited values both provide data to descendants. Context, Zustand, Riverpod, Provider, and ChangeNotifier handle ownership and subscriptions differently.
+
+### Routing and retained navigation state
+
+React Router layouts render a matched child into `Outlet`. GoRouter shell routes wrap nested navigation. A retained tab needs a decision about branch history and whether its widget or component state stays mounted. Switching tabs can preserve state, reset it, or reconstruct it from an explicit store or route parameter.
+
+### Forms, overlays, and semantics
+
+React Hook Form owns form registration and can integrate with Zod. Flutter’s `Form` and `FormField` widgets support validation through the form state. Dynamic Flutter rows need stable widget keys and deliberate controller disposal, just as React field arrays need stable keys and explicit removal.
+
+React uses browser semantics and ARIA where appropriate. Flutter’s `Semantics` layer communicates accessible information. React portals choose a DOM mount point, whereas Flutter overlay entries render through its widget and rendering system. Modal focus and dismissal still need a design in either case.
+
+## Diagram
+
+<FlowDiagram label="Translate architecture by responsibility" steps={[
+  { label: 'Identify', detail: 'Name the resource or state owner' },
+  { label: 'Map', detail: 'Choose the equivalent lifecycle or boundary' },
+  { label: 'Verify', detail: 'Check identity, disposal, and navigation rules' },
+]} caption="The frameworks share design responsibilities even when their execution models differ." />
+
+## Code example
+
+The Notion guide uses counter examples to compare local state. This Flutter widget owns its count in `State` and asks Flutter to rebuild after the change.
+
+```dart
+import 'package:flutter/material.dart';
+
+class Counter extends StatefulWidget {
+  const Counter({super.key});
+
+  @override
+  State<Counter> createState() => _CounterState();
+}
+
+class _CounterState extends State<Counter> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: () => setState(() => count++),
+      child: Text('Count: $count'),
+    );
+  }
+}
+```
+
+## Common mistakes
+
+- Treating a Hook and a Flutter lifecycle method as if they run at the same time.
+- Removing a dynamic form row without disposing a controller that the row owns.
+- Assuming a shell layout automatically preserves each branch’s history or local state.
+
+## Cheat sheet
+
+<CompareTable label="React and Flutter by responsibility" headings={['Responsibility', 'React', 'Flutter']}
+  rows={[
+    ['Local render state', 'useState', 'StatefulWidget and State'],
+    ['Access focus or input', 'DOM ref', 'FocusNode or TextEditingController'],
+    ['Share values with descendants', 'Context', 'InheritedWidget or Provider'],
+    ['Nested routed content', 'Layout and Outlet', 'GoRouter shell'],
+    ['Overlay placement', 'Portal', 'Overlay'],
+    ['Accessibility metadata', 'HTML semantics and ARIA', 'Semantics'],
+  ]} />
+
+## Practice
+
+<Answer question="Which Flutter responsibilities resemble a React effect that creates and clears a subscription?">Choose lifecycle points for setup, reacting to configuration changes, and disposal. The correct combination depends on the subscription owner.</Answer>
+<Answer question="What must you check when translating a tabbed route shell?">Check URL behavior, separate histories, and which branch state survives a switch.</Answer>
+<Answer question="Do UI semantics transfer automatically with a visually equivalent widget?">Check accessibility labels, roles, focus, and actions in the target platform.</Answer>

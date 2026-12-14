@@ -1,0 +1,86 @@
+---
+title: How MCP works
+domain: backend
+topic: mcp
+order: 1
+level: beginner
+tags: [architecture, tools, resources, prompts, transport]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: MCP specification overview
+    url: https://modelcontextprotocol.io/specification/2026-07-28
+  - title: MCP tools
+    url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  - title: Transport bindings
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports
+related: [backend/mcp/02-trace-a-tool-call]
+---
+
+## TL;DR
+
+MCP gives an AI application a standard way to reach external tools and context. The host coordinates the model, its MCP client exchanges messages, and the server supplies the capability.
+
+## Why it matters
+
+An AI assistant can use the same protocol to read a document or query an issue tracker. Each server owns its integration, while the host decides when to expose or invoke it.
+
+## Core concepts
+
+The **host** runs the conversation. An **MCP client** lives inside the host and exchanges JSON-RPC messages with an **MCP server**. The server can call its own API or read its own data.
+
+## Diagram
+
+<FlowDiagram
+  label="MCP architecture"
+  steps={[
+    { label: 'Host', detail: 'Coordinates the model' },
+    { label: 'MCP client', detail: 'Sends JSON-RPC' },
+    { label: 'MCP server', detail: 'Exposes capabilities' },
+    { label: 'Data or API', detail: 'Supplies the result' },
+  ]}
+  caption="The MCP protocol runs between client and server. The client runs inside the host. The final connection is specific to the server."
+/>
+
+## Code example
+
+This example lists tools over `stdio` in revision `2026-07-28`. The server reads a newline-delimited JSON-RPC request. Run the example against a configured server that supports this revision and exposes tools.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"brainstack-example","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+```
+
+Read each tool’s name, description, and input schema from the result. A later `tools/call` selects one tool and passes arguments that match its schema.
+
+## Common mistakes
+
+- Treating host, client, and server as interchangeable. The host owns orchestration, and the server owns the implementation.
+- Treating a listed tool as permission to call it. The host’s approval policy and the server’s authorization each apply.
+- Confusing transport with the operation. `stdio` and Streamable HTTP carry a request such as `tools/list`.
+
+## Cheat sheet
+
+<CompareTable
+  label="MCP server capabilities"
+  headings={['Capability', 'Choose it for', 'Typical methods']}
+  rows={[
+    ['Tool', 'An operation, such as a calculation or an issue lookup', 'tools/list · tools/call'],
+    ['Resource', 'Context identified by a URI, such as a document', 'resources/list · resources/read'],
+    ['Prompt', 'A reusable message template the user can choose', 'prompts/list · prompts/get'],
+  ]}
+/>
+
+## Practice
+
+<Answer question="How would a host load a specific policy document before the model answers?">
+  Read the document as a resource using its URI. The host can add the returned content to the model’s context.
+</Answer>
+
+<Answer question="Which component sends tools/call, and which component runs the tool?">
+  The MCP client sends the request. The MCP server runs the tool after applying its authorization and input checks.
+</Answer>
+
+<Answer question="When would you expose a prompt instead of a tool?">
+  Use a prompt when people need a reusable message template. Use a tool when they need an operation to run.
+</Answer>

@@ -1,0 +1,109 @@
+---
+title: React Core Guide
+domain: frontend
+topic: react
+order: 5
+level: beginner
+tags: [vite, jsx, props, keys, events, composition]
+status: published
+updated: 2026-12-14
+origin: notion
+notionId: 3fb030b9-3c71-8152-a8ff-d823c38ab072
+sources:
+  - title: React Core Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c718152a8ffd823c38ab072
+related: [frontend/react/04-react-study-map, frontend/react/01-render-and-commit, frontend/react/06-hooks, frontend/react/08-typescript]
+---
+
+## TL;DR
+
+The browser loads the Vite entry, and `createRoot` starts React at a real DOM element. Components calculate the UI from props and state. Stable keys let React track list items when their positions change.
+
+## Why it matters
+
+When you can trace JSX from source code through rendering and commit, bugs have a smaller search area. A missing DOM mount, a stale event closure, and a list identity error occur at different points.
+
+## Core concepts
+
+### Vite, JSX, and the first render
+
+`index.html` declares a mount element and imports the entry module. In development, Vite serves modules and transforms JSX when the browser asks for it. In a production build, the bundler follows the import graph and emits optimised assets.
+
+JSX compiles into element creation calls. An element describes a type, props, children, and identity. React still decides when to call component functions and when to mutate the DOM. Uppercase tags refer to components, and lower-case tags refer to host elements.
+
+### Prop ownership and local state
+
+Props carry values and callbacks into a child. A child reports an event through the callback. If two children must agree on a value, move ownership to their nearest common parent and pass each child the relevant data.
+
+For a controlled input, state supplies `value` and `onChange` updates it. State is a snapshot of a render. Use a functional updater when the next state depends on the pending value.
+
+### Events, conditions, and list identity
+
+React provides a wrapper event with browser-like properties. `target` identifies where the event originated. `currentTarget` identifies the element whose handler is running. Use `preventDefault()` to cancel default behavior and `stopPropagation()` when propagation itself is the problem.
+
+Use an early return to handle loading or empty screens, a conditional expression for two alternatives, and `condition && element` for an optional display. A numeric zero on the left of `&&` can appear as text. Use a boolean comparison such as `items.length > 0`.
+
+Keys identify siblings within one list. A stable record ID carries a row’s identity through inserts, deletes, and sorting. Keys also let you reset a subtree deliberately when its identity changes.
+
+### Screen composition
+
+Separate a page’s coordination from reusable presentation. A parent can own the search input and filtered records while the list renders rows and reports which row the person selected. Derive a filtered list from current inputs unless it needs independent state.
+
+## Diagram
+
+<FlowDiagram label="From project files to visible UI" steps={[
+  { label: 'index.html', detail: 'DOM mount and entry script' },
+  { label: 'main.tsx', detail: 'createRoot starts React' },
+  { label: 'Components', detail: 'Props and state produce JSX' },
+  { label: 'DOM', detail: 'React commits required changes' },
+]} caption="Vite transforms the modules. The React runtime calculates and commits the UI." />
+
+<DecisionDemo title="Predict what happens after a reorder" options={[
+  { label: 'Stable record key', outcome: 'Row state follows the record ID when positions change.', steps: [{ label: 'Before', detail: 'A has a draft, then B' }, { label: 'Reorder', detail: 'React matches B and A by ID' }, { label: 'After', detail: 'A still owns its draft' }] },
+  { label: 'Array index key', outcome: 'State can stay at the position while a different record takes that position.', steps: [{ label: 'Before', detail: 'Index 0 has the draft for A' }, { label: 'Reorder', detail: 'B now occupies index 0' }, { label: 'After', detail: 'B appears with A’s draft' }] },
+]} />
+
+## Code example
+
+This component uses the Notion guide’s lifted-state and controlled-input pattern. It filters records without storing a second copy of the list.
+
+```tsx
+import { useState } from 'react';
+
+type Row = { id: string; name: string };
+
+export function Directory({ rows }: { rows: Row[] }) {
+  const [query, setQuery] = useState('');
+  const visible = rows.filter(row => row.name.toLowerCase().includes(query.toLowerCase()));
+
+  return <>
+    <label>Find a name <input value={query} onChange={event => setQuery(event.target.value)} /></label>
+    {visible.length === 0 ? <p>No matching names.</p> : (
+      <ul>{visible.map(row => <li key={row.id}>{row.name}</li>)}</ul>
+    )}
+  </>;
+}
+```
+
+## Common mistakes
+
+- Calling the handler during render with `onClick={save()}`. Pass the function or a wrapper function.
+- Passing an index as the key for a list that changes order.
+- Keeping the same filter in both parent and child state.
+
+## Cheat sheet
+
+<CompareTable label="React core responsibilities" headings={['Mechanism', 'Responsibility']}
+  rows={[
+    ['Vite', 'Transform source modules and build browser assets'],
+    ['Props', 'Describe the child’s inputs and callbacks'],
+    ['State', 'Keep a component’s changing values between renders'],
+    ['Key', 'Give a list sibling a stable identity'],
+    ['Event handler', 'Respond to one user action'],
+  ]} />
+
+## Practice
+
+<Answer question="Which component should own a filter used by a search field and a list?">Their nearest common parent should own the filter and pass it to both.</Answer>
+<Answer question="How can you reset the edit form when the selected record changes?">Key the form subtree by record ID so React mounts distinct state for each record.</Answer>
+<Answer question="The click starts on an icon inside a button. Which event property is the button?">`currentTarget` is the element on which the button handler runs.</Answer>

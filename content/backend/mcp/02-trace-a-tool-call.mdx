@@ -1,0 +1,92 @@
+---
+title: Trace a tool call
+domain: backend
+topic: mcp
+order: 2
+level: beginner
+tags: [json-rpc, tools, lifecycle, approval, errors]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: MCP versioning and compatibility
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  - title: MCP tools and error handling
+    url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  - title: MCP lifecycle in revision 2025-11-25
+    url: https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle
+related: [backend/mcp/01-how-mcp-works]
+---
+
+## TL;DR
+
+The host decides whether a proposed call can proceed. If it proceeds, the MCP client sends `tools/call`, and the server returns a result or an error.
+
+## Why it matters
+
+When a tool fails, first locate the boundary that stopped it. A host may withhold the request, the server may reject the RPC, or the tool may report an execution error.
+
+## Core concepts
+
+1. The client can fetch the tool list with `tools/list`. The host makes relevant tool definitions available to its model.
+2. The model proposes a name and arguments. The host applies its policy, which can require user confirmation.
+3. The client sends the approved request. The server validates the call and returns a response with the same request ID.
+
+## Diagram
+
+<ProtocolTrace />
+
+## Code example
+
+Run this local Node.js example to create the same request shape used in the simulator. It prints the wire message for `stdio` and uses a fictional `issue_lookup` tool.
+
+```js
+const request = {
+  jsonrpc: '2.0',
+  id: 7,
+  method: 'tools/call',
+  params: {
+    name: 'issue_lookup',
+    arguments: { id: 'BS-17' },
+    _meta: {
+      'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+      'io.modelcontextprotocol/clientInfo': { name: 'brainstack', version: '1.0.0' },
+      'io.modelcontextprotocol/clientCapabilities': {},
+    },
+  },
+};
+process.stdout.write(`${JSON.stringify(request)}\n`);
+```
+
+## Common mistakes
+
+- Treating discovery as approval. `tools/list` describes what the server exposes. The host decides whether to send a specific call.
+- Checking only for a top-level JSON-RPC error. An application-level failure can arrive in `result` with `isError: true`.
+- Sending `initialize` to a modern-only server. A `2026-07-28` request specifies its revision in `params._meta`. A `2025-11-25` connection starts with `initialize`.
+
+## Cheat sheet
+
+<CompareTable
+  label="Interpreting tool outcomes"
+  headings={['Outcome', 'Wire behavior', 'Where to look']}
+  rows={[
+    ['Host blocks the call', 'The client sends no request', 'Host approval policy'],
+    ['Server rejects the RPC', 'Top-level JSON-RPC error', 'Method, version, and request shape'],
+    ['Tool reports a failure', 'A result with isError: true', 'Tool output and application conditions'],
+    ['Tool succeeds', 'A result carrying tool output', 'Match the response ID to the request'],
+  ]}
+/>
+
+## Practice
+
+<Answer question="A tool appears in tools/list, but the user denies the call. What reaches the server?">
+  The denial occurs in the host. The client sends no tools/call request.
+</Answer>
+
+<Answer question="How can the client match replies when several calls are in flight?">
+  Match each JSON-RPC response ID to its request ID.
+</Answer>
+
+<Answer question="How does a modern client find server capabilities before making a tool request?">
+  It can call server/discover. The server implements that RPC, and the client can also send a self-contained request directly.
+</Answer>

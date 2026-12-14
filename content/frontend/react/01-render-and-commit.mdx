@@ -1,0 +1,94 @@
+---
+title: Render and commit
+domain: frontend
+topic: react
+order: 1
+level: beginner
+tags: [rendering, dom, events, reconciliation]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: React Learn · Render and Commit
+    url: https://react.dev/learn/render-and-commit
+  - title: React Learn · Keeping Components Pure
+    url: https://react.dev/learn/keeping-components-pure
+related: [frontend/react/02-state-and-update-queues, frontend/react/03-effects-and-cleanup]
+---
+
+## TL;DR
+
+React calls components to calculate the next UI. During commit, React applies the DOM changes that the calculation requires. The browser paints the result.
+
+## Why it matters
+
+A component can run again while its DOM stays the same. Knowing which phase you are observing helps you debug repeated logs, visible changes, and unexpected side effects.
+
+## Core concepts
+
+Mounting the root or updating state can trigger a render. The component reads its inputs and returns JSX. React can then reconcile that result with the previous output.
+
+## Diagram
+
+<FlowDiagram
+  label="React from update to screen"
+  steps={[
+    { label: 'Trigger', detail: 'Mount or queue an update' },
+    { label: 'Render', detail: 'Calculate JSX from inputs' },
+    { label: 'Commit', detail: 'Apply required DOM changes' },
+    { label: 'Paint', detail: 'Browser draws the result' },
+  ]}
+  caption="React owns render and commit. The browser owns paint. Rendering can leave the existing DOM intact."
+/>
+
+<RenderDemo />
+
+## Code example
+
+Place this component in a React app. The click requests another render with a new count. The returned button text changes when React commits that output.
+
+```jsx
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(n => n + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+```
+
+## Common mistakes
+
+- Mutating props or starting subscriptions during render. Keep render pure so React can safely call the component again.
+- Counting render logs as DOM mutations. Those logs record component execution.
+- Assuming one component invocation per update. Development Strict Mode can call render functions extra times to expose impure code.
+
+## Cheat sheet
+
+<CompareTable
+  label="Three kinds of work"
+  headings={['Phase', 'Owner', 'What to inspect']}
+  rows={[
+    ['Render', 'React', 'Inputs, returned JSX, and unnecessary calculations'],
+    ['Commit', 'React', 'DOM mutations and changed element attributes'],
+    ['Paint', 'Browser', 'Visible pixels and browser rendering cost'],
+  ]}
+/>
+
+## Practice
+
+<Answer question="A component runs again, but its button text and attributes stay identical. What can React reuse?">
+  React can keep the existing DOM for that button.
+</Answer>
+
+<Answer question="Where should a click-triggered operation run?">
+  Put the operation in the event handler. Keep the component body focused on calculating the UI.
+</Answer>
+
+<Answer question="Which phase turns the updated DOM into visible pixels?">
+  The browser paints the result after React applies the required DOM changes.
+</Answer>

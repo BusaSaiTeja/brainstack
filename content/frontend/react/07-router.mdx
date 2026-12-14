@@ -1,0 +1,114 @@
+---
+title: React Router Guide
+domain: frontend
+topic: react
+order: 7
+level: intermediate
+tags: [routing, outlet, url, loaders, actions, redirects]
+status: published
+updated: 2026-12-14
+origin: mixed
+notionId: 3fa030b9-3c71-81a6-9b98-fd5acbc5a97a
+sources:
+  - title: React Router Guide · Notion
+    url: https://app.notion.com/p/3fa030b93c7181a69b98fd5acbc5a97a
+  - title: React Router · Modes
+    url: https://reactrouter.com/start/modes
+related: [frontend/react/04-react-study-map, frontend/react/09-forms-and-validation, frontend/react-architecture/01-production-architecture]
+---
+
+## TL;DR
+
+React Router matches the URL to a branch of routes and renders the matching layouts and page. Links change location. Nested routes, URL parameters, and data APIs each solve a different part of navigation.
+
+## Why it matters
+
+An address should reconstruct a view after refresh and support browser history. Choosing which state belongs in the URL makes views shareable and keeps Back and Forward meaningful.
+
+## Core concepts
+
+### Route branches and layout position
+
+`BrowserRouter` connects React Router to browser history. `Routes` chooses a matching branch. Each `Route` contributes a path or layout to that branch. A parent renders `Outlet` at the point where the matching child belongs.
+
+An index route renders when the parent’s path matches exactly. A pathless layout can wrap multiple screens without adding a URL segment. A `*` route catches an unmatched suffix. Static segments are more specific than dynamic segments, so a path such as `projects/new` can coexist with `projects/:id`.
+
+### Links, history, and redirects
+
+Use `Link` for internal navigation. Use `NavLink` when the interface also needs active-state styling. `useNavigate` is useful after an operation such as saving a record. A push creates a history entry. A replace substitutes for the current entry, which is useful when going Back should skip an intermediate redirect.
+
+### Route coordinates
+
+- `useParams()` reads dynamic values from the matched route, such as `:id`. Validate the incoming string before using it.
+- `useSearchParams()` reads and updates query values. Filters and pagination can live there when they should survive refresh or be shareable.
+- `useLocation()` gives the current location, including the path, search string, hash, and optional navigation state. A URL that must work from a copied link should include its required data in the path or query.
+
+### Declarative and data routing
+
+Declarative mode maps matching URLs to components. Data mode adds route loaders for reads, actions for writes, and route-level error handling. A data router needs its own route configuration and provider. A loader is a useful place to return a redirect or a route-level error before the component uses the result.
+
+## Diagram
+
+<FlowDiagram label="How a URL becomes a page" steps={[
+  { label: 'Location', detail: '/projects/42?tab=activity' },
+  { label: 'Match', detail: 'Projects layout → :id' },
+  { label: 'Compose', detail: 'Project renders in the parent Outlet' },
+  { label: 'Read URL', detail: 'id is 42, tab is activity' },
+]} caption="A hard refresh also needs the host to serve the application entry for that URL." />
+
+<DecisionDemo title="Choose what happens to browser history" options={[
+  { label: 'Push to details', outcome: 'Back returns to the list because opening details added a history entry.', steps: [{ label: 'Current', detail: '/projects' }, { label: 'Push', detail: '/projects/42' }, { label: 'Back', detail: '/projects' }] },
+  { label: 'Replace a redirect', outcome: 'Back skips the intermediate login URL because the redirect replaced it.', steps: [{ label: 'Current', detail: '/login after the list' }, { label: 'Replace', detail: '/projects/42 takes the slot' }, { label: 'Back', detail: '/projects' }] },
+]} />
+
+## Code example
+
+Run this component inside `BrowserRouter`. The layout remains in place when the matching child changes.
+
+```tsx
+import { Link, Outlet, Route, Routes, useParams } from 'react-router';
+
+function ProjectsLayout() {
+  return <><nav><Link to="/projects">All projects</Link></nav><Outlet /></>;
+}
+
+function Project() {
+  const { id } = useParams();
+  return <h1>Project {id}</h1>;
+}
+
+export function AppRoutes() {
+  return <Routes>
+    <Route path="projects" element={<ProjectsLayout />}>
+      <Route index element={<Link to="42">Open project 42</Link>} />
+      <Route path=":id" element={<Project />} />
+    </Route>
+    <Route path="*" element={<h1>Page not found</h1>} />
+  </Routes>;
+}
+```
+
+## Common mistakes
+
+- Defining a nested route and forgetting the parent `Outlet`.
+- Passing a clicked record only in navigation state when the page must also open from a copied URL.
+- Adding a loader to a declarative route and expecting data mode behavior.
+- Testing clicks while leaving hard refresh and deployment fallback unchecked.
+
+## Cheat sheet
+
+<CompareTable label="React Router choices" headings={['Need', 'Use']}
+  rows={[
+    ['Active navigation styling', 'NavLink'],
+    ['Data from a URL segment', 'useParams'],
+    ['Shareable filters', 'useSearchParams'],
+    ['A page inside its parent layout', 'Outlet'],
+    ['A default page at the parent URL', 'Index route'],
+    ['Route-owned reads, writes, and errors', 'Data router'],
+  ]} />
+
+## Practice
+
+<Answer question="Where does a nested route render when the parent has no Outlet?">The matched child has no insertion point in that parent’s UI.</Answer>
+<Answer question="Which URL coordinate should carry a shareable filter?">Use the query string when the filter refines a resource without changing its identity.</Answer>
+<Answer question="A detail URL works after a click and fails after reload. What should you check first?">Check the hosting fallback for deep URLs and that the router’s base matches the deployment path.</Answer>

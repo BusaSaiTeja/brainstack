@@ -1,0 +1,96 @@
+---
+title: React TypeScript Guide
+domain: frontend
+topic: react
+order: 8
+level: intermediate
+tags: [typescript, props, discriminated-unions, event-types, generics]
+status: published
+updated: 2026-12-14
+origin: notion
+notionId: 3fb030b9-3c71-816d-a1d7-ddbbfb2829ba
+sources:
+  - title: React TypeScript Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c71816da1d7ddbbfb2829ba
+related: [frontend/react/05-core-and-component-composition, frontend/react/06-hooks, frontend/react/09-forms-and-validation]
+---
+
+## TL;DR
+
+Type the inputs, events, and state transitions your component actually supports. Discriminated unions let the compiler narrow each branch while preventing combinations that cannot occur.
+
+## Why it matters
+
+A useful prop type describes a contract. It can prevent a navigation control with no destination or a loaded state with no data before the browser renders the screen.
+
+## Core concepts
+
+### Props and mutually exclusive variants
+
+Start with the properties the caller must provide. When one prop changes which other props are valid, give each variant its own type and a shared discriminant such as `kind`. Use `never` when an alternate property should be forbidden in a branch.
+
+### Children and elements
+
+`ReactNode` covers values React can render, including text and collections. Use it for content a component can display as-is. `ReactElement` is appropriate if the contract requires one React element. Avoid narrowing simple container children just to use an element type.
+
+### Events
+
+Inline event handlers often inherit their types from the JSX element. For a named handler use the specific event type and element, such as `ChangeEvent<HTMLInputElement>`. Read `event.currentTarget.value` when you want the value on the element that owns the handler.
+
+### Generic state and refs
+
+TypeScript can infer `useState(0)` as a number. Supply a generic when the initial value is narrower than the full intent, such as nullable selected data or a union of asynchronous states. A DOM ref such as `useRef<HTMLInputElement>(null)` must account for the element being unavailable before mount or after removal.
+
+### Compile-time and runtime boundaries
+
+Type annotations are checked before the browser runs the resulting JavaScript. JSON from a server does not acquire the guarantees of a TypeScript interface through a cast. Parse and validate external data before passing it to the typed UI.
+
+## Diagram
+
+<FlowDiagram label="TypeScript input to React output" steps={[
+  { label: 'Typed props', detail: 'Caller supplies a variant and its required fields' },
+  { label: 'Narrow', detail: 'TypeScript checks each kind branch' },
+  { label: 'Emit JS', detail: 'Type annotations disappear' },
+  { label: 'Render', detail: 'React evaluates JavaScript props' },
+]} caption="Runtime validation belongs where untrusted inputs enter the application." />
+
+## Code example
+
+This adapts the Notion guide’s mutually exclusive button props. Call one branch with `kind="link"` and a destination. Call the other with `kind="button"` and a handler.
+
+```tsx
+import type { ReactNode } from 'react';
+
+type ActionProps = { children: ReactNode } & (
+  | { kind: 'link'; href: string; onClick?: never }
+  | { kind: 'button'; onClick: () => void; href?: never }
+);
+
+export function Action(props: ActionProps) {
+  if (props.kind === 'link') return <a href={props.href}>{props.children}</a>;
+  return <button type="button" onClick={props.onClick}>{props.children}</button>;
+}
+```
+
+## Common mistakes
+
+- Making every prop optional and allowing a broken combination through type checking.
+- Reading `ref.current` before checking whether the element exists.
+- Using `as User` on unknown JSON and skipping runtime validation.
+
+## Cheat sheet
+
+<CompareTable label="React type selection" headings={['Shape', 'Type or pattern']}
+  rows={[
+    ['Any content React can render', 'ReactNode'],
+    ['A named input change handler', 'ChangeEvent<HTMLInputElement>'],
+    ['A DOM node that may be absent', 'useRef<HTMLInputElement>(null)'],
+    ['Exclusive state or prop variants', 'Discriminated union'],
+    ['An external API payload', 'Runtime parser, then inferred or declared type'],
+  ]} />
+
+## Practice
+
+<Answer question="How do you represent idle, loading, loaded, and error without unrelated optional fields?">Define four alternatives with a shared status discriminant. Only the loaded case carries data, and only the error case carries an error.</Answer>
+<Answer question="What should a simple layout component accept as children?">Use ReactNode so it can display text, elements, fragments, lists, and other renderable values.</Answer>
+<Answer question="Does a typed response interface verify the JSON received from the server?">Validate the JSON at runtime before treating it as that type.</Answer>

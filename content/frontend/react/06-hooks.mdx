@@ -1,0 +1,103 @@
+---
+title: React Hooks Guide
+domain: frontend
+topic: react
+order: 6
+level: intermediate
+tags: [hooks, fiber, refs, effects, memoization, context]
+status: published
+updated: 2026-12-14
+origin: notion
+notionId: 3fa030b9-3c71-811c-83bb-ff8001fccbd0
+sources:
+  - title: React Hooks Guide · Notion
+    url: https://app.notion.com/p/3fa030b93c71811c83bbff8001fccbd0
+related: [frontend/react/02-state-and-update-queues, frontend/react/03-effects-and-cleanup, frontend/react/05-core-and-component-composition, frontend/react-architecture/03-advanced-roadmap]
+---
+
+## TL;DR
+
+Hooks let a component use React features such as state, refs, and context. For ordinary Hooks, React depends on stable call order across renders. Pick the Hook based on the owner of the value or the work.
+
+## Why it matters
+
+The Hook you choose controls when React renders, what survives a render, and when outside work starts or stops. Those decisions matter more than memorising the syntax.
+
+## Core concepts
+
+### How React associates Hook calls with state
+
+The Notion guide illustrates Hook records on a component’s Fiber. React associates ordinary Hook calls with their position in the sequence. If a condition skips an earlier call, later calls can land in the wrong slot. Treat the Fiber representation as an implementation detail, and follow the top-level call rule in application code.
+
+### State and mutable storage
+
+Use `useState` for a value that changes the output. Use a functional updater for changes based on pending state. `useReducer` can make a set of related transitions easier to inspect when the next value depends on an action type.
+
+Use `useRef` for a DOM element or stored value that survives renders without scheduling one. Update it in handlers or Effects. Keep information the reader must see in rendered state.
+
+### Effects and external subscriptions
+
+`useEffect` runs setup after commit. Its cleanup reverses setup for the old dependencies and runs again when the component unmounts. `useLayoutEffect` can measure layout before the browser paints. Because it can block paint, reserve it for work that genuinely needs that timing.
+
+`useSyncExternalStore` reads an external snapshot and subscribes to changes. A custom Hook can wrap a subscription, but every call has its own Hook state unless the implementation deliberately reads a shared store or context.
+
+### Context and memoization
+
+`useContext` reads the nearest provider. A changed provider value can update its consumers. Split values by responsibility when they change independently. `useMemo` caches a calculated value, and `useCallback` caches function identity. Use them for measured cost or a dependency that genuinely needs stable identity.
+
+### Hooks with narrower roles
+
+- `useId` associates generated IDs with labels and descriptions. List keys should come from the records.
+- `useImperativeHandle` defines what a component exposes through a ref. Keep the surface small, such as `focus()`.
+- `useTransition` and `useDeferredValue` help keep urgent interactions responsive. The advanced guide covers when to use each.
+
+## Diagram
+
+<FlowDiagram label="Hook records across renders" steps={[
+  { label: 'Render A', detail: 'useState → useRef → useEffect' },
+  { label: 'Update', detail: 'A state setter requests a render' },
+  { label: 'Render B', detail: 'Read the same Hook positions' },
+]} caption="Place ordinary Hook calls before any early return so the sequence stays consistent." />
+
+## Code example
+
+Adapted from the Notion guide’s counter. The updater receives the pending count. The ref gives the handler access to an element without storing it in state.
+
+```tsx
+import { useRef, useState } from 'react';
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  const increment = useRef<HTMLButtonElement>(null);
+
+  return <>
+    <button ref={increment} onClick={() => setCount(previous => previous + 1)}>Count: {count}</button>
+    <button onClick={() => increment.current?.focus()}>Focus counter</button>
+  </>;
+}
+```
+
+## Common mistakes
+
+- Calling an ordinary Hook inside a conditional branch, loop, or event handler.
+- Displaying `ref.current` and expecting a mutation to refresh the UI.
+- Adding `useEffect` to calculate something already available during render.
+- Assuming memoization is necessary for every object and callback.
+
+## Cheat sheet
+
+<CompareTable label="Choose a React Hook" headings={['Need', 'Hook']}
+  rows={[
+    ['A value that changes what is rendered', 'useState or useReducer'],
+    ['Persist a DOM reference or mutable handle', 'useRef'],
+    ['Synchronize with an outside system', 'useEffect'],
+    ['Read an external snapshot with a subscription', 'useSyncExternalStore'],
+    ['Share an ambient value with descendants', 'useContext'],
+    ['Cache a value or callback identity', 'useMemo or useCallback'],
+  ]} />
+
+## Practice
+
+<Answer question="Why does placing useRef after a conditional return cause problems?">Some renders would skip the slot. React relies on the ordinary Hook calls occurring in the same sequence.</Answer>
+<Answer question="What should own the ID returned by setInterval?">A ref can hold it if handlers need it. An Effect can also keep the ID inside its setup and clear it in cleanup.</Answer>
+<Answer question="Do two components that call the same custom Hook automatically share state?">Each call has independent Hook state. They share a value only if the Hook reads shared state.</Answer>

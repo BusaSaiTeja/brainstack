@@ -1,0 +1,102 @@
+---
+title: React Data Fetching & State Stores Guide
+domain: frontend
+topic: react
+order: 10
+level: intermediate
+tags: [fetch, axios, tanstack-query, zustand, caching, mutations]
+status: published
+updated: 2026-12-14
+origin: mixed
+notionId: 3fb030b9-3c71-81f7-8cb0-c836d21fa32a
+sources:
+  - title: React Data Fetching & State Stores Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c7181f78cb0c836d21fa32a
+  - title: TanStack Query · Optimistic Updates
+    url: https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates
+related: [frontend/react/03-effects-and-cleanup, frontend/react/09-forms-and-validation, frontend/react-architecture/01-production-architecture]
+---
+
+## TL;DR
+
+The server owns remote records. A query cache manages the client’s copy, freshness, and refetching. Keep client-only preferences and transient UI choices in the smallest scope that needs them.
+
+## Why it matters
+
+If a list can be refetched, edited, and shown on several screens, copying it into multiple stores makes reconciliation harder. One cache owner gives loading, stale results, errors, and updates a common lifecycle.
+
+## Core concepts
+
+### Transport and cancellation
+
+`fetch()` resolves with a `Response` for ordinary HTTP error statuses. Check `response.ok` before parsing the success payload. An `AbortController` can cancel an in-flight request when the caller no longer needs it. Also guard against late responses when an older request can finish after a newer one.
+
+For streaming responses, consume the readable body and handle chunks without assuming every chunk contains a complete application message. Credential, CORS, and HTTP cache settings belong at the transport boundary. UI loading state and query freshness are separate concerns.
+
+An Axios instance can share a base URL, timeouts, and request configuration. Use interceptors for common transport concerns. Keep page-specific success or failure behavior in the feature that owns the operation.
+
+### Query identity and freshness
+
+A query key identifies what the server returns. Include parameters that change that result, such as team, page, sort, or filter. A mutation can invalidate the affected key so the cache refetches authoritative data. Prefix invalidation is useful when one write affects several filtered lists.
+
+Freshness controls when a cached response can be reused without a refetch. Cache retention controls how long inactive data remains available. A view can show previous data while a background refresh is underway.
+
+### Optimistic mutations
+
+When the operation can safely look immediate, cancel conflicting refetches, capture the previous state, and apply a temporary change. On failure, roll back or show the failed item with a retry. Reconcile with the server after the mutation settles. The UI needs a plan for overlapping edits to the same entity.
+
+### Client state and persistence
+
+Zustand can manage client choices shared across screens. Subscribe to the smallest useful slice instead of reading the full store. A selector that creates a new object can change identity on every call. Use a stable selector or an appropriate equality strategy.
+
+Persist only values that should survive a reload, such as a theme preference. Give the store a migration strategy if the shape changes. In the guide’s login flow, the server remains responsible for session authority. A local UI flag can help render the screen but cannot authorize a protected request.
+
+## Diagram
+
+<FlowDiagram label="Server record ownership" steps={[
+  { label: 'React screen', detail: 'Reads a query result and pending state' },
+  { label: 'Query cache', detail: 'Stores and invalidates keyed results' },
+  { label: 'Transport', detail: 'Sends request and checks response' },
+  { label: 'Server', detail: 'Owns the record and write outcome' },
+]} caption="Store temporary UI choices separately from the cached server response." />
+
+<DecisionDemo title="Follow an optimistic edit" options={[
+  { label: 'Server accepts', outcome: 'The temporary result is reconciled with the authoritative response.', steps: [{ label: 'Snapshot', detail: 'Save the previous item' }, { label: 'Update', detail: 'Show the tentative label' }, { label: 'Confirm', detail: 'Keep server-accepted data' }] },
+  { label: 'Server rejects', outcome: 'Restore the previous data or show an actionable failed state.', steps: [{ label: 'Snapshot', detail: 'Save the previous item' }, { label: 'Update', detail: 'Show the tentative label' }, { label: 'Recover', detail: 'Rollback and explain failure' }] },
+]} />
+
+## Code example
+
+This transport function adapts the guide’s native fetch example. Pass it an endpoint and a signal from the caller, then validate the returned JSON against the expected payload.
+
+```ts
+export async function readJson(url: string, signal?: AbortSignal): Promise<unknown> {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  return response.json();
+}
+```
+
+## Common mistakes
+
+- Treating an HTTP error response as successful JSON.
+- Leaving request parameters out of the query key.
+- Updating an optimistic value without retaining enough information to recover.
+- Persisting every store field regardless of sensitivity or ownership.
+
+## Cheat sheet
+
+<CompareTable label="Data ownership" headings={['Value', 'Owner']}
+  rows={[
+    ['Remote list, details, and freshness', 'Query cache backed by the server'],
+    ['Open modal inside one screen', 'Component state'],
+    ['Theme shared across screens', 'Shared client store when needed'],
+    ['Shareable page and filter', 'URL'],
+    ['Authorization', 'Server'],
+  ]} />
+
+## Practice
+
+<Answer question="What belongs in a query key for a team’s filtered orders?">Include the team identity and each filter, sort, or page value that changes the server response.</Answer>
+<Answer question="An optimistic rename fails after the old label was replaced. What makes recovery possible?">A previous snapshot or a way to rebuild authoritative data lets the UI roll back or reconcile.</Answer>
+<Answer question="A background query refresh starts while data is already visible. What can the screen show?">Keep the existing data visible and indicate refresh activity separately when it is meaningful.</Answer>

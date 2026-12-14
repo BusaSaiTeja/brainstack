@@ -1,0 +1,68 @@
+---
+title: React study map
+domain: frontend
+topic: react
+order: 4
+level: beginner
+tags: [curriculum, roadmap, practice]
+status: published
+updated: 2026-12-14
+origin: notion
+notionId: 3fa030b9-3c71-816b-b317-d04026d6bc06
+sources:
+  - title: React · Notion
+    url: https://app.notion.com/p/3fa030b93c71816bb317d04026d6bc06
+related: [frontend/react/05-core-and-component-composition, frontend/react/06-hooks, frontend/react/07-router, frontend/react/08-typescript, frontend/react/09-forms-and-validation, frontend/react/10-data-fetching-and-stores, frontend/react/11-ui-patterns-and-portals, frontend/react-architecture/01-production-architecture, frontend/react-architecture/02-react-and-flutter, frontend/react-architecture/03-advanced-roadmap]
+---
+
+## TL;DR
+
+Start with React’s rendering and component model. Then build a screen with routing, forms, server data, and reusable UI. Use the architecture guides to take that screen into production.
+
+## Why it matters
+
+The source collection spans React internals, common library APIs, and production patterns. You can study them in the order you would build an application, or open the guide that matches your current problem.
+
+## Core concepts
+
+### Build the screen
+
+Start with the **Core Guide** and **Hooks Guide**. Learn where React stores state, how keys preserve identity, and when a component needs an Effect. Use the **TypeScript Guide** to make prop contracts and UI states explicit.
+
+### Connect the screen
+
+Add URL state with the **Router Guide**. Use the **Forms & Validation Guide** to move values from the browser to a validated payload. Read **Data Fetching & State Stores** to decide what belongs in a query cache or a client store. Use **UI Patterns & Portals** for dialogs, loading states, and reusable components.
+
+### Prepare it for production
+
+Use **Production Architecture** for boundaries, performance, and testing. Read **React vs Flutter** when transferring an architectural pattern between platforms. Use the **Advanced Roadmap** for React Actions, scheduling, virtualization, and headless components.
+
+## Diagram
+
+<FlowDiagram label="React study path" steps={[
+  { label: 'Core', detail: 'Render, state, identity, and types' },
+  { label: 'Application', detail: 'Routes, forms, server data, and overlays' },
+  { label: 'Production', detail: 'Boundaries, tests, profiling, and delivery' },
+  { label: 'Advanced', detail: 'Port the design or extend it' },
+]} caption="The Related lessons section opens the ten guides from the React collection here in Brainstack." />
+
+## Common mistakes
+
+- Starting with a state library before deciding who owns the data.
+- Treating a library API as an architectural principle. Trace the state and control flow first.
+
+## Cheat sheet
+
+<CompareTable label="Choose a guide by the problem" headings={['Problem', 'Guide']}
+  rows={[
+    ['Why did this component update?', 'Core or Hooks'],
+    ['Where should this type or URL parameter live?', 'TypeScript or Router'],
+    ['How do I validate and save the record?', 'Forms and Data Fetching'],
+    ['How do I build and verify the release?', 'UI Patterns and Production Architecture'],
+  ]} />
+
+## Practice
+
+<Answer question="What would you read before moving a server response to Zustand?">Read Data Fetching & State Stores and identify whether the query cache already owns it.</Answer>
+<Answer question="Where should you start if an item loses its local state after reordering?">Start with the Core Guide and inspect the list keys and component identity.</Answer>
+<Answer question="Where should you look if a dialog renders below another layer?">Start with UI Patterns & Portals. Check the stacking context and distinguish DOM placement from focus management.</Answer>

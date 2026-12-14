@@ -1,6 +1,6 @@
 # Brainstack engineering wiki
 
-Brainstack is a personal learning site with a blank React entry point. The wiki links the current source, development commands, and learning content conventions.
+Brainstack is a learning site with MDX lessons, diagrams, and interactive examples. The wiki links the source, development commands, and content conventions.
 
 - [Architecture](architecture.md)
 - [Build and hosting](deployment.md)

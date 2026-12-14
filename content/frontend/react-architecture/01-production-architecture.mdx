@@ -1,0 +1,107 @@
+---
+title: React Production Architecture Guide
+domain: frontend
+topic: react-architecture
+order: 1
+level: advanced
+tags: [feature-first, vite, boundaries, testing, profiling, caching]
+status: published
+updated: 2026-12-14
+origin: mixed
+notionId: 3fb030b9-3c71-813c-9470-fc5b9486eddb
+sources:
+  - title: React Production Architecture Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c71813c9470fc5b9486eddb
+  - title: React · Catching rendering errors with an error boundary
+    url: https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary
+  - title: MDN · Secure cookie configuration
+    url: https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies
+related: [frontend/react/04-react-study-map, frontend/react/07-router, frontend/react/10-data-fetching-and-stores, frontend/react-architecture/03-advanced-roadmap]
+---
+
+## TL;DR
+
+Organize related feature code around ownership and dependencies. Keep configuration public in the browser, isolate failures near the affected section, and use measurements and tests to decide what to optimise.
+
+## Why it matters
+
+Production problems often span a route, a request, and a deployment asset. Clear boundaries make it easier to locate a failure, preserve unaffected UI, and verify a fix.
+
+## Core concepts
+
+### Directory ownership
+
+Layer-first folders group files by role, such as components, hooks, and services. Feature-first folders group the files that change together around a user-facing capability. Feature-Sliced Design adds a stricter layer and import model. The choice depends on ownership and dependency pressure, so a page-count threshold alone is a poor reason to migrate.
+
+Keep shared primitives independent of features. Expose a feature through a small public surface. Use an explicit composition layer when a screen brings multiple features together.
+
+### Runtime settings and session authority
+
+Vite can embed public configuration in client assets. Put credentials on the server and type the browser configuration separately. A browser session can use a server-issued Secure, HttpOnly cookie. HttpOnly restricts JavaScript from reading that cookie. Configure cross-site request protections for the server’s authentication design. The server still decides what a session is allowed to do.
+
+### Failure boundaries belong near the failure
+
+Use an error boundary for rendering failures in a descendant. An event handler should handle its own operation errors, and an asynchronous query should expose its own retry affordance. Report unexpected failures through telemetry without logging sensitive values. Choose boundaries around routes or independently recoverable panels so one broken section does not erase unrelated state.
+
+### Loading, splitting, and profiling
+
+`lazy()` splits a component into a separately loaded module. `Suspense` provides the waiting view for the lazy component. Render failure and loading each need their own recovery. Profile a real interaction in React DevTools, identify the expensive commits, and measure again after the smallest relevant change.
+
+### Test and release boundaries
+
+Use pure tests for transformations and behavior-focused browser or component tests for accessible interactions. Stub external requests at the network boundary when exercising loading, error, empty, and success states. Cover the main journeys with deployed smoke tests when the host matters.
+
+Static hosts can cache content-hashed assets for a long time. Revalidate the HTML entry and make direct SPA routes serve the entry. Keep deployment and cache policy coordinated so old HTML does not reference assets removed too early.
+
+## Diagram
+
+<FlowDiagram label="From feature to production" steps={[
+  { label: 'Feature', detail: 'Own state and present a public entry' },
+  { label: 'Route', detail: 'Compose features and isolate failures' },
+  { label: 'Build', detail: 'Produce the HTML entry and hashed chunks' },
+  { label: 'Host', detail: 'Serve assets and support direct paths' },
+]} caption="A route can isolate rendering errors while the host still owns URL fallback and caching." />
+
+<DecisionDemo title="Choose where to handle a failure" options={[
+  { label: 'Widget crashes', outcome: 'A rendering boundary can replace the widget while the route remains usable.', steps: [{ label: 'Render', detail: 'A descendant throws' }, { label: 'Boundary', detail: 'Show a fallback' }, { label: 'Recover', detail: 'Reset or navigate away' }] },
+  { label: 'Save is rejected', outcome: 'Handle the failed operation and preserve editable values.', steps: [{ label: 'Submit', detail: 'Send the request' }, { label: 'Reject', detail: 'Read the operation error' }, { label: 'Recover', detail: 'Show correction or retry' }] },
+]} />
+
+## Code example
+
+Place a `Report` component with a default export beside this file. The module loads when its route renders, and the fallback covers the loading state.
+
+```tsx
+import { lazy, Suspense } from 'react';
+
+const Report = lazy(() => import('./Report'));
+
+export function ReportsRoute() {
+  return <Suspense fallback={<p role="status">Loading report…</p>}>
+    <Report />
+  </Suspense>;
+}
+```
+
+## Common mistakes
+
+- Putting a private API key in Vite’s browser-facing environment settings.
+- Wrapping the whole application in one boundary and losing the rest of the route after one widget fails.
+- Adding memoization based on component size before taking a trace.
+- Testing navigation from `/` without requesting a deep route directly from the host.
+
+## Cheat sheet
+
+<CompareTable label="Production boundary choices" headings={['Issue', 'Place to handle it']}
+  rows={[
+    ['Failure while rendering a panel', 'Closest useful error boundary'],
+    ['Save rejection', 'Event, mutation, or form state'],
+    ['Slow screen', 'Profiler trace, then a targeted change'],
+    ['Old entry loads obsolete chunks', 'Static hosting and cache policy'],
+  ]} />
+
+## Practice
+
+<Answer question="Why might a feature-first directory make a change easier?">The feature’s view, orchestration, and tests can live together under one owner.</Answer>
+<Answer question="How would you isolate a chart that occasionally breaks the entire report?">Add a boundary at the chart’s independently recoverable region and preserve the rest of the report.</Answer>
+<Answer question="Which requests would you test before changing SPA cache policy?">Test the HTML entry, a direct deep URL, current hashed assets, and the behavior of an already open tab after release.</Answer>

@@ -1,0 +1,104 @@
+---
+title: React UI Patterns & Portals Guide
+domain: frontend
+topic: react
+order: 11
+level: intermediate
+tags: [components, portals, dialogs, accessibility, loading, empty-state]
+status: published
+updated: 2026-12-14
+origin: mixed
+notionId: 3fb030b9-3c71-810a-90fe-db1b29381609
+sources:
+  - title: React UI Patterns & Portals Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c71810a90fedb1b29381609
+  - title: React · createPortal
+    url: https://react.dev/reference/react-dom/createPortal
+related: [frontend/react/05-core-and-component-composition, frontend/react/09-forms-and-validation, frontend/react-architecture/02-react-and-flutter]
+---
+
+## TL;DR
+
+Reusable UI components establish behavior, semantics, and a small set of intentional variants. A portal changes where an element appears in the DOM while preserving its position in React’s tree.
+
+## Why it matters
+
+An overlay can look right and still trap focus, close unexpectedly, or sit beneath a layer. Separating component design from DOM placement and keyboard behavior gives you a way to diagnose each issue.
+
+## Core concepts
+
+### Component maturity and semantics
+
+Start with one working control, extract meaningful variants as real uses emerge, and allow composition through children or slots. An actual `button` supplies focus and keyboard behavior. A custom interactive element must implement any behavior that its visual design suggests. Use ARIA to describe existing semantics or state where native markup needs additional information.
+
+### Stacking contexts and portals
+
+An ancestor can create a stacking context or clip descendants with overflow. Moving the overlay’s DOM into a dedicated container can let it escape that ancestor. React context and event propagation still follow the React parent. A click on a portaled child can therefore reach a React handler above it even when the DOM trees are separate.
+
+Avoid querying `document` while rendering on the server. A browser-mounted container or an intentional client boundary can supply the portal target at the right time.
+
+### Dialogs, popovers, and focus
+
+A modal blocks interaction outside its boundaries while open. Give it an accessible name, place focus inside, provide a way to dismiss it, and restore focus to the trigger or the logical next target. A native modal `dialog` uses the top layer and supplies important keyboard behavior. A positioning library solves placement for anchored overlays. Choose modal behavior independently from positioning.
+
+### Loading, empty, and partial states
+
+A skeleton reserves approximately the space occupied by the final content. Make decorative shimmer respect reduced motion. Distinguish a first-use empty state from a filter that returns no results. Preserve successful content when a separate panel fails or refreshes, and put recovery near the affected content.
+
+## Diagram
+
+<FlowDiagram label="Portal ownership and placement" steps={[
+  { label: 'React parent', detail: 'Owns the dialog state and context' },
+  { label: 'createPortal', detail: 'Targets an overlay container' },
+  { label: 'DOM overlay', detail: 'Placed outside the clipped parent' },
+]} caption="The DOM placement changes. React event propagation still follows the React tree." />
+
+<DecisionDemo title="Pick the right overlay behavior" options={[
+  { label: 'Confirm deletion', outcome: 'Use modal semantics and a clear cancel action to protect the operation.', steps: [{ label: 'Open', detail: 'Move focus into the named dialog' }, { label: 'Decide', detail: 'Confirm or cancel' }, { label: 'Close', detail: 'Restore focus to a relevant control' }] },
+  { label: 'Show row actions', outcome: 'Use an anchored control with keyboard behavior appropriate to its items.', steps: [{ label: 'Trigger', detail: 'Open next to the row action button' }, { label: 'Place', detail: 'Adjust when the viewport edge is near' }, { label: 'Dismiss', detail: 'Close and return to the trigger' }] },
+]} />
+
+## Code example
+
+This native dialog version adapts an alternative in the Notion guide. `showModal()` opens it in the top layer. The dialog form closes it through the browser’s built-in behavior.
+
+```tsx
+import { useId, useRef } from 'react';
+
+export function HelpDialog() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useId();
+
+  return <>
+    <button onClick={() => dialog.current?.showModal()}>Open help</button>
+    <dialog ref={dialog} aria-labelledby={title}>
+      <h2 id={title}>Keyboard help</h2>
+      <p>Use Tab to move between controls.</p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </>;
+}
+```
+
+## Common mistakes
+
+- Giving a `div` a click handler and treating it like a complete button.
+- Using a higher `z-index` inside an ancestor that still clips the overlay.
+- Moving an overlay into a portal and overlooking focus and dismissal.
+- Swapping a small spinner for a large layout and causing a visible jump.
+
+## Cheat sheet
+
+<CompareTable label="UI problems and mechanisms" headings={['Problem', 'Mechanism']}
+  rows={[
+    ['Overlay is clipped by an ancestor', 'Portal or appropriate top-layer primitive'],
+    ['Keyboard users lose their place', 'Move and restore focus deliberately'],
+    ['Temporary visual gap while data loads', 'Sized skeleton, with reduced motion support'],
+    ['Filter found no records', 'Explain the filter result and offer a reset'],
+  ]} />
+
+## Practice
+
+<Answer question="Does moving a modal into a portal give it correct focus behavior?">DOM placement is only one part of a modal. Supply its semantics, focus behavior, and dismissal separately.</Answer>
+<Answer question="Why can a portaled button trigger a React handler on its parent?">React still propagates events through the React tree.</Answer>
+<Answer question="What makes a list skeleton reduce layout shift?">It reserves approximately the same space and row geometry as the loaded list.</Answer>

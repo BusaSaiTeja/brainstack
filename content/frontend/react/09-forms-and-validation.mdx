@@ -1,0 +1,109 @@
+---
+title: React Forms & Validation Guide
+domain: frontend
+topic: react
+order: 9
+level: intermediate
+tags: [forms, form-data, controlled-input, react-hook-form, zod, accessibility]
+status: published
+updated: 2026-12-14
+origin: notion
+notionId: 3fb030b9-3c71-812a-9290-c0388cf07aa4
+sources:
+  - title: React Forms & Validation Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c71812a9290c0388cf07aa4
+related: [frontend/react/07-router, frontend/react/08-typescript, frontend/react/10-data-fetching-and-stores]
+---
+
+## TL;DR
+
+Choose who owns field values before choosing a form library. Native forms can read values at submit time. Controlled inputs power live interactions. React Hook Form and Zod can coordinate more complex validation and submission.
+
+## Why it matters
+
+A form can fail during field parsing, schema validation, submission, or server processing. Keeping those stages separate lets you preserve input and show the right recovery message.
+
+## Core concepts
+
+### Native forms and FormData
+
+A plain `form` is a browser primitive. `new FormData(form)` collects named successful controls. Unchecked checkboxes and disabled inputs are normally absent. `get()` reads one value, `getAll()` reads repeating values, and values can be strings, files, or null when a field is missing. A router’s uppercase `Form` adds route-aware submission behavior.
+
+### Controlled and uncontrolled inputs
+
+In a controlled input, React state supplies `value` and the change handler updates it. Use it when every change drives another UI output. For submit-only values, `defaultValue` plus `FormData` can let the browser keep the current input. Avoid switching between controlled and uncontrolled modes for the same mounted field.
+
+### React Hook Form and Zod
+
+`register()` connects the field name, ref, and handlers to the form. `handleSubmit()` runs validation before calling the successful submit handler. `formState` exposes errors and submission state. Use `Controller` when a custom widget needs a controlled value and change callback.
+
+Use Zod’s `safeParse` for an explicit success or issue result. A schema can parse values, apply constraints, and perform cross-field checks. `zodResolver` maps those issues to the form’s validation model. Decide whether a numeric value is parsed by the field or the schema so empty input has one defined meaning.
+
+### Errors, defaults, and dynamic rows
+
+Link field errors with `aria-describedby` and expose invalid fields with `aria-invalid`. Preserve input after a server rejection and focus the first actionable error when appropriate. Disable duplicate submits while a request is pending and have the server validate the request again.
+
+For dynamic rows, `useFieldArray` provides operations such as append and remove. Render each row with its stable `field.id`. Use positional field names to address the current data array, and use the ID to keep the row component’s identity.
+
+## Diagram
+
+<FlowDiagram label="Form values to server" steps={[
+  { label: 'Input', detail: 'Browser or React owns the field value' },
+  { label: 'Collect', detail: 'FormData or React Hook Form' },
+  { label: 'Validate', detail: 'Parse values and display issues' },
+  { label: 'Submit', detail: 'Server checks again and saves' },
+]} caption="A client validation pass lets the request proceed. The server owns the final decision." />
+
+<DecisionDemo title="Choose a form model" options={[
+  { label: 'Submit-only filter', outcome: 'Native inputs and FormData are enough for this interaction.', steps: [{ label: 'Input', detail: 'Browser stores the text' }, { label: 'Submit', detail: 'Read named values' }, { label: 'Apply', detail: 'Update the filter' }] },
+  { label: 'Live preview', outcome: 'Control the values that drive the preview during typing.', steps: [{ label: 'Change', detail: 'Update React state' }, { label: 'Render', detail: 'Derive the preview' }, { label: 'Submit', detail: 'Validate the payload' }] },
+  { label: 'Repeating rows', outcome: 'Use an explicit form model with stable row IDs and indexed field names.', steps: [{ label: 'Append', detail: 'Create a row with an ID' }, { label: 'Validate', detail: 'Parse the array and row fields' }, { label: 'Submit', detail: 'Preserve and report row errors' }] },
+]} />
+
+## Code example
+
+Run this in React to see a submit-only field. A production save would send the validated result to the server and handle its response.
+
+```tsx
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+
+export function SearchForm() {
+  const [query, setQuery] = useState('');
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get('query');
+    setQuery(typeof value === 'string' ? value.trim() : '');
+  }
+
+  return <form onSubmit={submit}>
+    <label>Search term <input name="query" required /></label>
+    <button>Apply</button>
+    <output>{query}</output>
+  </form>;
+}
+```
+
+## Common mistakes
+
+- Forgetting the `name` attribute and then looking for a missing `FormData` entry.
+- Reading every `FormData` value as a string.
+- Using row positions as keys when users can reorder the rows.
+- Clearing the form before the server accepts the submission.
+
+## Cheat sheet
+
+<CompareTable label="Form ownership choices" headings={['Situation', 'Good starting point']}
+  rows={[
+    ['Read values at submit time', 'Native form and FormData'],
+    ['Update a preview on each edit', 'Controlled field'],
+    ['Cross-field rules or nested arrays', 'React Hook Form and a schema'],
+    ['Custom value and onChange widget', 'Controller'],
+    ['Repeating item forms', 'useFieldArray and field.id'],
+  ]} />
+
+## Practice
+
+<Answer question="Why might FormData.get('email') return null for a visible field?">Check its name, whether it belongs to the form, and whether the control is disabled.</Answer>
+<Answer question="Which value should be the React key when removing the first row from a field array?">Use the library’s stable field.id for each row. Keep the index in the field name.</Answer>
+<Answer question="The server rejects an already-used email. What does the UI do?">Keep the input, associate the server message with the email field, and let the person correct and retry it.</Answer>

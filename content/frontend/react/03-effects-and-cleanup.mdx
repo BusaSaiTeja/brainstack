@@ -1,0 +1,100 @@
+---
+title: Effects and cleanup
+domain: frontend
+topic: react
+order: 3
+level: beginner
+tags: [use-effect, subscriptions, dependencies, cleanup]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: React Learn · Synchronizing with Effects
+    url: https://react.dev/learn/synchronizing-with-effects
+  - title: React Learn · You Might Not Need an Effect
+    url: https://react.dev/learn/you-might-not-need-an-effect
+  - title: React API · useEffect
+    url: https://react.dev/reference/react/useEffect
+related: [frontend/react/01-render-and-commit, frontend/react/02-state-and-update-queues]
+---
+
+## TL;DR
+
+An Effect synchronizes a committed component with an external system. When a dependency changes, React cleans up the previous setup before running the new one.
+
+## Why it matters
+
+A browser listener or subscription can outlive the UI that created it. Cleanup keeps the active subscription aligned with the screen and prevents duplicate handlers.
+
+## Core concepts
+
+- Calculate display values during render when props and state already contain the data you need.
+- Handle work caused by a specific click or submit in that event handler.
+- Use an Effect when mounted UI must keep an external system in sync. Include the reactive values the setup reads.
+
+## Diagram
+
+<FlowDiagram
+  label="Effect lifecycle when a dependency changes"
+  steps={[
+    { label: 'Commit A', detail: 'The component displays room A' },
+    { label: 'Setup A', detail: 'Subscribe to room A' },
+    { label: 'Commit B', detail: 'roomId changes to B' },
+    { label: 'Switch', detail: 'Unsubscribe A, then subscribe B' },
+  ]}
+  caption="On unmount, React runs the cleanup for the active subscription. Development Strict Mode adds a setup and cleanup check."
+/>
+
+## Code example
+
+This component listens for a custom browser event scoped to the current room. The cleanup removes the exact handler registered during setup.
+
+```jsx
+import { useEffect } from 'react';
+
+export default function RoomListener({ roomId }) {
+  useEffect(() => {
+    const eventName = `room:${roomId}`;
+    const onMessage = event => console.log(event.detail);
+
+    window.addEventListener(eventName, onMessage);
+    return () => window.removeEventListener(eventName, onMessage);
+  }, [roomId]);
+
+  return <p>Listening in {roomId}</p>;
+}
+```
+
+Render it with `roomId="A"`. In the browser console, dispatch `new CustomEvent('room:A', { detail: 'Hello' })` through `window.dispatchEvent`.
+
+## Common mistakes
+
+- Omitting a dependency the Effect reads. It can keep using an earlier prop or state value.
+- Registering a listener without a matching removal. A later setup can add a duplicate listener.
+- Using an Effect to derive a value such as a filtered list. Calculate that list from the current inputs during render.
+
+## Cheat sheet
+
+<CompareTable
+  label="Where each kind of work belongs"
+  headings={['Need', 'Place it in']}
+  rows={[
+    ['Filter existing items before displaying them', 'Render'],
+    ['Submit an order after a button click', 'Event handler'],
+    ['Keep a browser subscription active while the component is mounted', 'Effect with cleanup'],
+  ]}
+/>
+
+## Practice
+
+<Answer question="The component switches from room A to room B. Which handler is removed first?">
+  React runs the previous cleanup and removes the handler for room A before the new setup subscribes to room B.
+</Answer>
+
+<Answer question="Should fullName be independent state if firstName and lastName are already available?">
+  Calculate fullName during render from firstName and lastName.
+</Answer>
+
+<Answer question="What issue can the extra Strict Mode setup and cleanup expose?">
+  It can expose a broken cleanup, such as a listener that remains registered when another setup runs.
+</Answer>

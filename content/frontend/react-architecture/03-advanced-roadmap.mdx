@@ -1,0 +1,110 @@
+---
+title: Advanced React Roadmap
+domain: frontend
+topic: react-architecture
+order: 3
+level: advanced
+tags: [server-components, actions, scheduling, virtualization, workers, design-systems]
+status: published
+updated: 2026-12-14
+origin: mixed
+notionId: 3fe030b9-3c71-8165-bfb8-f559d2d0805a
+sources:
+  - title: 'Advanced React Roadmap: Beyond the Standard Curriculum · Notion'
+    url: https://app.notion.com/p/3fe030b93c718165bfb8f559d2d0805a
+  - title: React · useTransition
+    url: https://react.dev/reference/react/useTransition
+related: [frontend/react/06-hooks, frontend/react/11-ui-patterns-and-portals, frontend/react-architecture/01-production-architecture]
+---
+
+## TL;DR
+
+The advanced curriculum extends the basic application through server-rendered components, action state, scheduling, performance, testing, security, and headless UI. Each tool solves a different bottleneck or ownership problem.
+
+## Why it matters
+
+More advanced React features help when the problem is specific. Diagnose whether the work is in network delivery, rendering, the number of DOM nodes, or a long JavaScript calculation before choosing a solution.
+
+## Core concepts
+
+### Server and client responsibilities
+
+In a framework that supports React Server Components, server components can use server-side data and dependencies. Client components supply interactive Hook state and browser APIs. Keep the boundary small and pass values the framework can serialize. For supported form actions, `useActionState` exposes the latest action state and pending status. `useOptimistic` can show provisional UI while the action resolves.
+
+### Scheduling and long computation
+
+Update a controlled input immediately. A downstream result can render as a transition or use a deferred value. React can interrupt and restart transition rendering to prioritise urgent updates. The callback passed to `startTransition` runs immediately, so a large synchronous calculation inside it still occupies the main thread. Move substantial CPU work to a worker or divide it into smaller work units.
+
+### Large lists and background work
+
+Virtualization renders the visible rows and some overscan rather than the entire list. A virtualizer needs measurements or estimates, stable item identity, focus behavior, and a test for scroll position. A worker handles computation away from the main thread. If you wrap worker communication with a library such as Comlink, account for message transfer and copying costs.
+
+### Testing, security, and headless components
+
+The roadmap combines component and integration tests with some end-to-end tests for high-value journeys. Mock Service Worker supports request scenarios without replacing the component’s calls. The architecture guide covers browser session authority. React text escapes by default, while rendering untrusted HTML requires an explicit sanitization boundary.
+
+A headless component provides state and behavior while the consuming UI supplies presentation. It still needs a contract for focus, keyboard interactions, accessible labels, and state transitions.
+
+## Diagram
+
+<FlowDiagram label="Keep input responsive while rendering results" steps={[
+  { label: 'Keystroke', detail: 'Input handler receives the next value' },
+  { label: 'Urgent', detail: 'Update the controlled input' },
+  { label: 'Transition', detail: 'Schedule the results update' },
+  { label: 'Commit', detail: 'Show the latest completed results' },
+]} caption="A transition changes React update priority. A worker changes where computation runs." />
+
+<DecisionDemo title="Select the performance mechanism" options={[
+  { label: 'Typing feels blocked', outcome: 'Keep input urgent and measure whether downstream rendering can be deferred.', steps: [{ label: 'Input', detail: 'Update now' }, { label: 'Results', detail: 'Mark the update as a transition' }, { label: 'Measure', detail: 'Check keystroke latency again' }] },
+  { label: 'Thousands of rows', outcome: 'Virtualize DOM rows while preserving identity, scrolling, and focus.', steps: [{ label: 'Window', detail: 'Calculate the visible range' }, { label: 'Render', detail: 'Mount visible rows and overscan' }, { label: 'Scroll', detail: 'Update the range' }] },
+  { label: 'CPU-heavy calculation', outcome: 'A worker can run the calculation off the main thread. Measure transfer overhead.', steps: [{ label: 'Send', detail: 'Pass inputs to the worker' }, { label: 'Compute', detail: 'Run outside the UI thread' }, { label: 'Return', detail: 'Render the result' }] },
+]} />
+
+## Code example
+
+The Notion example separates query input from filtered results. This version marks the results query update as non-urgent and calculates the filtered items during that render.
+
+```tsx
+import { useState, useTransition } from 'react';
+
+export function Filter({ items }: { items: string[] }) {
+  const [input, setInput] = useState('');
+  const [filter, setFilter] = useState('');
+  const [pending, startTransition] = useTransition();
+  const results = items.filter(item => item.includes(filter));
+
+  return <>
+    <label>Filter <input value={input} onChange={event => {
+      const value = event.target.value;
+      setInput(value);
+      startTransition(() => setFilter(value));
+    }} /></label>
+    {pending && <p role="status">Updating results…</p>}
+    <output>{results.length} matches</output>
+  </>;
+}
+```
+
+## Common mistakes
+
+- Marking the controlled input’s own state as a transition.
+- Putting CPU-heavy work straight inside `startTransition` and expecting a worker thread.
+- Virtualizing a list without checking keyboard access to the active item.
+- Choosing a headless library before identifying its behavior and accessibility contracts.
+
+## Cheat sheet
+
+<CompareTable label="Advanced capability choices" headings={['Need', 'Mechanism']}
+  rows={[
+    ['Keep urgent input responsive while results render', 'Transition or deferred value'],
+    ['Reduce mounted list nodes', 'Virtualization'],
+    ['Run a large calculation off the UI thread', 'Web Worker'],
+    ['Simulate server responses in an interaction test', 'Mock Service Worker'],
+    ['Share interaction behavior across visual designs', 'Headless UI component'],
+  ]} />
+
+## Practice
+
+<Answer question="Does a transition move a synchronous loop to a worker?">React marks state updates for scheduling. Move or split the calculation explicitly if it blocks the main thread.</Answer>
+<Answer question="Which would you try when your main problem is a screen full of mounted rows?">Profile and consider virtualization before changing the update priority.</Answer>
+<Answer question="What should you verify when reusing a headless combobox?">Verify focus, keyboard selection, accessible names, state changes, and behavior when the result list is empty.</Answer>
