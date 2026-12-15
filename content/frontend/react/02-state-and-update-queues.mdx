@@ -7,8 +7,10 @@ level: beginner
 tags: [use-state, events, batching, state]
 status: published
 updated: 2026-12-14
-origin: web
+origin: mixed
 sources:
+  - title: React Hooks Guide · Notion
+    url: https://app.notion.com/p/3fa030b93c71811c83bbff8001fccbd0
   - title: React Learn · State as a Snapshot
     url: https://react.dev/learn/state-as-a-snapshot
   - title: React Learn · Queueing a Series of State Updates
@@ -24,11 +26,22 @@ An event handler reads the state from the render that created it. A setter queue
 
 ## Why it matters
 
-Three setter calls can add one or three to the same counter. The result depends on whether each call queues a replacement or computes from the preceding update.
+An invoice importer adds three records in one action. If each setter uses the same captured count, the queue badge reports only one extra invoice.
 
 ## Core concepts
 
 Within a single click, `setCount(count + 1)` uses the captured `count` each time. `setCount(n => n + 1)` queues a function. React applies queued functions in order, passing each function the result before it.
+
+### Trace the import from a count of 12
+
+| Operation | Queue entries | Result |
+| --- | --- | --- |
+| Replacement | Replace with 13, replace with 13, replace with 13 | 13 |
+| Updater | Start at 12, add 1 three times to the pending result | 15 |
+
+Batching groups the updates. The state snapshot explains why all three replacement arguments evaluate to 13. The updater form solves the snapshot problem when the value depends on the preceding state. If you already have the imported batch, a single updater that adds `batch.length` is simpler.
+
+For record data, append the batch to the previous array and derive the count from that array. That keeps the list and badge aligned through optimistic updates or a refetch.
 
 ## Diagram
 
@@ -36,21 +49,23 @@ Within a single click, `setCount(count + 1)` uses the captured `count` each time
 
 ## Code example
 
-This handler queues three increments on the same state value. Start at zero and click once to get `3`.
+This example represents an accepted batch from an invoice import. A second import adds to the pending count instead of calculating from a captured value.
 
 ```jsx
 import { useState } from 'react';
 
-export default function Counter() {
-  const [count, setCount] = useState(0);
+export default function InvoiceImport() {
+  const [queued, setQueued] = useState(12);
 
-  function addThree() {
-    for (let step = 0; step < 3; step++) {
-      setCount(current => current + 1);
-    }
+  function applyImport(batch) {
+    setQueued(pending => pending + batch.length);
   }
 
-  return <button onClick={addThree}>Count: {count}</button>;
+  return (
+    <button onClick={() => applyImport(['AP-1842', 'AP-1843', 'AP-1844'])}>
+      Add batch ({queued} queued)
+    </button>
+  );
 }
 ```
 
@@ -64,21 +79,21 @@ export default function Counter() {
 
 <CompareTable
   label="What each setter queues"
-  headings={['Setter call', 'Queue entry', 'From 0, called three times']}
+  headings={['Setter call', 'Queue entry', 'From 12, called three times']}
   rows={[
-    ['setCount(count + 1)', 'Replace with the computed value', '1'],
-    ['setCount(n => n + 1)', 'Calculate from the pending value', '3'],
+    ['setCount(count + 1)', 'Replace with the computed value', '13'],
+    ['setCount(n => n + 1)', 'Calculate from the pending value', '15'],
   ]}
 />
 
 ## Practice
 
-<Answer question="Count is 5. One handler calls setCount(count + 1) three times. What does the next render show?">
-  It shows 6. Each call replaces the pending value with the same number.
+<Answer question="The queue has 12 invoices. The importer captures 12 and queues three replacements with 13. Which badge appears?">
+  It shows 13. Each update replaces the pending value with the same number.
 </Answer>
 
-<Answer question="From 0, what happens if you queue a replacement with 5, then queue n => n + 1?">
-  The replacement sets the pending value to 5. The updater receives 5 and returns 6.
+<Answer question="A refetch replaces the count with 23 and a confirmed live invoice then queues an increment. What is the result?">
+  It is 24. React applies the replacement before it passes the pending value into the updater.
 </Answer>
 
 <Answer question="Why should an updater function avoid sending an HTTP request?">

@@ -1,0 +1,61 @@
+---
+title: Build an HTTP request handler
+domain: backend
+topic: nodejs
+order: 2
+level: beginner
+tags: [nodejs, http, routing, statuses, json]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: Node.js · Anatomy of an HTTP Transaction
+    url: https://nodejs.org/learn/http/anatomy-of-an-http-transaction
+related: [backend/nodejs/01-event-loop, backend/authentication/01-identity-and-permissions]
+---
+
+## TL;DR
+
+An HTTP handler reads a method and URL, chooses the operation, and sends a response with a status, headers, and optional body.
+
+## Why it matters
+
+Follow that path when debugging an API. A wrong route, a missing content type, and an unfinished response fail at different stages.
+
+## Core concepts
+
+Node’s `http.createServer()` passes a request and response object to your handler. Match the path and method before performing the operation. Set the status and headers before sending the body. Send one response and end it on every branch.
+
+## Diagram
+
+<FlowDiagram label="HTTP request lifecycle" steps={[
+  { label: 'Request', detail: 'GET /health' },
+  { label: 'Route', detail: 'Check method and path' },
+  { label: 'Respond', detail: 'Set status and JSON content type' },
+  { label: 'Finish', detail: 'End the response body' },
+]} caption="The client uses the response status and content type to interpret the body." />
+
+## Code example
+
+Save as `server.mjs` and run `node server.mjs`. Visit `http://127.0.0.1:3000/health`. Then change the path and compare the response.
+
+```js
+import { createServer } from 'node:http';
+
+createServer((request, response) => {
+  const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+  const healthy = request.method === 'GET' && path === '/health';
+  response.writeHead(healthy ? 200 : 404, { 'Content-Type': 'application/json' });
+  response.end(JSON.stringify(healthy ? { status: 'ok' } : { error: 'Not found' }));
+}).listen(3000, '127.0.0.1');
+```
+
+## Common mistakes
+
+- Calling `end()` twice for the same request.
+- Setting headers after writing the response body.
+
+## Practice
+
+<Answer question="What would you inspect first if the handler returns 404?">Compare the request’s method and pathname with the route condition.</Answer>
+<Answer question="Why does this handler set Content-Type?">It tells the client to interpret the response body as JSON.</Answer>

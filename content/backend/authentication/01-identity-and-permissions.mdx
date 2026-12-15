@@ -1,0 +1,54 @@
+---
+title: Identity and permissions
+domain: backend
+topic: authentication
+order: 1
+level: beginner
+tags: [authentication, authorization, permissions, identity]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: OWASP · Authorization Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+related: [backend/authentication/02-browser-sessions, backend/nodejs/02-http-request]
+---
+
+## TL;DR
+
+Authentication establishes who made a request. Authorization decides whether that identity may perform the requested action on the resource.
+
+## Why it matters
+
+A signed-in user can have access to one record and lack access to another. Check the operation and the specific record at the server boundary.
+
+## Core concepts
+
+The server first resolves a trusted identity from its authentication mechanism. It checks that identity against a policy for the action and resource. Deny requests when the required grant is absent. A hidden button can improve the interface, while the server still enforces the same requirement on every request.
+
+## Diagram
+
+<DecisionDemo title="Follow the access decision" options={[
+  { label: 'Signed out', outcome: 'The request stops at identity verification.', steps: [{ label: 'Request', detail: 'Open a private project' }, { label: 'Authenticate', detail: 'No valid identity' }, { label: 'Response', detail: 'Ask the user to sign in' }] },
+  { label: 'Wrong project', outcome: 'A valid identity can still fail the resource permission check.', steps: [{ label: 'Authenticate', detail: 'Recognize the signed-in user' }, { label: 'Authorize', detail: 'Check membership on this project' }, { label: 'Response', detail: 'Deny access' }] },
+  { label: 'Project member', outcome: 'The server proceeds after both checks pass.', steps: [{ label: 'Authenticate', detail: 'Recognize the signed-in user' }, { label: 'Authorize', detail: 'Verify the required membership' }, { label: 'Response', detail: 'Return permitted project data' }] },
+]} />
+
+## Code example
+
+This small policy assumes the server has already verified the user identity and loaded the project membership from its own data store.
+
+```js
+function mayReadProject(verifiedUser, project) {
+  if (!verifiedUser || !project) return false;
+  return project.memberIds.includes(verifiedUser.id);
+}
+
+console.log(mayReadProject({ id: 'u1' }, { memberIds: ['u1'] })); // true
+console.log(mayReadProject({ id: 'u2' }, { memberIds: ['u1'] })); // false
+```
+
+## Practice
+
+<Answer question="Can two signed-in users receive different decisions for the same project?">Yes. Both may have valid identities, but only one may be a member of that project.</Answer>
+<Answer question="Where does the membership check belong?">The server makes the decision for every protected request.</Answer>

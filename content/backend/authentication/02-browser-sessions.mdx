@@ -1,0 +1,53 @@
+---
+title: Browser sessions and cookies
+domain: backend
+topic: authentication
+order: 2
+level: beginner
+tags: [session, cookies, logout, expiration, csrf]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: OWASP · Session Management Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - title: MDN · Using HTTP cookies
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+related: [backend/authentication/01-identity-and-permissions]
+---
+
+## TL;DR
+
+After sign-in, a server can issue an opaque session ID in a cookie. The browser returns it on matching requests. The server checks whether the session is valid and who it represents.
+
+## Why it matters
+
+The cookie is what the browser carries. Server-side session state lets the application enforce expiry and revoke access on logout.
+
+## Core concepts
+
+Use your framework’s session middleware to issue and rotate session identifiers. `Secure` limits the cookie to secure transport, `HttpOnly` restricts access from JavaScript, and `SameSite` controls when the browser sends the cookie in cross-site situations.
+
+Session expiry and logout need server-side enforcement. Choose cross-site request protections that fit your flow, especially for state-changing requests. The application should verify permissions after resolving a valid session.
+
+## Diagram
+
+<FlowDiagram label="Session cookie lifecycle" steps={[
+  { label: 'Sign in', detail: 'Server verifies identity' },
+  { label: 'Set cookie', detail: 'Browser stores an opaque identifier' },
+  { label: 'Request', detail: 'Browser sends the matching cookie' },
+  { label: 'Validate', detail: 'Server checks session and permissions' },
+]} caption="On logout, invalidate the server session and clear its cookie in the browser." />
+
+## Code example
+
+This is an illustrative header from an HTTPS application. A session library supplies the actual identifier and expiry policy.
+
+```http
+Set-Cookie: session=opaque-id; Path=/; Secure; HttpOnly; SameSite=Lax
+```
+
+## Practice
+
+<Answer question="What prevents an expired session from opening a protected page?">The server rejects it during session validation, even if the browser still sends the cookie.</Answer>
+<Answer question="What does HttpOnly change?">JavaScript cannot read that cookie through browser cookie APIs. The browser can still attach it to matching requests.</Answer>

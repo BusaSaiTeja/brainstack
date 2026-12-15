@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
   }
   return {
     base,
-    plugins: [viteLessons(), { ...mdx({ exclude: /\0brainstack-lesson:/ }), enforce: 'pre' }, react(), tailwindcss()],
+    plugins: [viteLessons(), { ...mdx({ include: /\.mdx$/, exclude: /\0brainstack-lesson:/ }), enforce: 'pre' }, react(), tailwindcss()],
     server: { watch: { ignored: ['**/.brain/**', '**/.agents/**', '**/.github/skills/**', '**/.code-review-graph/**', '**/graphify-out/**'] } },
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

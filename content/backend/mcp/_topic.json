@@ -1,5 +1,6 @@
 {
   "title": "Model Context Protocol",
+  "icon": "stack",
   "description": "How AI applications connect to tools and context.",
   "order": 1
 }

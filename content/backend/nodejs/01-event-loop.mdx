@@ -1,0 +1,56 @@
+---
+title: The Node.js event loop
+domain: backend
+topic: nodejs
+order: 1
+level: beginner
+tags: [nodejs, asynchronous, event-loop, promises]
+status: published
+updated: 2026-12-14
+origin: web
+sources:
+  - title: Node.js · Don't Block the Event Loop
+    url: https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop
+related: [backend/nodejs/02-http-request]
+---
+
+## TL;DR
+
+Node runs JavaScript callbacks on the event loop. Asynchronous I/O lets other callbacks run while an operation waits. Long synchronous calculations occupy that loop until they finish.
+
+## Why it matters
+
+One slow calculation in a request handler can delay other requests handled by the same Node process.
+
+## Core concepts
+
+The runtime can wait for sockets through the operating system. Some APIs also use Node’s worker pool. When an operation finishes, Node runs the appropriate JavaScript continuation. An `await` yields while a promise is pending. It does not move synchronous code to a worker.
+
+## Diagram
+
+<DecisionDemo title="Compare two request handlers" options={[
+  { label: 'Wait for I/O', outcome: 'The loop serves other ready callbacks while the operation waits.', steps: [{ label: 'Start read', detail: 'Submit an asynchronous file operation' }, { label: 'Yield', detail: 'Other callbacks can run' }, { label: 'Resume', detail: 'Use the result when it is ready' }] },
+  { label: 'Run a long loop', outcome: 'Other JavaScript callbacks wait until the calculation returns.', steps: [{ label: 'Start calculation', detail: 'Enter synchronous JavaScript' }, { label: 'Block', detail: 'Keep the callback running' }, { label: 'Return', detail: 'The loop can handle more work' }] },
+]} />
+
+## Code example
+
+Save as `read-demo.mjs` and run `node read-demo.mjs`. The log after starting the file read runs before the read continuation.
+
+```js
+import { readFile } from 'node:fs/promises';
+
+const pending = readFile(new URL(import.meta.url), 'utf8');
+console.log('Read started');
+console.log('Characters:', (await pending).length);
+```
+
+## Common mistakes
+
+- Assuming an `async` keyword makes every line run off-thread.
+- Using synchronous file operations on a request path.
+
+## Practice
+
+<Answer question="What can Node do while an asynchronous disk read is pending?">The event loop can run other ready JavaScript callbacks.</Answer>
+<Answer question="What would you try for a costly CPU calculation?">Measure the work, then consider running it in a Worker Thread or splitting it into smaller units.</Answer>

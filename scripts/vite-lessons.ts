@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { relative } from 'node:path';
 import type { Plugin } from 'vite';
-import { readLesson, validateContent } from './lesson-content.ts';
+import { lessonMarkup, readLesson, validateContent } from './lesson-content.ts';
 
 export function viteLessons(): Plugin {
   const relativePath = (path: string) => relative(process.cwd(), path).replaceAll('\\', '/');
@@ -30,7 +30,7 @@ export function viteLessons(): Plugin {
     transform(source, id) {
       if (!id.endsWith('.mdx') || id.startsWith(metadataId)) return;
       const path = relativePath(id);
-      if (path.startsWith('content/')) return readLesson(source, path).body;
+      if (path.startsWith('content/')) return lessonMarkup(source, path);
     },
   };
 }

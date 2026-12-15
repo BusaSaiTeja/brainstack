@@ -1,0 +1,6 @@
+{
+  "title": "Authentication",
+  "description": "Follow a sign-in from identity verification to sessions and server-side permissions.",
+  "icon": "lock",
+  "order": 1
+}

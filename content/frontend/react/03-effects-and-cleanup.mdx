@@ -7,8 +7,12 @@ level: beginner
 tags: [use-effect, subscriptions, dependencies, cleanup]
 status: published
 updated: 2026-12-14
-origin: web
+origin: mixed
 sources:
+  - title: React Hooks Guide · Notion
+    url: https://app.notion.com/p/3fa030b93c71811c83bbff8001fccbd0
+  - title: React Learn · Lifecycle of Reactive Effects
+    url: https://react.dev/learn/lifecycle-of-reactive-effects
   - title: React Learn · Synchronizing with Effects
     url: https://react.dev/learn/synchronizing-with-effects
   - title: React Learn · You Might Not Need an Effect
@@ -32,40 +36,50 @@ A browser listener or subscription can outlive the UI that created it. Cleanup k
 - Handle work caused by a specific click or submit in that event handler.
 - Use an Effect when mounted UI must keep an external system in sync. Include the reactive values the setup reads.
 
+### Connect the workspace selected on screen
+
+An invoice dashboard needs to receive live events for the current workspace. The workspace and feed are dependencies. When the workspace changes, cleanup still closes over the previous workspace and its listener. The next setup registers the new listener. Treat each setup and cleanup as one pair that can run again later.
+
+If the Effect starts a request instead of a subscription, abort it when its inputs change or ignore stale results when cancellation is unavailable. The previous result must never overwrite the new workspace’s view.
+
 ## Diagram
 
 <FlowDiagram
   label="Effect lifecycle when a dependency changes"
   steps={[
-    { label: 'Commit A', detail: 'The component displays room A' },
-    { label: 'Setup A', detail: 'Subscribe to room A' },
-    { label: 'Commit B', detail: 'roomId changes to B' },
-    { label: 'Switch', detail: 'Unsubscribe A, then subscribe B' },
+    { label: 'Commit AP', detail: 'Display Accounts Payable' },
+    { label: 'Setup AP', detail: 'Attach the matching event listener' },
+    { label: 'Commit Audit', detail: 'The workspace selection changes' },
+    { label: 'Switch feeds', detail: 'Remove the old listener, then attach the new one' },
   ]}
   caption="On unmount, React runs the cleanup for the active subscription. Development Strict Mode adds a setup and cleanup check."
 />
 
+<WorkspaceSubscriptionLab />
+
 ## Code example
 
-This component listens for a custom browser event scoped to the current room. The cleanup removes the exact handler registered during setup.
+Pass a stable `EventTarget` as `feed` and the active workspace ID as `workspaceId`. A production transport adapter can forward a WebSocket message to the corresponding event. The cleanup removes the exact listener that the setup registered.
 
 ```jsx
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function RoomListener({ roomId }) {
+export default function InvoiceFeed({ feed, workspaceId }) {
+  const [latest, setLatest] = useState(null);
+
   useEffect(() => {
-    const eventName = `room:${roomId}`;
-    const onMessage = event => console.log(event.detail);
+    const eventName = `invoice:${workspaceId}`;
+    const onInvoice = event => setLatest({ workspaceId, id: event.detail.id });
 
-    window.addEventListener(eventName, onMessage);
-    return () => window.removeEventListener(eventName, onMessage);
-  }, [roomId]);
+    feed.addEventListener(eventName, onInvoice);
+    return () => feed.removeEventListener(eventName, onInvoice);
+  }, [feed, workspaceId]);
 
-  return <p>Listening in {roomId}</p>;
+  return <p>{latest?.workspaceId === workspaceId ? latest.id : 'Waiting for invoices'}</p>;
 }
 ```
 
-Render it with `roomId="A"`. In the browser console, dispatch `new CustomEvent('room:A', { detail: 'Hello' })` through `window.dispatchEvent`.
+In the workshop, publish an Accounts Payable event, switch to Audit, then publish another Accounts Payable event. Only the first event should reach the active listener.
 
 ## Common mistakes
 
@@ -87,8 +101,8 @@ Render it with `roomId="A"`. In the browser console, dispatch `new CustomEvent('
 
 ## Practice
 
-<Answer question="The component switches from room A to room B. Which handler is removed first?">
-  React runs the previous cleanup and removes the handler for room A before the new setup subscribes to room B.
+<Answer question="The screen changes from Accounts Payable to Audit. Which handler is removed first?">
+  Cleanup removes the Accounts Payable handler before the next setup subscribes to Audit.
 </Answer>
 
 <Answer question="Should fullName be independent state if firstName and lastName are already available?">

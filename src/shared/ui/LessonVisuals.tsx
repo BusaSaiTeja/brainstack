@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import type { ComponentProps, ReactNode } from 'react';
-import { headingId } from '../content/schema';
+import type { ReactNode } from 'react';
 
 type Step = { label: string; detail: string };
 
@@ -39,39 +38,35 @@ export function Answer({ question, children }: { question: string; children: Rea
   return <details className="answer"><summary>{question}</summary><div>{children}</div></details>;
 }
 
-export function LessonHeading({ children, ...props }: ComponentProps<'h2'>) {
-  return <h2 {...props} id={typeof children === 'string' ? headingId(children) : props.id}>{children}</h2>;
-}
-
 type RenderOutcome = 'idle' | 'changed' | 'same';
 
 export function RenderDemo() {
-  const [preview, setPreview] = useState<{ count: number; outcome: RenderOutcome; revision: number }>({ count: 0, outcome: 'idle', revision: 0 });
+  const [preview, setPreview] = useState<{ approved: boolean; outcome: RenderOutcome; revision: number }>({ approved: false, outcome: 'idle', revision: 0 });
 
   function run(changed: boolean) {
     setPreview(previous => ({
-      count: previous.count + Number(changed),
+      approved: changed || previous.approved,
       outcome: changed ? 'changed' : 'same',
       revision: previous.revision + 1,
     }));
   }
 
   const outcomes = {
-    idle: 'Try both updates and compare the preview text.',
-    same: 'The component rendered again. The count text stayed the same.',
-    changed: 'The component rendered again. React updated the count text.',
+    idle: 'Refresh the queue, then approve the invoice. Compare what happens to its status.',
+    same: 'The refresh changes the summary. The rendered invoice status stays the same.',
+    changed: 'The approval changes the rendered status. React commits the updated text.',
   };
 
   return (
     <section className="lab" aria-label="Render and commit experiment">
       <div className="lab-top">
-        <div><h3>Try a re-render</h3><p>Change the output, then re-render with the same output.</p></div>
-        <div className="lab-value"><span>DOM preview</span><strong data-render-preview>Count {preview.count}</strong></div>
+        <div><h3>Invoice approval queue</h3><p>AP-1842 · Brightline Supplies</p></div>
+        <div className="lab-value"><span>Rendered status</span><strong data-render-preview>{preview.approved ? 'Approved' : 'Pending review'}</strong></div>
       </div>
       <div className="lab-actions">
-        <button type="button" onClick={() => run(true)}>Change output</button>
-        <button type="button" onClick={() => run(false)}>Keep same output</button>
-        <button className="button-quiet" type="button" onClick={() => setPreview({ count: 0, outcome: 'idle', revision: 0 })}>Reset</button>
+        <button type="button" onClick={() => run(true)} disabled={preview.approved}>Approve invoice</button>
+        <button type="button" onClick={() => run(false)}>Refresh summary</button>
+        <button className="button-quiet" type="button" onClick={() => setPreview({ approved: false, outcome: 'idle', revision: 0 })}>Reset</button>
       </div>
       <div className="lab-status" role="status" data-state={preview.outcome}>
         <span key={preview.revision}>{outcomes[preview.outcome]}</span>
@@ -83,25 +78,32 @@ export function RenderDemo() {
 type QueueMode = 'idle' | 'replacement' | 'updater';
 
 export function StateQueueDemo() {
-  const [run, setRun] = useState<{ mode: QueueMode; revision: number }>({ mode: 'idle', revision: 0 });
-  const queues = { idle: [], replacement: [1, 1, 1], updater: [1, 2, 3] };
+  const openingCount = 12;
+  const [count, setCount] = useState(openingCount);
+  const [run, setRun] = useState<{ mode: QueueMode; revision: number; snapshot: number }>({ mode: 'idle', revision: 0, snapshot: openingCount });
   const labels = {
-    idle: 'Choose a queue to see how React calculates the next value.',
-    replacement: 'Every call reads the same snapshot and queues a replacement with 1.',
-    updater: 'Each updater receives the result of the previous update.',
+    idle: 'Three new invoices arrive in the same import batch.',
+    replacement: `All three calls read ${run.snapshot} and queue the same replacement value. Two increments are lost.`,
+    updater: `Each updater receives the pending count. All three invoices are included.`,
   };
-  const values = queues[run.mode];
-  const method = run.mode === 'updater' ? 'n => n + 1' : 'Replace with 1';
 
   function choose(mode: QueueMode) {
-    setRun(previous => ({ mode, revision: previous.revision + 1 }));
+    setRun(previous => ({ mode, revision: previous.revision + 1, snapshot: mode === 'idle' ? openingCount : count }));
+    if (mode === 'idle') {
+      setCount(openingCount);
+      return;
+    }
+    for (let invoice = 0; invoice < 3; invoice++) {
+      if (mode === 'replacement') setCount(count + 1);
+      else setCount(pending => pending + 1);
+    }
   }
 
   return (
     <section className="lab" aria-label="State update queue experiment">
       <div className="lab-top">
-        <div><h3>Compare update queues</h3><p>Both runs start from the same state snapshot of 0.</p></div>
-        <div className="lab-value"><span>Next render</span><strong data-queue-value>{values.at(-1) ?? 0}</strong></div>
+        <div><h3>Import three invoices</h3><p>Compare the queued operations against the count from the start of the click.</p></div>
+        <div className="lab-value"><span>Invoices now in queue</span><strong data-queue-value>{count}</strong></div>
       </div>
       <div className="lab-actions">
         <button type="button" aria-pressed={run.mode === 'replacement'} onClick={() => choose('replacement')}>Queue replacements</button>
@@ -109,10 +111,10 @@ export function StateQueueDemo() {
         <button className="button-quiet" type="button" onClick={() => choose('idle')}>Reset</button>
       </div>
       <ol className="queue-steps" aria-label="Pending values after each update" key={run.revision}>
-        {[0, 1, 2].map((index) => (
-          <li key={index} data-filled={values[index] !== undefined}>
-            <span>{values[index] === undefined ? `Update ${index + 1}` : method}</span>
-            <strong>{values[index] ?? '—'}</strong>
+        {[1, 2, 3].map(invoice => (
+          <li key={invoice} data-filled={run.mode !== 'idle'}>
+            <span>{run.mode === 'idle' ? `Invoice ${invoice}` : run.mode === 'replacement' ? `Replace with ${run.snapshot + 1}` : 'pending => pending + 1'}</span>
+            <strong>{run.mode === 'idle' ? '—' : run.snapshot + (run.mode === 'replacement' ? 1 : invoice)}</strong>
           </li>
         ))}
       </ol>

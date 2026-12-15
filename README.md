@@ -1,8 +1,8 @@
 # Brainstack
 
-Brainstack is a personal learning site. It opens with the React notes and includes diagrams, interactive examples, practice questions, and source references.
+Brainstack is a personal learning site. Choose React, Node.js, Authentication, or Model Context Protocol on the homepage. Each subject opens a lesson list with diagrams, examples, and practice.
 
-The React collection covers the React parent page and all ten guides from Notion. Browse them under **React** and **React architecture**. Expand a source reference under **Further reading** to see its address without leaving the lesson.
+The React subject includes the React parent page and all ten guides from Notion. Expand a reference under **Further reading** to see its source address inside the lesson.
 
 Use Node.js 24 and run these commands from the repository root.
 

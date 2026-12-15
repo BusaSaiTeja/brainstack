@@ -7,8 +7,10 @@ level: beginner
 tags: [rendering, dom, events, reconciliation]
 status: published
 updated: 2026-12-14
-origin: web
+origin: mixed
 sources:
+  - title: React Core Guide · Notion
+    url: https://app.notion.com/p/3fb030b93c718152a8ffd823c38ab072
   - title: React Learn · Render and Commit
     url: https://react.dev/learn/render-and-commit
   - title: React Learn · Keeping Components Pure
@@ -28,35 +30,40 @@ A component can run again while its DOM stays the same. Knowing which phase you 
 
 Mounting the root or updating state can trigger a render. The component reads its inputs and returns JSX. React can then reconcile that result with the previous output.
 
+### Follow an invoice through the update
+
+1. The finance dashboard refreshes its summary. The invoice row can render as part of that update even when its new status text equals the old text.
+2. Choose **Approve invoice**. The new JSX describes “Approved” for AP-1842. React can reuse the row element and update its text during commit.
+3. The browser decides when to paint the result. A React render log gives no direct count of DOM mutations or paints.
+
+Rendering needs to stay pure because React can repeat or abandon rendering work. Use the browser’s DOM inspector to see what changed. Use the React Profiler to find which renders took time.
+
 ## Diagram
 
-<FlowDiagram
-  label="React from update to screen"
-  steps={[
-    { label: 'Trigger', detail: 'Mount or queue an update' },
-    { label: 'Render', detail: 'Calculate JSX from inputs' },
-    { label: 'Commit', detail: 'Apply required DOM changes' },
-    { label: 'Paint', detail: 'Browser draws the result' },
-  ]}
-  caption="React owns render and commit. The browser owns paint. Rendering can leave the existing DOM intact."
-/>
-
-<RenderDemo />
+<RenderCommitVisual />
 
 ## Code example
 
-Place this component in a React app. The click requests another render with a new count. The returned button text changes when React commits that output.
+Run this component in a React app. Compare the status text after a summary refresh and after approval. In a production flow, the approval handler would send the mutation and handle its pending, success, and error states.
 
 ```jsx
 import { useState } from 'react';
 
-export default function Counter() {
-  const [count, setCount] = useState(0);
+export default function InvoiceReview() {
+  const [status, setStatus] = useState('Pending review');
+  const [summaryRevision, setSummaryRevision] = useState(0);
 
   return (
-    <button onClick={() => setCount(n => n + 1)}>
-      Count: {count}
-    </button>
+    <section aria-label="Invoice AP-1842">
+      <p>Summary revision {summaryRevision}</p>
+      <button onClick={() => setSummaryRevision(value => value + 1)}>
+        Refresh summary
+      </button>
+      <p>Status: {status}</p>
+      <button onClick={() => setStatus('Approved')} disabled={status === 'Approved'}>
+        Approve invoice
+      </button>
+    </section>
   );
 }
 ```

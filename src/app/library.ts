@@ -24,6 +24,35 @@ export const lessons = Object.entries(metadata)
 
 export type LibraryLesson = (typeof lessons)[number];
 
+type Topic = { id: string; domain: string; info: Group; domainInfo: Group; lessons: LibraryLesson[] };
+const byTopic = new Map<string, Topic>();
+for (const lesson of lessons) {
+  const id = `${lesson.domain}/${lesson.topic}`;
+  const topic = byTopic.get(id) ?? {
+    id, domain: lesson.domain, info: lesson.topicInfo, domainInfo: lesson.domainInfo, lessons: [],
+  };
+  topic.lessons.push(lesson);
+  byTopic.set(id, topic);
+}
+
+export type Subject = Topic & { topics: Topic[]; lessonCount: number };
+
+export const subjects: Subject[] = Array.from(byTopic.values())
+  .filter(topic => !topic.info.subject || !byTopic.has(`${topic.domain}/${topic.info.subject}`))
+  .map(topic => {
+    const topics = [topic, ...Array.from(byTopic.values()).filter(group =>
+      `${group.domain}/${group.info.subject}` === topic.id && group.id !== topic.id)];
+    return { ...topic, topics, lessonCount: topics.reduce((total, group) => total + group.lessons.length, 0) };
+  });
+
+export function getTopic(id: string) {
+  return byTopic.get(id);
+}
+
+export function getSubject(id: string) {
+  return subjects.find(subject => subject.topics.some(topic => topic.id === id));
+}
+
 const searchIndex = new MiniSearch<SearchableLesson>({
   fields: ['title', 'topic', 'summary', 'tags', 'searchText'],
   searchOptions: { prefix: true, boost: { title: 4, topic: 3, summary: 2, tags: 2 } },

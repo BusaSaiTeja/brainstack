@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
-import { headingId } from '../src/shared/content/schema.ts';
+import { headingId, lessonViews } from '../src/shared/content/schema.ts';
 import type { Heading, Lesson } from '../src/shared/content/schema.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -33,11 +33,11 @@ function isDate(value: unknown): value is string {
 }
 
 function readSections(body: string) {
-  const headings: Heading[] = [];
+  const sections: (Heading & { line: number })[] = [];
   let fence = '';
   let summary = '';
   let inSummary = false;
-  for (const line of body.split('\n')) {
+  for (const [index, line] of body.split('\n').entries()) {
     const opening = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
     if (opening && (!fence || (opening[0] === fence[0] && opening.length >= fence.length))) {
       fence = fence ? '' : opening;
@@ -46,13 +46,13 @@ function readSections(body: string) {
     if (fence) continue;
     const title = /^## (\S.*)$/.exec(line)?.[1]?.trim();
     if (title) {
-      headings.push({ title, id: headingId(title) });
+      sections.push({ title, id: headingId(title), line: index });
       inSummary = title === 'TL;DR';
     } else if (inSummary && line.trim()) {
       summary = [summary, line.trim()].filter(Boolean).join(' ');
     }
   }
-  return { summary, headings };
+  return { summary, sections };
 }
 
 export function readLesson(source: string, path: string) {
@@ -75,7 +75,8 @@ export function readLesson(source: string, path: string) {
   }
 
   const body = source.replaceAll('\r\n', '\n').slice(frontmatter[0].length);
-  const { summary, headings } = readSections(body);
+  const { summary, sections } = readSections(body);
+  const headings = sections.map(({ id, title }) => ({ id, title }));
   const indices = headings.map(({ title }) => sectionTitles.indexOf(title));
   if (!summary || indices[0] !== 0 || !indices.includes(3)
     || indices.some((index, i) => index < 0 || (i > 0 && index <= indices[i - 1]))) {
@@ -84,9 +85,20 @@ export function readLesson(source: string, path: string) {
 
   const lesson: Lesson = {
     id: `${domain}/${topic}/${file}`, title, domain, topic, order, level,
-    tags, status, updated, origin, sources, related, summary, headings,
+    tags, status, updated, origin, notionId: isText(data.notionId) ? data.notionId : undefined, sources, related, summary, headings,
   };
-  return { lesson, body };
+  return { lesson, body, sections };
+}
+
+export function lessonMarkup(source: string, path: string) {
+  const { body, sections } = readLesson(source, path);
+  const lines = body.split('\n');
+  const parts = new Map(sections.map(({ title, id, line }, index) => {
+    const content = lines.slice(line + 1, sections[index + 1]?.line).join('\n').trim();
+    return [id, `<LessonSection id=${JSON.stringify(id)} title=${JSON.stringify(title)}>\n\n${content}\n\n</LessonSection>`];
+  }));
+  const preamble = lines.slice(0, sections[0]?.line).join('\n');
+  return [preamble, ...lessonViews.flatMap(view => view.sections.map(section => parts.get(section)))].filter(Boolean).join('\n\n');
 }
 
 export function validateContent() {

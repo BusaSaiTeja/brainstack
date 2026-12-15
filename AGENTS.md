@@ -87,3 +87,5 @@ Recorded choices: none.
 - Run `npm run preview` to serve the production build locally.
 - See [context setup](docs/03-architecture/context-tooling.md) for `npm run bootstrap:check`.
 - Keep learning content separate from React code. Use the Domain > Topic > Lesson hierarchy when content is added.
+- Make Brainstack the complete reading experience. Archive the full Notion material locally before its original pages are deleted.
+- Keep every learning link inside Brainstack. Show external citations as plain text. Teach React with practical application workflows, complete examples, diagrams, and interactive explanations.

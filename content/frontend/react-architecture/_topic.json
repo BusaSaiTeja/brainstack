@@ -1,5 +1,7 @@
 {
   "title": "React architecture",
+  "subject": "react",
+  "icon": "react",
   "description": "Production architecture, advanced React, and equivalent patterns in Flutter.",
   "order": 2
 }
